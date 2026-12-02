@@ -6,6 +6,8 @@ starting a new search or describing a result as new.
 
 Status labels are deliberately conservative:
 
+- **External formal acceptance:** an exact registered target has accepted
+  upstream source and recorded checks; not journal publication or peer review.
 - **Audited draft:** received a separate machine-assisted referee-style audit;
   not peer reviewed.
 - **Complete unchecked draft:** a complete written argument and exact checks
@@ -924,7 +926,9 @@ proof.
   A002897, A008978, and A113424 and supplies their all-prime \(p^r\)
   coefficient-power baseline.
 - **Boundary:** The universal exponent is sharp. The stronger
-  A008978/A113424 \(p^{3r}\) conjectures remain open.
+  baseline alone does not supply cubic precision. As of December 1, 2026,
+  A113424 is accepted upstream and A008978's PR remains open; see the
+  [source audit](research/CoefficientTransferSourceStatus.md).
 - **Mechanism:** Euler exponents, formal inversion and Lagrange inversion,
   followed by cyclic word orbits and integer LTE.
 - **Status:** Complete elementary theorem; application priority
@@ -1324,7 +1328,8 @@ proof.
   closes the full \(p^{2r}\) towers on A255672, A270922, and A270924.
 - **Status:** Complete elementary proof candidate for seven named records,
   with four additional quadratic baselines. A229452 has the separate
-  partial result, while A049505 and A008793 are complete follow-ons below.
+  local baseline below and a now-accepted upstream cubic target, while
+  A049505 and A008793 are complete follow-ons below.
   No literature-priority claim is made.
 - **Proof:** [Modular-product prime-coefficient packet](related-results/ModularProductPrimeCoefficientPacket.md)
 - **Exact checker:** [`verify_modular_product_prime_packet.py`](verification/related/verify_modular_product_prime_packet.py)
@@ -1348,7 +1353,9 @@ proof.
   the same baseline.
 - **Status:** Complete elementary proof of the record's all-\(m\)
   integrality conjecture and universal baselines for both parameter
-  families. The proposed \(p^{3r}\) towers for \(p\ge5\) remain open.
+  families. As of December 1, 2026, the registered cubic targets for
+  primes $p\ge5$ are accepted upstream; the registered signed all-degree
+  family uses $m=3$. See [source status](research/CoefficientTransferSourceStatus.md).
 - **Proof:** [A229452 coefficient-root baseline](related-results/A229452CoefficientRootBaseline.md)
 - **Exact checker:** [`verify_a229452_coefficient_root.py`](verification/related/verify_a229452_coefficient_root.py)
 
@@ -2342,7 +2349,10 @@ proof.
   also exposes the genuine A060941 boundary failure at `p=5`.
 - **Status:** Exact reduction, not a proof of the three conjectured towers.
   The remaining obligations are explicit quadratic or cubic estimates on
-  the Cartier-defect coefficient. Rational intermediate Euler iterates are
+  the Cartier-defect coefficient for A060941 and A362722. A362733's
+  registered odd-prime cubic target is accepted upstream as of December 1;
+  see [source status](research/CoefficientTransferSourceStatus.md).
+  Rational intermediate Euler iterates are
   retained rather than silently assumed integral.
 - **Report:** [Exponential-coefficient Cartier reduction](related-results/ExponentialCoefficientCartierReduction.md)
 - **Exact checker:** [`verify_exponential_coefficient_cartier.py`](verification/related/verify_exponential_coefficient_cartier.py)
@@ -2471,3 +2481,159 @@ Before opening a new research branch:
 
 The ledger records what this project already contains. It is not evidence that
 the claims are novel in the wider literature.
+
+## Written cubic coefficient-transfer results — December 1, 2026
+
+For the A113424 entries below, $A(n)=(6n)!/((3n)!(2n)!n!)$ and
+$F\in1+x\mathbb Z[[x]]$ is the unique root satisfying
+$[x^n]F^{60n}=A(n)$ for every positive integer $n$.
+Indices $N,n,j$ are positive integers, slopes $k$ are integers, and
+$v_p(0)=+\infty$. The [audit](research/MathematicalAudit.md) pins the
+reviewed proof bytes. [Source status](research/CoefficientTransferSourceStatus.md)
+separates accepted registered targets from these handwritten deductions.
+
+### A113424-UPSTREAM — registered positive-slope target
+
+- **Claim:** The A113424 root defined above is integral, and for every prime
+  $p\ge7$ and positive integers $k,n,j$, the difference
+  $[x^{np^j}]F^{knp^j}-[x^{np^{j-1}}]F^{knp^{j-1}}$ belongs to $p^{3j}\mathbb Z$.
+- **Status:** External formal acceptance, PR #122694; recorded kernel/axiom
+  checks succeeded. This is not specialist peer review or journal publication.
+- **Source status:** Exact registered named target, accepted upstream.
+- **Boundary:** Positive slopes in the registered statement; the signed and
+  normalized deductions below have their own handwritten proof status.
+- **Source and checks:** [Pinned target, proof, and CI](research/CoefficientTransferSourceStatus.md#2-exact-scope-of-each-registered-target).
+
+### A229452-UPSTREAM — registered exponential families
+
+- **Claim:** For every positive integer $m$, put
+  $E_m=\exp(\sum_{a\ge1}(ma)!x^a/(m!(a!)^m a))$.
+  The coefficients $b_m(N)=[x^N]E_m^N$ are integral and satisfy
+  $b_m(np^j)-b_m(np^{j-1})\in p^{3j}\mathbb Z$ for every prime $p\ge5$
+  and positive integers $n,j$. For $m=3$, the same congruence holds for
+  $b_{r,s}(N)=[x^{rN}]E_3^{sN}$ for every positive integer $r$ and integer $s$.
+- **Status:** External formal acceptance, PR #71613; recorded kernel/axiom
+  checks succeeded. This is not specialist peer review or journal publication.
+- **Source status:** Exact registered named target, accepted upstream.
+- **Boundary:** The registered all-slope conjunct uses $m=3$; the accepted
+  source's stronger internal $m\ge2$ theorem is documented separately.
+- **Source and checks:** [Pinned target, proof, and CI](research/CoefficientTransferSourceStatus.md#2-exact-scope-of-each-registered-target).
+
+### A362733-UPSTREAM — registered second exponential-diagonal transform
+
+- **Claim:** Let $a_0(N)=(3N)!/(N!)^3$ and recursively define
+  $a_{t+1}(N)=[x^N]\exp(N\sum_{a\ge1}a_t(a)x^a/a)$ for $N\ge1$.
+  For every prime $p\ge3$ and positive integers $n,j$,
+  $a_2(np^j)-a_2(np^{j-1})\in p^{3j}\mathbb Z$.
+- **Status:** External formal acceptance, PR #54936; recorded kernel/axiom
+  checks succeeded. This is not specialist peer review or journal publication.
+- **Source status:** Exact registered named target, accepted upstream.
+- **Boundary:** The registered target is the second iterate; the accepted
+  source's stronger positive-iterate theorem does not settle unrelated seeds.
+- **Source and checks:** [Pinned target, proof, and CI](research/CoefficientTransferSourceStatus.md#2-exact-scope-of-each-registered-target).
+
+### MULTI-ROOT-CUBIC — General multinomial coefficient-root transfer
+
+- **Claim:** Let d_i,c be positive integers, D=sum d_i, and A(n)=(Dn)!/prod_i((d_i*n)!). Assume B=A/c is integral and has all-prime Gauss congruences. The uniquely defined root F in 1+x*Z[[x]] satisfies [x^n]F^(c*n)=A(n) for n>=1. If p is prime, p>=5, p does not divide c, and at least three d_i are p-units, then for positive integers K,N with p dividing N and R in Z minus {0}, v_p([x^(K*N)]F^(R*N)-[x^(K*N/p)]F^(R*N/p))>=3*v_p(N)+v_p(R).
+- **Proof status:** Audited handwritten draft (AI-assisted exact-text review; not peer review).
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** R=0 is trivial. This is a local p-adic bound. Normalization is conditional on both global premises. No new Lean certificate.
+- **Proof:** [Complete note](related-results/GenericMultinomialCoefficientTransfer.md).
+- **Checker:** [Exact finite validation](verification/related/verify_coefficient_transfer_upgrade.py).
+
+### MULTI-ROOT-C1 — Unconditional unnormalized weight family
+
+- **Claim:** For every positive integer weight list, c=1 satisfies the integrality and all-prime Gauss premises by primitive zero-exponent word orbits. Consequently MULTI-ROOT-CUBIC holds at every prime p>=5 with at least three p-unit weights.
+- **Proof status:** Audited handwritten draft (AI-assisted exact-text review; not peer review).
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** Weights divisible by the selected prime affect the p-unit count. Equal-part cases may already be covered by A229452's stronger source theorem.
+- **Proof:** [Complete note](related-results/GenericMultinomialCoefficientTransfer.md).
+- **Checker:** [Exact finite validation](verification/related/verify_coefficient_transfer_upgrade.py).
+
+### A113424-SIGNED-NORMALIZED — Signed normalized cubic tower
+
+- **Claim:** For A113424, U_N(k)=[x^(N-1)]F'F^(k*N-1) belongs to Z for k in Z, and U_(n*p^j)(k)-U_(n*p^(j-1))(k) belongs to p^(3*(j+v_p(n)))*Z for primes p>=7 and positive integers n,j.
+- **Proof status:** Audited handwritten draft (AI-assisted exact-text review; not peer review).
+- **Source status:** Structural follow-on from accepted named target.
+- **Prime/hypothesis boundary:** Includes k=0, signed k, p dividing k, and p dividing k-60. Extracted from accepted source witnesses then extended; not newly compiled.
+- **Proof:** [Complete note](related-results/A113424SignedStrengthening.md).
+- **Checker:** [Exact finite validation](verification/related/verify_coefficient_transfer_upgrade.py).
+
+### A113424-SIGNED-FACTOR — Full integer exponent factor
+
+- **Claim:** Q_N(k)=[x^N]F^(k*N)=k*U_N(k). Therefore Q_(n*p^j)(k)-Q_(n*p^(j-1))(k) belongs to k*p^(3*(j+v_p(n)))*Z for every integer k, primes p>=7, and positive integers n,j.
+- **Proof status:** Audited handwritten draft (AI-assisted exact-text review; not peer review).
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** At k=0 the difference is zero. Global k-divisibility here uses degree slope K=1; it is not asserted for arbitrary K.
+- **Proof:** [Complete note](related-results/A113424SignedStrengthening.md).
+- **Checker:** [Exact finite validation](verification/related/verify_coefficient_transfer_upgrade.py).
+
+### A113424-LOG-CUBIC — Logarithmic-derivative tower
+
+- **Claim:** L(N)=N*[x^N]log F=[x^(N-1)]F'/F is integral and L(n*p^j)-L(n*p^(j-1)) belongs to p^(3*(j+v_p(n)))*Z for primes p>=7 and positive integers n,j.
+- **Proof status:** Audited handwritten draft (AI-assisted exact-text review; not peer review).
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** This is the k=0 value of U_N(k), not division of Q_N(0) by zero.
+- **Proof:** [Complete note](related-results/A113424SignedStrengthening.md).
+- **Checker:** [Exact finite validation](verification/related/verify_coefficient_transfer_upgrade.py).
+
+### A113424-ZP-EXPONENT — Local p-adic exponent interpolation
+
+- **Claim:** For each fixed prime p>=7 and positive integers n,j,N, the polynomial U_N(k) extends continuously to kappa in Z_p; U_(n*p^j)(kappa)-U_(n*p^(j-1))(kappa) belongs to p^(3*(j+v_p(n)))*Z_p.
+- **Proof status:** Audited handwritten draft (AI-assisted exact-text review; not peer review).
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** Local parameter statement at a fixed prime. Global Moebius localization below is separately restricted to integer k.
+- **Proof:** [Complete note](related-results/A113424SignedStrengthening.md).
+
+### A113424-CUBIC-MOBIUS — Cubic Moebius and trilogarithm coefficients
+
+- **Claim:** For integer k and positive integer N, beta_N(k)=N^(-3)*sum_(d|N)mu(N/d)*U_d(k) belongs to Z[1/30], and is integral when gcd(N,30)=1. Formally sum U_N(k)*x^N/N^3=sum beta_N(k)*Li_3(x^N).
+- **Proof status:** Audited handwritten draft (AI-assisted exact-text review; not peer review).
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** No assertion of integrality at 2,3,5 or of global rationality for a general local p-adic parameter.
+- **Proof:** [Complete note](related-results/A113424SignedStrengthening.md).
+
+### A113424-SMALL-PRIME — Experimental small-prime losses
+
+- **Claim:** Finite checks support v_p(U_N(k)-U_(N/p)(k))>=3*v_p(N)-epsilon_p, with epsilon_2=2 and epsilon_3=epsilon_5=1, on the explicitly recorded finite domain.
+- **Proof status:** Computational.
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** Unproved for all indices/slopes. Counts: 72 at p=2, 60 at p=3, 60 at p=5. The unmodified cubic statement has explicit failures.
+- **Proof:** [Complete note](verification/results/coefficient_transfer_upgrade_results.md).
+- **Checker:** [Exact finite validation](verification/related/verify_coefficient_transfer_upgrade.py).
+
+### A113424-BAD-PRIME-OBSTRUCTION — Exact excluded-prime counterexamples
+
+- **Claim:** Q_5(1)-Q_1(1)=1354947150 has v_5=2; Q_3(1)-Q_1(1)=22401 has v_3=2; (Q_2(2)-Q_1(2))/2=114 has v_2=1; Q_4(1)-Q_2(1)=5268912 has v_2=4.
+- **Proof status:** Exact counterexamples.
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** Refutes the respective stronger all-prime uniform precision statements; does not settle the candidate losses.
+- **Proof:** [Complete note](verification/results/coefficient_transfer_upgrade_results.md).
+- **Checker:** [Exact finite validation](verification/related/verify_coefficient_transfer_upgrade.py).
+
+### MULTI-NORMALIZATION-OBSTRUCTION — Normalization cannot be assumed
+
+- **Claim:** For weights(1,3,3), c=A(1)=140, the coefficient root has F_2=804/5, so arbitrary normalization by A(1) does not preserve integral roots.
+- **Proof status:** Exact counterexample.
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** Discharge normalized integrality and all-prime Gauss before applying the general theorem.
+- **Proof:** [Complete note](related-results/GenericMultinomialCoefficientTransfer.md).
+- **Checker:** [Exact finite validation](verification/related/verify_coefficient_transfer_upgrade.py).
+
+### MULTI-NEWTON-INTERIOR — Exact interior count
+
+- **Claim:** For integer r>=3, positive integer d_i, D=sum d_i, and P=(sum x_i)^D/prod x_i^d_i in the saturated lattice sum u_i=0, Delta=conv(D*e_i-d) has choose(D-1,r-1) interior lattice points. The origin is unique iff all d_i=1; weights(1,2,3) give 10.
+- **Proof status:** Complete handwritten elementary draft with exact checks; not peer reviewed.
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** Obstructs the singleton-interior hypothesis for this realization only; does not rule out another realization or a scalar invariant component.
+- **Proof:** [Complete note](related-results/MultinomialNewtonInteriorBoundary.md).
+- **Checker:** [Exact finite validation](verification/related/verify_multinomial_newton_boundary.py).
+
+### MULTI-DWORK-MATRIX-PILOT — Finite Dwork-matrix ranks
+
+- **Claim:** The exact pilot for weights(1,1,1),(1,1,2),(1,2,3), p=5,7,11 and every t in F_p yields matrix sizes1,3,10 and maximal sampled ranks1,2,4 respectively.
+- **Proof status:** Computational.
+- **Source status:** Structural follow-on.
+- **Prime/hypothesis boundary:** No generic rank or cohomological conclusion. All sampled size3 and size10 matrices fail invertibility.
+- **Proof:** [Complete note](related-results/MultinomialNewtonInteriorBoundary.md).
+- **Checker:** [Exact finite validation](verification/related/verify_multinomial_newton_boundary.py).

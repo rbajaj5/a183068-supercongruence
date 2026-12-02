@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "status": "complete_handwritten_proof_independently_audited",
+  "artifact": "related-results/GenericMultinomialCoefficientTransfer.md",
+  "theorem": "For A(n)=(Dn)!/product_i(d_i*n)!, D=sum_i d_i, B=A/c integral with all-prime Gauss congruences, and p>=5 with p not dividing c and at least three p-unit d_i: b_(K,R)(N)=[x^(K*N)]F^(R*N), [x^n]F^(c*n)=A(n), satisfies v_p(b_(K,R)(N)-b_(K,R)(N/p))>=3*v_p(N)+v_p(R) for K>=1, R nonzero integer, p dividing N. R=0 is trivial.",
+  "unconditional_input_family": "c=1 for every positive weight list; integrality and all-prime Gauss are proved by a cyclic-block orbit count.",
+  "previous_gap_closed": "Index dilation preserves all-prime Gauss, making coarse exponential factors integral. Their log difference has valuation >=3*h+v_p(s)+2*v_p(k); exponentiation and convolution at degrees divisible by p^h complete signed companion transfer.",
+  "remaining_mathematical_lemma": null,
+  "dependencies": [
+    "Formal Lagrange\u2013B\u00fcrmann inversion",
+    "Legendre factorial valuation and elementary formal-series identities",
+    "Normalized applications require the explicit integrality and all-prime Gauss premises"
+  ],
+  "relative_scaling_proved_in_note": true,
+  "signed_exponent_slopes_included": true,
+  "arbitrary_positive_degree_slopes_included": true,
+  "lean_compiled": false,
+  "novelty_claimed": false,
+  "rh_or_grh_used": false,
+  "independent_review": "Full mathematical read by proof_audit agent; no gap identified under stated hypotheses. Not a formal certificate or literature-priority review."
+}
