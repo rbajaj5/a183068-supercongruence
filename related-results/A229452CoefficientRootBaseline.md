@@ -1,8 +1,14 @@
 # The A229452 coefficient root is integral
 
-**Status:** complete elementary proof of the all-$m$ integrality conjecture
-and an all-prime baseline for both parameter families; the proposed cubic
-towers remain open
+**Status:** complete elementary integrality proof and all-prime baseline.
+
+**December 1, 2026 update:** PR #71613 is accepted upstream. Its exact registered
+target includes all-$m$ diagonal integrality and cubic congruences at primes
+$p\ge5$, plus arbitrary positive degree and signed exponent slopes for
+$m=3$. The source also proves a stronger internal all-slopes result for
+$m\ge2$; see the [December 1 source audit](../research/CoefficientTransferSourceStatus.md).
+The historical proof and finite-check descriptions below are retained as the
+earlier baseline, not as the current status of the registered cubic target.
 
 ## 1. The family on the source page
 

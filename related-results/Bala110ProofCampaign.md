@@ -1,6 +1,6 @@
 # The 110-record Bala proof campaign
 
-**Snapshot date:** August 13, 2026
+**Snapshot date:** December 1, 2026; earlier campaign history retained below
 
 **Status:** complete record-level ledger; proof work remains in progress
 
@@ -22,14 +22,14 @@ every record:
 
 ## Current disposition
 
-| Route | Records | Proved here | Published source | Partial | No explicit open target | Open target | Queued |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| T: finite-sum transfer | 40 | 17 | 8 | 11 | 4 | 0 | 0 |
-| C: coefficient/constant term | 37 | 13 | 9 | 13 | 2 | 0 | 0 |
-| F: factorial/block product | 14 | 8 | 3 | 2 | 1 | 0 | 0 |
-| M: modular or infinite product | 14 | 9 | 0 | 5 | 0 | 0 | 0 |
-| D: derived or inherited | 5 | 0 | 0 | 5 | 0 | 0 | 0 |
-| **Total** | **110** | **47** | **20** | **36** | **7** | **0** | **0** |
+| Route | Records | Proved here | Published source | External formal | Partial | No explicit open target | Open target | Queued |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| T: finite-sum transfer | 40 | 17 | 8 | 0 | 11 | 4 | 0 | 0 |
+| C: coefficient/constant term | 37 | 13 | 9 | 1 | 12 | 2 | 0 | 0 |
+| F: factorial/block product | 14 | 8 | 3 | 1 | 1 | 1 | 0 | 0 |
+| M: modular or infinite product | 14 | 9 | 0 | 1 | 4 | 0 | 0 | 0 |
+| D: derived or inherited | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 |
+| **Total** | **110** | **47** | **20** | **3** | **33** | **7** | **0** | **0** |
 
 The forty-seven `proved-here` records are A002003, A005725, A008485, A008705,
 A008793, A049505, A091527, A124435, A132303, A141057, A156554, A198060, A198256, A198258, A112028, A219562, A228960, A245926, A246437,
@@ -40,11 +40,10 @@ A364303, A364506, A370101, A370102, and A376458. The twenty
 `published-source` records are A002426, A002895, A005258, A082758, A103882,
 A108625, A112029, A143007, A168597, A176335, A177316, A183204, A184423, A186420, A208675, A234839,
 A363864, A363867, A363871, and A364509.
-The thirty-six partial records are A003161, A003162, A008978, A023871,
-A023873, A060941, A079489, A108628, A113424, A183069, A206622, A212334,
-A229452, A244973, A283271, A331562, A333090, A333091, A333092, A333093,
-A333095, A333096, A333097, A352655, A357506,
-A357567, A357956, A357959, A361889, A361892, A362676, A362722, A362733, A363985, A376466, and A380290.
+The thirty-three partial records are A003161, A003162, A008978, A023871, A023873, A060941, A079489, A108628, A183069, A206622, A212334, A244973, A283271, A331562, A333090, A333091, A333092, A333093, A333095, A333096, A333097, A352655, A357506, A357567, A357956, A357959, A361889, A361892, A362676, A362722, A363985, A376466, and A380290.
+The three `external-formal` records are A113424, A229452, and A362733;
+their exact registered targets and accepted source commits are documented in the
+[December 1 source audit](../research/CoefficientTransferSourceStatus.md).
 A001850, A002897,
 A005259, A005260, A006318, A036917, and A143583 are retained as
 search-corpus records but
@@ -53,7 +52,7 @@ supercongruence conjecture that remains to be proved.
 No record remains `open-target`: every live claim now has at least a proof,
 a published-source match, a substantive exact reduction, or an exact
 counterexample. This does not mean that every conjecture is proved; the
-thirty-six `partial` records retain explicit proof obligations.
+thirty-three `partial` records retain explicit proof obligations.
 
 These labels refer only to the exact statements already matched. They do not
 declare every comment on the corresponding OEIS page solved.
@@ -64,6 +63,9 @@ declare every comment on the corresponding OEIS page solved.
   displayed OEIS conjecture.
 - `published-source`: the live OEIS record or the repository's source audit
   identifies a published theorem implying the claim.
+- `external-formal`: the exact registered target is accepted in an upstream
+  formal-proof repository with source and successful checks pinned; this is not
+  journal publication, specialist peer review, or a local handwritten proof.
 - `partial`: the repository proves a baseline, coefficientwise version, or
   subfamily, but a stronger statement on the record remains.
 - `no-explicit-open`: the reproducible text search found the record, but a
@@ -72,6 +74,15 @@ declare every comment on the corresponding OEIS page solved.
   complete proof, source closure, or counterexample is yet recorded.
 - `queued`: the record is routed, but its exact conjecture still needs to be
   extracted and matched against the route theorem before proof work begins.
+
+## December 1 source reconciliation
+
+A113424, A229452, and A362733 move from `partial` to `external-formal`
+after matching their registered statements, submitted source commits, and
+recorded acceptance checks. A008978 remains `partial`: its PR is open.
+The counts above are recomputed from all 110 TSV rows. New signed and
+unequal-weight deductions are separately labelled handwritten drafts and
+are not counted as additional named solves.
 
 ## August 12 reconciliation
 
@@ -451,5 +462,5 @@ python verification/related/verify_bala_110_campaign.py
 ```
 
 The checker verifies the 110 unique A-numbers, the route totals
-$40+37+14+14+5$, the five status totals, and the presence of a nonempty
+$40+37+14+14+5$, the seven status-category totals, and the presence of a nonempty
 next action for every record.

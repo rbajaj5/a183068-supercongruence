@@ -14,7 +14,8 @@ EXPECTED_ROUTES = {"T": 40, "C": 37, "F": 14, "M": 14, "D": 5}
 EXPECTED_STATUSES = {
     "proved-here": 47,
     "published-source": 20,
-    "partial": 36,
+    "external-formal": 3,
+    "partial": 33,
     "no-explicit-open": 7,
     "open-target": 0,
     "queued": 0,
@@ -46,6 +47,8 @@ def main() -> None:
     sourced = sorted(
         row["oeis"] for row in rows if row["status"] == "published-source"
     )
+    external = sorted(row["oeis"] for row in rows if row["status"] == "external-formal")
+    assert external == ["A113424", "A229452", "A362733"]
     partial = sorted(row["oeis"] for row in rows if row["status"] == "partial")
     no_open = sorted(
         row["oeis"] for row in rows if row["status"] == "no-explicit-open"
@@ -59,6 +62,7 @@ def main() -> None:
     print(f"status counts: {EXPECTED_STATUSES}")
     print(f"proved here: {proved}")
     print(f"published sources: {sourced}")
+    print(f"external formal acceptances: {external}")
     print(f"partial: {partial}")
     print(f"no explicit open target: {no_open}")
     print(f"open targets: {open_targets}")

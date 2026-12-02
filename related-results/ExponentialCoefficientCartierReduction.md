@@ -1,8 +1,13 @@
 # One Cartier defect for three exponential-coefficient records
 
-**Status:** complete formal reduction for A060941, A362722, and A362733;
-the identities and named specializations pass exact checks; the required
-quadratic and cubic estimates on the Cartier defect remain open
+**Status:** complete formal-series reduction and exact specializations.
+
+**December 1, 2026 update:** A362733's registered cubic tower at every odd
+prime, including $p=3$, is accepted upstream in PR #54936. Its source
+also proves the positive-iterate family; see the [December 1 source audit](../research/CoefficientTransferSourceStatus.md).
+This preserves the independent Cartier identity and historical reduction below.
+The unresolved A060941 and A362722 obligations are not promoted by that
+acceptance, and the old A362733 proof-obligation wording is historical.
 
 Three records in the Bala census are defined by coefficients of powers of
 Euler transforms:
@@ -212,6 +217,18 @@ The alternative formula on the OEIS page gives, for `N>=1`,
 a(N)=\frac12T_{b;2,1}(N).
 \tag{17}
 ```
+
+**December 1 source matching.** Formula (17) is exactly the registered second
+exponential-diagonal iterate. Write $E=E_b$ and
+$a_1(N)=[x^N]E^N$, and let $H$ be the unique unit series satisfying
+$H(x)=E(xH(x))$. Formal Lagrange inversion over $\mathbb Q[[x]]$ gives
+$[x^N]\log H=a_1(N)/N$, so
+$H=\exp(\sum_{N\ge1}a_1(N)x^N/N)$. A second application gives
+$[x^N]H^N=[z^{N-1}]E'(z)E(z)^{2N-1}=\tfrac12[z^N]E(z)^{2N}$
+for every positive integer $N$. Thus the accepted registered sequence
+$a_2(N)=[x^N]H^N$ agrees with (17). Its source and recorded acceptance are
+pinned in the [source audit](../research/CoefficientTransferSourceStatus.md).
+The following paragraph records the earlier reduction's proof obligation.
 
 Because `2` is a unit at every prime in the conjectured range, the desired
 `p^(3r)` tower for `p>=3` is equivalent to (10) with `c=2,s=1,h(r)=3r`.

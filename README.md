@@ -17,6 +17,7 @@ review.
 | Understand the original theorem | [Friendly proof](PROOF.md) | Machine-audited draft; specialist review pending |
 | See the response to Peter Bala's suggested proof routes | **[BALA_VERSION.md](BALA_VERSION.md)** | Preserved public bridge document |
 | Review the compact manuscript | **[ArXiv review draft](paper/README.md)** ([PDF](output/pdf/supercongruence-portfolio.pdf)) | Working draft for external review; not submitted or peer reviewed |
+| Review cubic coefficient transfer | [General multinomial proof](related-results/GenericMultinomialCoefficientTransfer.md), [signed A113424 deductions](related-results/A113424SignedStrengthening.md), and [source status](research/CoefficientTransferSourceStatus.md) | Audited handwritten drafts; three registered targets accepted upstream; small-prime losses remain computational |
 | Check what was audited and corrected | [Audit log](AUDIT.md) | Exact-text audit record |
 | Find one precise mathematical claim | [Claim-level result index](RESULT_INDEX.md) | Controlling status ledger |
 | Track all 110 Bala/OEIS records | [110-record proof campaign](related-results/Bala110ProofCampaign.md) and [July 31 update](related-results/BalaJuly31ResearchUpdate.md) | Record-level route, status, evidence, and next action |
@@ -88,6 +89,7 @@ The exact label in [RESULT_INDEX.md](RESULT_INDEX.md) controls. In brief:
 | Label | Meaning |
 | --- | --- |
 | **Published theorem** | A cited external source proves the statement used here |
+| **External formal acceptance** | The exact registered target has accepted upstream source and recorded checks; not journal publication or specialist peer review |
 | **Audited draft** | A complete argument received a separate machine-assisted exact-text audit; not peer reviewed |
 | **Complete unchecked draft** | A complete written proof and checks are present; independent review and priority work remain |
 | **Deduction** | An explicit consequence of a broader theorem or proof candidate |
@@ -154,8 +156,10 @@ composite-\(n\) claim open.
 The [coefficient-root theorem](related-results/CoefficientPowerGaussBaseline.md)
 then finishes the factorial route's source audit: it proves the displayed
 root series on A002897, A008978, and A113424 integral and establishes their
-universal \(p^r\) variable-power baseline, while leaving the two genuinely
-stronger \(p^{3r}\) conjectures explicitly open.
+universal \(p^r\) variable-power baseline. As of December 1, 2026,
+A113424's stronger registered cubic target is accepted upstream; A008978's
+separate PR remains open. The [source audit](research/CoefficientTransferSourceStatus.md)
+pins those scopes and the signed handwritten extension.
 The [Apéry defect packet](related-results/AperyRankOneDefectPacket.md)
 also finishes the derived route's source audit: six records and two
 nonlinear companions collapse to three linear adjacent-defect congruences,
@@ -175,8 +179,9 @@ initial weighted moments and every term of Frobenius degree at least three
 are thereby removed from the final proof obligation. The
 [A229452 coefficient-root theorem](related-results/A229452CoefficientRootBaseline.md)
 proves that record's all-\(m\) integrality conjecture and all-prime
-\(p^r\) towers for both source parameter families while leaving the proposed
-cubic gains open. The
+\(p^r\) towers for both source parameter families. The registered cubic
+targets are now accepted in upstream PR #71613; its signed all-degree
+registered family is for $m=3$. The
 [A049505 paired-product theorem](related-results/A049505SymmetricPlanePartitionCongruences.md)
 proves all three displayed symmetric-plane-partition congruences from one
 stronger prime-power evaluation. The
@@ -288,5 +293,12 @@ The integrity checker also protects the published
 - Peter Bala added the factorial-sum formula and supercongruence conjecture in
   July 2024.
 - The present proof draft was prepared by Ravi Bajaj and Alexander Burns.
+
+The December 1 coefficient-transfer additions were prepared for Ravi Bajaj
+with AI-assisted proof drafting, exact checks, and a separate AI-assisted
+[exact-text audit](research/MathematicalAudit.md). They retain the specific
+predecessor credits in the [source record](research/CoefficientTransferSourceStatus.md).
+Alexander Burns's original proof attribution above does not imply coauthorship
+or review of these later additions. Specialist review and priority remain open.
 
 Corrections, prior-art references, and specialist reviews are welcome.
