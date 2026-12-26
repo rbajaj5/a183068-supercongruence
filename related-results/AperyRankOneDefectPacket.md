@@ -1,8 +1,8 @@
 # The Apéry enhanced-congruence packet
 
-**Status:** complete algebraic reduction of six OEIS records to three
-linear defect congruences away from one explicit `p=5` boundary; the three
-congruences and that boundary remain open
+**July 2026 reduction** · [Subsequent proofs and credits](#7-later-work)
+
+The July note reduces six records to three linear relations and isolates a boundary case at five.
 
 Six records in the Bala census are built from the two Apéry sequences
 
@@ -307,8 +307,7 @@ nonlinear OEIS companions.
 
 ## 4. What remains to prove
 
-The six records no longer constitute six independent proof searches.
-The exact remaining target is (6).
+In July the remaining target was (6). See [Section 7](#7-later-work) for subsequent proofs.
 
 There are two natural proof routes:
 
@@ -351,3 +350,15 @@ relations and all seven source formulations on a finite prime-power grid,
 checks the rank-one form where $5$ is invertible, and verifies the
 isolated $p=3$ boundary.  These computations are evidence for (6), not
 a proof of it.
+
+## 7. Later work
+
+Laurits Nitter Rognerud’s [proof and chronology](https://github.com/laurits-rognerud/bala-apery-supercongruences/blob/25b6fa3252cbb51987b5e927a1e2f8856fc8ed18/README.md#L7-L26) credit
+the reduction in this note. His [Theorem 1](https://github.com/laurits-rognerud/bala-apery-supercongruences/blob/25b6fa3252cbb51987b5e927a1e2f8856fc8ed18/legendre-and-apery/apery_adjacent_defects.tex)
+gives (6) for $p\ge5$ and $r\ge2$. His [prime-level argument](https://github.com/laurits-rognerud/bala-apery-supercongruences/blob/25b6fa3252cbb51987b5e927a1e2f8856fc8ed18/legendre-and-apery/prime_level.tex)
+covers $r=1$.
+His account also traces earlier proofs of all twelve congruences in
+Bala’s table, including the work needed at five. He describes his
+independent proof as AI-generated and unrefereed.
+
+[Original July note](https://github.com/rbajaj5/a183068-supercongruence/blob/386435e61ae5d851b8b1a7db9232db8d29e9fc95/related-results/AperyRankOneDefectPacket.md) · [Bala’s table](https://oeis.org/A357956/a357956.pdf) · [Result index](../RESULT_INDEX.md)

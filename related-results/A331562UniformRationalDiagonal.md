@@ -1,8 +1,8 @@
 # A uniform rational diagonal for every row of A331562
 
-**Status:** exact reduction of the named cubic tower; the transfer-matrix
-identity is proved below and exact checks pass; the cubic Cartier estimate
-in (12) remains open
+**August 2026 reduction** · [Later Lean proof](#6-later-work) · [Collatz application](../COLLATZ.md)
+
+The August note proved the determinant identity. A later Lean proof establishes the all-row congruence.
 
 [OEIS A331562](https://oeis.org/A331562) counts words with `k` copies of
 each letter in `{1,...,d}` such that consecutive letters differ by at most
@@ -14,7 +14,7 @@ a_d(np^r)\equiv a_d(np^{r-1})\pmod {p^{3r}}
 \tag{1}
 ```
 
-Rows `d=2,3,4` reduce to familiar binomial or Apery-type sequences.  This
+Rows `d=2,3,4` reduce to familiar binomial or Apéry-type sequences.  This
 note gives one representation that is uniform in `d`.  It turns the
 remaining conjecture into a finite rational-function coefficient estimate,
 rather than a search for a separate binomial sum for each row.
@@ -170,7 +170,7 @@ v_p\!\left(
 
 for every `d,n,r>=1` and prime `p>=5`.
 
-Equation (12) is the remaining obligation.  The rational-diagonal
+Equation (12) was the remaining step in August.  The rational-diagonal
 representation by itself does **not** prove a cubic supercongruence: generic
 rational diagonals have only the ordinary Frobenius/Dwork depth.  A proof
 must exploit the path-continuant structure in (6), or an equivalent
@@ -202,3 +202,14 @@ proof of (12).
   obstruction for arbitrary row number.
 - No theorem about arbitrary rational diagonals is invoked to claim (1).
 
+## 6. Later work
+
+[Open Math Agents](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L22-L41) cites this note for the determinant
+ratio. Its [Lean theorem for every row](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L6645-L6672) covers
+$p\ge5$ and $m,r\ge1$. The file credits `@antanairesis` as the agent owner
+and Sudharsan Rajendiran for the statement formalization. This is a
+reference to the external source. The Lean build has not been repeated here.
+
+[The rational Collatz example](../COLLATZ.md) uses only the determinant
+method from Section 1. Its graph records the current residue in place
+of the last letter.
