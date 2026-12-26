@@ -1,5 +1,8 @@
 # Supercongruences
 
+Ravi Bajaj ([@rbajaj5](https://github.com/rbajaj5)) and Alexander “Ben” Burns ([@fqlx](https://github.com/fqlx))
+started this project together with their [proof of the A183068 supercongruence](PROOF.md).
+
 **[Rational Collatz cycles](COLLATZ.md) · [A183068 proof](PROOF.md) · [Apéry numbers](#apéry-numbers) · [Later work](#later-work) · [Citations](CITATIONS.md)**
 
 How much does a sequence change when you multiply its index by a prime?
@@ -88,7 +91,6 @@ and links to the proofs.
 
 ## Status language
 
-Ravi Bajaj and Alexander Burns prepared the original A183068 proof draft.
 The project uses AI assistance. Computations can expose
 counterexamples. Each general claim needs a proof.
 The [index](RESULT_INDEX.md) describes what each local note establishes.
@@ -199,6 +201,6 @@ stronger prime-power evaluation.
 - Paul D. Hanna created A183068 in December 2010.
 - Peter Bala added the factorial-sum formula and supercongruence conjecture in
   July 2024.
-- The present proof draft was prepared by Ravi Bajaj and Alexander Burns.
+- [Ravi Bajaj](https://github.com/rbajaj5) and [Alexander Burns](https://github.com/fqlx) co-authored the original [proof draft](PROOF.md).
 
 Corrections, prior-art references, and specialist reviews are welcome.

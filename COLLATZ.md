@@ -75,6 +75,10 @@ The full gcd tells us whether the reduced denominator $q$ equals $R$.
 
 ## Where the August method enters
 
+[Ravi Bajaj](https://github.com/rbajaj5) and [Alexander “Ben” Burns](https://github.com/fqlx)
+began the supercongruence project with a [joint proof for A183068](PROOF.md).
+The link to Collatz came later, through a different sequence.
+
 The [August 12 note on A331562](https://github.com/rbajaj5/a183068-supercongruence/blob/743fd95a72a5d254883cf7a1ad9436e93f102876/related-results/A331562UniformRationalDiagonal.md#L46-L98)
 counts words by weighting the transitions of a finite graph. The matrix
 determinant lemma turns those counts into coefficients of a rational

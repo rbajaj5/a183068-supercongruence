@@ -1,5 +1,7 @@
 # A readable proof of the A183068 supercongruence
 
+**By Ravi Bajaj ([@rbajaj5](https://github.com/rbajaj5)) and Alexander Burns ([@fqlx](https://github.com/fqlx))**
+
 > **Result.** The congruence conjectured by Peter Bala for Paul D. Hanna's
 > sequence A183068 holds for every prime, including the exceptional prime
 > $2$. The proof is termwise: some summands vanish, and the others rescale to
