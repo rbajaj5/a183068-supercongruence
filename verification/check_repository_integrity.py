@@ -20,7 +20,12 @@ def check_protected_files() -> int:
     checks = 0
     for relative, expected in PROTECTED.items():
         path = ROOT / relative
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        data = path.read_bytes()
+        # The published digest uses CRLF. Git stores LF. Accept either
+        # uniform checkout style, leaving mixed line endings detectable.
+        if relative == "BALA_VERSION.md" and b"\r" not in data:
+            data = data.replace(b"\n", b"\r\n")
+        actual = hashlib.sha256(data).hexdigest()
         assert actual == expected, (
             f"{relative} changed: expected sha256 {expected}, found {actual}"
         )
@@ -45,7 +50,7 @@ def local_target(raw_target: str) -> str | None:
 def check_markdown_links() -> int:
     checks = 0
     for markdown in sorted(ROOT.rglob("*.md")):
-        if ".git" in markdown.parts or "tmp" in markdown.parts:
+        if {".git", "tmp"}.intersection(markdown.relative_to(ROOT).parts):
             continue
         text = markdown.read_text(encoding="utf-8")
         for match in LINK_PATTERN.finditer(text):
@@ -64,7 +69,7 @@ def check_markdown_links() -> int:
 def check_fences() -> int:
     checks = 0
     for markdown in sorted(ROOT.rglob("*.md")):
-        if ".git" in markdown.parts or "tmp" in markdown.parts:
+        if {".git", "tmp"}.intersection(markdown.relative_to(ROOT).parts):
             continue
         text = markdown.read_text(encoding="utf-8")
         fence_count = sum(
