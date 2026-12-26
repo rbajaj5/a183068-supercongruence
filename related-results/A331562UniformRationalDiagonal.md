@@ -1,215 +1,208 @@
 # A uniform rational diagonal for every row of A331562
 
-**August 2026 reduction** · [Later Lean proof](#6-later-work) · [Collatz application](../COLLATZ.md)
+[Theorem 1](#theorem-1-uniform-determinant-ratio) · [Examples](#2-a-continuant-denominator) · [Later Lean proof](#6-later-work) · [Collatz application](../COLLATZ.md)
 
-The August note proved the determinant identity. A later Lean proof establishes the all-row congruence.
+How many words use each of the letters $1,\ldots,d$ exactly $k$ times
+if neighboring letters can differ by at most one? Write $a_d(k)$ for
+this count. With three letters and one copy of each, only $123$ and
+$321$ qualify, so $a_3(1)=2$.
 
-[OEIS A331562](https://oeis.org/A331562) counts words with `k` copies of
-each letter in `{1,...,d}` such that consecutive letters differ by at most
-one.  The record conjectures that every fixed-`d` row satisfies
+[OEIS A331562](https://oeis.org/A331562) arranges these counts in rows,
+one for each alphabet size $d$. Peter Bala proposed that for every prime
+$p\ge 5$ and all positive integers $d,n,r$,
 
 ```math
-a_d(np^r)\equiv a_d(np^{r-1})\pmod {p^{3r}}
-\qquad(p\ge5).
-\tag{1}
+a_d(np^r)\equiv a_d(np^{r-1})\pmod{p^{3r}}. \qquad (1)
 ```
 
-Rows `d=2,3,4` reduce to familiar binomial or Apéry-type sequences.  This
-note gives one representation that is uniform in `d`.  It turns the
-remaining conjecture into a finite rational-function coefficient estimate,
-rather than a search for a separate binomial sum for each row.
+The August 2026 argument gives one determinant formula for all rows
+and reduces (1) to a coefficient estimate. [Open Math Agents](#6-later-work)
+later proved the congruence in Lean.
 
 ## 1. The weighted language
 
-Let `A_d` be the `d` by `d` zero-one matrix
+Give letter $i$ the weight $x_i$. A word $w=w_1\cdots w_m$ contributes
+the product $x^w=x_{w_1}\cdots x_{w_m}$. Let $\mathcal W_m$ be the set
+of allowed words of length $m$ on this alphabet. Including the empty
+word with weight one gives the generating function
 
 ```math
-(A_d)_{ij}=1_{|i-j|\le1},
+F_d(x)=1+\sum_{m\ge 1}\ \sum_{w\in\mathcal W_m}x^w. \qquad (2)
 ```
 
-let `J_d` be the all-one matrix, and put
-
-```math
-X=\operatorname{diag}(x_1,\ldots,x_d).
-```
-
-For a word `w=w_1\cdots w_m`, write
-`x^w=x_{w_1}\cdots x_{w_m}`.  Define the multivariate generating function
-
-```math
-F_d(x_1,\ldots,x_d)
-=1+\sum_{m\ge1}\ \sum_{\substack{w\in\{1,\ldots,d\}^m\\
-|w_{j+1}-w_j|\le1}}x^w.
-\tag{2}
-```
+For example, $123$ and $321$ each contribute $x_1x_2x_3$.
+Their order disappears in the product, but their multiplicity survives
+as the coefficient.
 
 ### Theorem 1 (uniform determinant ratio)
 
-For every `d>=1`,
+For $d\ge 1$, let $A_d$ be the $d\times d$ matrix with a one in position
+$(i,j)$ when $|i-j|\le 1$ and a zero otherwise. Let $J_d$ be the matrix
+of all ones and $X$ the diagonal matrix with entries $x_1,\ldots,x_d$.
+
+The generating function for the allowed words is
 
 ```math
-\boxed{
-F_d(x)=
-\frac{N_d(x)}{D_d(x)}
-=
-\frac{\det(I-(A_d-J_d)X)}{\det(I-A_dX)}.
-}
-\tag{3}
+F_d(x)=\frac{\det(I-(A_d-J_d)X)}{\det(I-A_dX)}. \qquad (3)
 ```
 
-Consequently,
+To count words with exactly $k$ copies of every letter, take the
+coefficient in which every exponent equals $k$. For $k\ge 0$,
 
 ```math
-\boxed{
-a_d(k)=[x_1^k\cdots x_d^k]F_d(x).
-}
-\tag{4}
+a_d(k)=[x_1^k\cdots x_d^k]\,F_d(x). \qquad (4)
 ```
+
+**Collatz application.** The [worked example](../COLLATZ.md#where-the-august-method-enters)
+uses a residue as the state in place of the last letter. The same
+determinant calculation counts words ending in a specified residue class.
 
 ### Proof
 
-The total weight of the nonempty admissible words of length `m` is
+**Count paths.** Let $\mathbf{1}$ be the column of $d$ ones.
+The first letter contributes its weight through the row
+$\mathbf{1}^{\mathsf T}X$. Each following transition from $i$ to $j$
+contributes $x_j$ if allowed and zero otherwise. This is precisely
+entry $(i,j)$ of $A_dX$.
+
+The total weight of words of length $m\ge 1$ is therefore
 
 ```math
-\boldsymbol 1^T X(A_dX)^{m-1}\boldsymbol 1.
+\mathbf{1}^{\mathsf T}X(A_dX)^{m-1}\mathbf{1}.
 ```
 
-Summing the geometric series gives
+Sum the geometric series and include the empty word to get
 
 ```math
-F_d=1+\boldsymbol 1^T X(I-A_dX)^{-1}\boldsymbol 1.
-\tag{5}
+F_d=1+\mathbf{1}^{\mathsf T}X(I-A_dX)^{-1}\mathbf{1}. \qquad (5)
 ```
 
-Apply the matrix determinant lemma to `B=I-A_dX`,
-`u=\boldsymbol 1`, and `v^T=\boldsymbol 1^TX`:
+**Take the determinant.** Set $B=I-A_dX$, $u=\mathbf{1}$ and
+$v^{\mathsf T}=\mathbf{1}^{\mathsf T}X$. The constant term of $B$ is
+the identity, so $B$ is invertible over the formal power series ring.
+The matrix determinant lemma gives
 
 ```math
-\det(B+uv^T)=\det(B)(1+v^TB^{-1}u).
+1+v^{\mathsf T}B^{-1}u
+=\frac{\det(B+uv^{\mathsf T})}{\det B}.
 ```
 
-Since
+The left side is (5). On the right, $uv^{\mathsf T}=J_dX$, so
 
 ```math
-B+uv^T=I-A_dX+J_dX=I-(A_d-J_d)X,
+B+uv^{\mathsf T}=I-(A_d-J_d)X.
 ```
 
-(3) follows.  Extracting the monomial in which every letter occurs exactly
-`k` times proves (4).  QED
+This proves (3). Each exponent in $x^w$ counts occurrences of one
+letter, so selecting the monomial $x_1^k\cdots x_d^k$ proves (4).
 
 ## 2. A continuant denominator
 
-The denominator in (3) is especially small.  Let `D_j` denote the leading
-`j` by `j` determinant, with `D_0=1`.  Tridiagonal expansion gives
+Write $N_d$ and $D_d$ for the numerator and denominator determinants
+in (3). The leading $j\times j$ block of $I-A_dX$ has determinant
+$D_j$. Start with $D_0=1$ and $D_1=1-x_1$. Expanding the tridiagonal
+determinant along the last row gives, for $j\ge 2$,
 
 ```math
-D_1=1-x_1,
-\qquad
-D_j=(1-x_j)D_{j-1}-x_{j-1}x_jD_{j-2}.
-\tag{6}
+D_j=(1-x_j)D_{j-1}-x_{j-1}x_jD_{j-2}. \qquad (6)
 ```
 
-Thus the entire infinite row family is encoded by a numerator determinant
-and a second-order continuant.  For example,
+**Two letters.** Every transition is allowed, so $A_2=J_2$ and
 
 ```math
-F_2=\frac1{1-x_1-x_2},
-\tag{7}
+F_2=\frac{1}{1-x_1-x_2}. \qquad (7)
 ```
 
-whose diagonal is the central binomial sequence.  For `d=3`,
+The diagonal counts the ways to place $k$ copies of the first letter
+among $2k$ positions. Thus $a_2(k)=\binom{2k}{k}$.
+
+**Three letters.** Only the transitions between $1$ and $3$ are
+forbidden. Formula (3) becomes
 
 ```math
-F_3=
-\frac{1-x_1x_3}
-{1-x_1-x_2-x_3+x_1x_3+x_1x_2x_3}.
-\tag{8}
+F_3=\frac{1-x_1x_3}
+{1-x_1-x_2-x_3+x_1x_3+x_1x_2x_3}. \qquad (8)
 ```
 
-Its diagonal begins `1,2,12,92,780,...`, the row A103882.  Formula (3)
-continues without a change of language or a guessed hypergeometric identity
-for every `d`.
+Its diagonal is [A103882](https://oeis.org/A103882). The first few
+coefficients illustrate how the restriction affects the count.
+
+| Copies of each letter | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Two letters | 1 | 2 | 6 | 20 | 70 | 252 |
+| Three letters | 1 | 2 | 12 | 92 | 780 | 7,002 |
 
 ## 3. Exact Frobenius reduction
 
-Write `x^p=(x_1^p,...,x_d^p)`.  From (4), for every positive integer `K`,
+Write $x^p=(x_1^p,\ldots,x_d^p)$ and let $\Delta_K$ extract the
+coefficient of $x_1^K\cdots x_d^K$. Substituting $x^p$ multiplies
+every exponent by $p$. Hence for $K\ge 1$,
 
 ```math
 a_d(pK)-a_d(K)
-=[x_1^{pK}\cdots x_d^{pK}]
-\left(F_d(x)-F_d(x^p)\right).
-\tag{9}
+=\Delta_{pK}\bigl(F_d(x)-F_d(x^p)\bigr). \qquad (9)
 ```
 
-Using (3), the difference is the explicit rational function
+Putting the two fractions over a common denominator gives
 
 ```math
 F_d(x)-F_d(x^p)
-=\frac{R_{d,p}(x)}{D_d(x)D_d(x^p)},
-\tag{10}
+=\frac{R_{d,p}(x)}{D_d(x)D_d(x^p)}, \qquad (10)
 ```
 
-where the finite Frobenius numerator is
+where the numerator is the polynomial
 
 ```math
-R_{d,p}(x)
-=N_d(x)D_d(x^p)-N_d(x^p)D_d(x).
-\tag{11}
+R_{d,p}(x)=N_d(x)D_d(x^p)-N_d(x^p)D_d(x). \qquad (11)
 ```
 
-Therefore the A331562 conjecture is equivalent to the single uniform
-estimate
+Set $K=np^{r-1}$ in (9). The conjecture (1) is equivalent to
 
 ```math
-v_p\!\left(
-[x_1^{np^r}\cdots x_d^{np^r}]
-\frac{R_{d,p}(x)}{D_d(x)D_d(x^p)}
-\right)\ge3r
-\tag{12}
+v_p\!\left(\Delta_{np^r}
+\frac{R_{d,p}(x)}{D_d(x)D_d(x^p)}\right)\ge 3r \qquad (12)
 ```
 
-for every `d,n,r>=1` and prime `p>=5`.
-
-Equation (12) was the remaining step in August.  The rational-diagonal
-representation by itself does **not** prove a cubic supercongruence: generic
-rational diagonals have only the ordinary Frobenius/Dwork depth.  A proof
-must exploit the path-continuant structure in (6), or an equivalent
-cancellation in (11).
+for every prime $p\ge 5$ and all positive integers $d,n,r$.
+This is where the August argument stopped. The determinant identifies
+the coefficient. Proving that it is divisible by $p^{3r}$ requires an
+additional cancellation argument.
 
 ## 4. Exact verification
 
-[`verify_a331562_uniform_rational_diagonal.py`](../verification/related/verify_a331562_uniform_rational_diagonal.py)
-checks independently that:
+Run the [Python checker](../verification/related/verify_a331562_uniform_rational_diagonal.py)
+from the repository root.
 
-1. the determinant denominator agrees with the continuant (6);
-2. the formal identity `D_d F_d=N_d` holds coefficientwise in finite boxes;
-3. diagonal extraction reproduces the OEIS rows through `d=6`;
-4. direct word dynamic programming agrees with (4); and
-5. sampled cubic towers for the first previously untreated rows have the
-   asserted valuation, including sharp cases.
+```sh
+python3 verification/related/verify_a331562_uniform_rational_diagonal.py
+```
 
-These checks support the reduction and guard its indexing.  They are not a
-proof of (12).
+| Check | Cases | Range |
+| --- | ---: | --- |
+| Determinant versus recurrence (6) | 6 | One through six letters |
+| Coefficients of $D_dF_d=N_d$ | 129 | Bounded exponents in one through four variables |
+| Direct word counts | 38 | Rows two through six, plus eight central binomial checks |
+| Congruence (1) | 5 | First prime level only, with $n=r=1$ |
+
+In four of the five prime-level cases, the difference has valuation
+exactly three. The general proof is linked below.
 
 ## 5. Source boundary
 
-- The counting problem and the all-row conjecture are from
-  [OEIS A331562](https://oeis.org/A331562).
-- The use of a transfer matrix and the matrix determinant lemma is standard;
-  no priority claim is made for (3).
-- The OEIS page identifies rows `2`, `3`, and `4` with previously treated
-  sequences.  The result here is the uniform rational model and exact
-  obstruction for arbitrary row number.
-- No theorem about arbitrary rational diagonals is invoked to claim (1).
+[OEIS A331562](https://oeis.org/A331562) supplies the counting problem,
+the conjecture and the identifications of the first few rows. The transfer
+matrix and matrix determinant lemma are standard. The August note applies
+them uniformly in $d$ and isolates the estimate (12).
 
 ## 6. Later work
 
-[Open Math Agents](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L22-L41) cites this note for the determinant
-ratio. Its [Lean theorem for every row](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L6645-L6672) covers
-$p\ge5$ and $m,r\ge1$. The file credits `@antanairesis` as the agent owner
-and Sudharsan Rajendiran for the statement formalization. This is a
-reference to the external source. The Lean build has not been repeated here.
+[Open Math Agents’ source notes](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L22-L41)
+credit this note for the determinant ratio and describe the arithmetic
+argument. The [Lean theorem](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L6645-L6672)
+covers every row for primes $p\ge 5$ and positive indices and levels.
 
-[The rational Collatz example](../COLLATZ.md) uses only the determinant
-method from Section 1. Its graph records the current residue in place
-of the last letter.
+The file credits `@antanairesis` as the agent owner and Sudharsan
+Rajendiran for formalizing the statement. The external Lean build
+has not been rerun here.
+
+[Back to Theorem 1](#theorem-1-uniform-determinant-ratio) · [Collatz example](../COLLATZ.md) · [Citations](../CITATIONS.md)
