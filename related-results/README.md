@@ -11,6 +11,43 @@
 | What generalizes the original proof? | [A183068](../PROOF.md) and [Landau depth](LandauDepthSupercongruenceSynthesis.md) |
 | Which of Bala’s problems were considered? | [The 110-record investigation](Bala110ProofCampaign.md) and [source notes](Bala110LiveSourceBoundary.md) |
 
+<details>
+<summary><strong>Background and research priorities</strong></summary>
+
+The common mechanism is:
+
+1. split a finite sum into $p$-adic valuation strata;
+2. use digit carries or finite-field symmetry to make low strata vanish;
+3. transfer the surviving terms by scaling, Frobenius, or translation; and
+4. measure whether the transfer error supplies the required power of $p$.
+
+The complete Economist-style scorecard is
+[`RANKINGS.md`](../RANKINGS.md). It scores every claim-level result, including
+the finite-field determinant, Pfaffian, and hyperdeterminant branch, while
+keeping proof maturity and cost remaining separate from estimated impact.
+
+The [sofic finite-approximation boundary note](SoficFiniteApproximationBoundary.md)
+records one adjacent methodological analogy without treating it as a
+supercongruence theorem. It accepts the August 2026 construction as an
+external Lean-certified theorem and extracts only a proof-search analogy from
+its expander-component matching argument.
+
+The [ten-advances transfer ledger](OpenAITenAdvancesTransferLedger.md) routes
+all ten results through the repository's proof, experiment, and audit lanes.
+It records two direct arithmetic transfers, one reusable conservation lemma,
+and explicit non-transfer boundaries for the remaining results. The
+[group-ring Gauss boundary](NonSoficGroupRingGaussBoundary.md) proves that
+prime-order torsion, rather than soficity, exactly controls the universal
+coefficient-return congruence.
+
+The [Ehrhart--Newton prime cutoff](EhrhartNewtonPrimeCutoff.md) is the direct
+arithmetic deduction extracted from the collection. It turns the accepted
+sharp volume theorem into a finite exceptional-prime bound for
+full-dimensional exponent-rank degeneration; it does not claim a stronger
+supercongruence exponent.
+
+</details>
+
 ## Notes by topic
 
 Expand a group to see the argument, its relationship to A183068 and
@@ -220,43 +257,6 @@ See [citations and later work](../CITATIONS.md) for external proofs, including
 | 15A | [Dihedral and quaternion $G_{\mathbb Q_2}$ targets](GQ2DihedralCounts.md) / [quaternion targets](GQ2QuaternionCounts.md) | Introduces the rotation/reflection relator calculation and its low binary boundary layers | Complete direct derivations; enumeration literature exists |
 | 15B | [Semidihedral and modular targets](GQ2MaximalCyclicCounts.md) | Completes the maximal-cyclic nonabelian families in the same coordinate language | Complete direct derivation and certificate; Ito--Yamagishi already published the counts |
 | 15C | [Extraspecial rank obstruction](GQ2ExtraspecialObstruction.md) | Closes the higher pure-extraspecial branch before enumeration: the targets need at least four generators | Complete elementary obstruction |
-
-</details>
-
-<details>
-<summary><strong>Background and research priorities</strong></summary>
-
-The common mechanism is:
-
-1. split a finite sum into $p$-adic valuation strata;
-2. use digit carries or finite-field symmetry to make low strata vanish;
-3. transfer the surviving terms by scaling, Frobenius, or translation; and
-4. measure whether the transfer error supplies the required power of $p$.
-
-The complete Economist-style scorecard is
-[`RANKINGS.md`](../RANKINGS.md). It scores every claim-level result, including
-the finite-field determinant, Pfaffian, and hyperdeterminant branch, while
-keeping proof maturity and cost remaining separate from estimated impact.
-
-The [sofic finite-approximation boundary note](SoficFiniteApproximationBoundary.md)
-records one adjacent methodological analogy without treating it as a
-supercongruence theorem. It accepts the August 2026 construction as an
-external Lean-certified theorem and extracts only a proof-search analogy from
-its expander-component matching argument.
-
-The [ten-advances transfer ledger](OpenAITenAdvancesTransferLedger.md) routes
-all ten results through the repository's proof, experiment, and audit lanes.
-It records two direct arithmetic transfers, one reusable conservation lemma,
-and explicit non-transfer boundaries for the remaining results. The
-[group-ring Gauss boundary](NonSoficGroupRingGaussBoundary.md) proves that
-prime-order torsion, rather than soficity, exactly controls the universal
-coefficient-return congruence.
-
-The [Ehrhart--Newton prime cutoff](EhrhartNewtonPrimeCutoff.md) is the direct
-arithmetic deduction extracted from the collection. It turns the accepted
-sharp volume theorem into a finite exceptional-prime bound for
-full-dimensional exponent-rank degeneration; it does not claim a stronger
-supercongruence exponent.
 
 </details>
 
