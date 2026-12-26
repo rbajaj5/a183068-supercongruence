@@ -1,6 +1,6 @@
 # Supercongruences
 
-**[Rational Collatz cycles](COLLATZ.md) · [A183068 proof](PROOF.md) · [Apéry numbers](#apéry-numbers) · [Citations](CITATIONS.md)**
+**[Rational Collatz cycles](COLLATZ.md) · [A183068 proof](PROOF.md) · [Apéry numbers](#apéry-numbers) · [Later work](#later-work) · [Citations](CITATIONS.md)**
 
 How much does a sequence change when you multiply its index by a prime?
 For [A183068](https://oeis.org/A183068), doubling the index from 1 to 2
@@ -55,16 +55,32 @@ several of Bala’s questions to three relations between changes in adjacent
 Apéry numbers. It left those relations and a boundary case at five to be
 proved.
 
-Laurits Nitter Rognerud [credits the reduction](related-results/AperyRankOneDefectPacket.md#7-later-work)
-and traces earlier proofs of all twelve congruences. For a different
-question about powers of the summation index, see [odd Apéry moments and
-Quinn Savitt’s extension](CITATIONS.md#odd-apéry-moments).
+[Laurits Nitter Rognerud](https://github.com/laurits-rognerud/bala-apery-supercongruences/blob/25b6fa3252cbb51987b5e927a1e2f8856fc8ed18/README.md#L7-L26) credits the July reduction
+in his independent proof draft. His [follow-up in issue #124](https://github.com/rbajaj5/a183068-supercongruence/issues/124#issuecomment-7257112035)
+explains how earlier work by Roberto Blanco Gómez and others covers
+all twelve congruences in Bala’s table, including the case at five.
+[Read both parts of Rognerud’s argument](related-results/AperyRankOneDefectPacket.md#7-later-work).
+
+## Later work
+
+The links below go directly to the passages where other authors discuss
+the summer notes.
+
+| Topic | What other authors did |
+| --- | --- |
+| [Word counts](related-results/A331562UniformRationalDiagonal.md) | [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L22-L41) credits the determinant formula in its Lean proof for A331562. The same formula counts residue classes in our [Collatz example](COLLATZ.md). |
+| [Odd Apéry moments](related-results/AperyOddMomentPrimeClassification.md) | [Quinn Savitt](https://github.com/QuinnSavitt/bala-oeis-conjectures/blob/ec2431e39909403553d862e3912dbddbd4f1201f/papers/a357512/a357512.tex#L102-L110) describes the prime-index criterion and extends the analysis to composite indices. |
+| [Digit cancellation](related-results/A365029AllLevelDigitReduction.md) | [Sarvesh Kapre](https://github.com/lefttosolve2/open-math-agents/blob/d5a7c4d1b791f882e8c950b2ceaf6cfe21fadded/proofs/oeis-a365029.lean#L4-L9) credits the first two levels in a Lean proof for every level of A365029. |
+| [Duchon numbers](related-results/ExponentialCoefficientCartierReduction.md#3-a060941) | [Taylor Bereiter](https://github.com/taylorbereiter/sequence-proof-notes/blob/5c58962fd707c2cfffa6219b2ec49ccc52b43477/congruences/duchon-counterexample.md#L13-L25) spotted a counterexample to the recursive conjecture in two values our checker had already computed. |
+| [A376466](related-results/A376466OrdinaryTower.md) | [blakestone-x](https://github.com/blakestone-x/math/blob/f36fd2289894a5105747c7986bdf70aa3a91e92b/OEIS/A376466-ordinary-cubic-tower/README.md#L14-L27) and [Taylor Bereiter](https://github.com/taylorbereiter/sequence-proof-notes/blob/5c58962fd707c2cfffa6219b2ec49ccc52b43477/congruences/a376466-ordinary.md#L3-L11) give different proofs for ordinary indices. |
+
+See [Citations and later proofs](CITATIONS.md) for the scope of each result
+and links to the proofs.
 
 <a id="portfolio-dashboard"></a>
 
 ## Explore the collection
 
-- [The August word-counting argument](related-results/A331562UniformRationalDiagonal.md) counts constrained words. [Open Math Agents](related-results/A331562UniformRationalDiagonal.md#6-later-work) credits the determinant formula in its Lean proof for A331562.
 - [Browse the notes by topic](related-results/README.md) to find arguments and their checkers.
 - [The result index](RESULT_INDEX.md) records individual statements, reductions and counterexamples.
 - [The guide to related results](RELATED_RESULTS.md) explains how each direction grew out of the original problem.
@@ -76,7 +92,6 @@ Ravi Bajaj and Alexander Burns prepared the original A183068 proof draft.
 The project uses AI assistance. Computations can expose
 counterexamples. Each general claim needs a proof.
 The [index](RESULT_INDEX.md) describes what each local note establishes.
-[Citations and later proofs](CITATIONS.md) track work by other authors.
 
 <details>
 <summary>Proof and source labels</summary>
