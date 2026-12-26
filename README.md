@@ -1,89 +1,85 @@
-# A183068 and a public supercongruence research program
+# Supercongruences
 
-This repository began with a proposed proof of Peter Bala's
-[OEIS A183068](https://oeis.org/A183068) supercongruence and has grown into a
-public portfolio of related \(p\)-adic, Gaussian-integer, cyclotomic, and
-finite-field results.
+**[Rational Collatz cycles](COLLATZ.md) · [A183068 proof](PROOF.md) · [Apéry numbers](#apéry-numbers) · [Citations](CITATIONS.md)**
 
-The repository is a research record, not a journal. Every claim has a proof
-status, a source status, and—where appropriate—an exact checker. Machine
-assistance and finite verification are disclosed and are not called peer
-review.
+How much does a sequence change when you multiply its index by a prime?
+For [A183068](https://oeis.org/A183068), doubling the index from 1 to 2
+changes the value from 26 to 3,246. The difference is $3220=4\cdot805$.
+The factor of four is the first case of a divisibility law that Peter
+Bala proposed for every prime.
 
 ## Start here
 
-| If you want to… | Read | Status |
+| Question | Where to begin |
+| --- | --- |
+| How does this connect to Plasma AI? | [Counting rational Collatz cycles](COLLATZ.md) shows why 24 of 3,024 classes cancel an extra factor of five. |
+| How does the original proof work? | [The proof in one screen](PROOF.md#the-proof-in-one-screen) explains the split into two kinds of summands. |
+| What happened to Bala’s Apéry conjectures? | [The July reduction](related-results/AperyRankOneDefectPacket.md) and [later proofs](#apéry-numbers) explain how three relations connect several conjectures. |
+| Where can I find a sequence or method? | [Browse by topic](related-results/README.md) or search the [result index](RESULT_INDEX.md) by OEIS number or claim ID. |
+
+<details>
+<summary>Proof, manuscript and review history</summary>
+
+| Question | Document | Status |
 | --- | --- | --- |
-| Understand the original theorem | [Friendly proof](PROOF.md) | Machine-audited draft; specialist review pending |
 | See the response to Peter Bala's suggested proof routes | **[BALA_VERSION.md](BALA_VERSION.md)** | Preserved public bridge document |
 | Review the compact manuscript | **[ArXiv review draft](paper/README.md)** ([PDF](output/pdf/supercongruence-portfolio.pdf)) | Working draft for external review; not submitted or peer reviewed |
 | Check what was audited and corrected | [Audit log](AUDIT.md) | Exact-text audit record |
-| Find one precise mathematical claim | [Claim-level result index](RESULT_INDEX.md) | Controlling status ledger |
-| Track all 110 Bala/OEIS records | [110-record proof campaign](related-results/Bala110ProofCampaign.md) and [July 31 update](related-results/BalaJuly31ResearchUpdate.md) | Record-level route, status, evidence, and next action |
-| Review Bala's Bober follow-up | [Bober sporadic packet](related-results/BoberSporadicFactorialRatioPacket.md), [A364176 affine-Landau theorem](related-results/A364176AffineLandauTower.md), [uniform half-index theorem](related-results/BoberHalfIndexIntegralityTheorem.md), [denominator-boundary theorem](related-results/BoberDenominatorBoundaryTheorem.md) | All 52 ordinary towers and all 15 source-visible fractional variants are proved for $p\ge5$; A295464 awaits exact approved source text |
-| Review Bala's August coefficient follow-up | [A119258 rays and Chebyshev packet](related-results/BalaAugustCoefficientPacket.md), [mixed-binomial follow-on](related-results/BalaAugustMixedBinomialFollowOn.md), [full A333473 algebraic family](related-results/A333473AlgebraicFamilyTower.md), [full index-dependent companion towers](related-results/IndexDependentCompanionPrimeBoundary.md), [negative-binomial prefix theorem](related-results/MixedNegativeBinomialCubicTower.md), [first-defect kernel](related-results/BalaAugustFirstDefectKernel.md), [higher normalized-defect theorem](related-results/BalaAugustHigherDefectLift.md), and [prime-three boundary](related-results/PrimeThreeNegativeBinomialBoundary.md) | Two infinite coefficient families have no denominator-prime exclusions; the full positive A333473 algebraic family, fixed product/twist class, and both surviving index-dependent substitution families are closed; the corrected negative-binomial tower is proved for every odd prime, with first-residue stability for $p\ge5$, the stronger growing normalized-defect lift for $p\ge5$, and universal all-level ternary renormalization |
-| Compare the portfolio economically | [Economist-style rankings](RANKINGS.md) | Editorial scores, not correctness claims |
-| Browse the wider program | [Related-results reading map](related-results/README.md) | Theorem, reduction, computation, and synthesis lanes |
-| Reproduce the computations | [`verification/run_all.py`](verification/run_all.py) | Exact checkers with no floating-point tolerance unless stated |
 
-The repository workflow and promotion rules are documented in
-[RESEARCH_WORKFLOW.md](RESEARCH_WORKFLOW.md).
+</details>
 
 ## Core theorem
 
-For a bounded cryptographic application of the supporting hashing work, see
-[affine privacy amplification and residue collisions](related-results/CryptographyConnections.md).
-It gives an exact linear-leakage model and a limitation of direct residue
-hashing, with reproducible checks and no claim of a new cryptosystem.
-
-Define
+Peter Bala’s factorial sum for Paul D. Hanna’s sequence is
 
 ```math
 a(n)=\sum_{k=0}^{n}\frac{(2n+2k)!}{k!^4(n-k)!^2}.
 ```
 
-The proposed theorem is
+The proposed supercongruence is
 
 ```math
-a(np^r)\equiv a(np^{r-1})\pmod {p^{2r}}
+a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}.
 ```
 
-for every prime \(p\) and all positive integers \(n,r\).
+The [proof draft](PROOF.md) covers every prime $p$ and all positive
+integers $n,r$. The argument splits the
+sum according to whether $p$ divides $k$. Carries account for the terms
+that vanish. Multinomial scaling connects the others to the preceding
+level. The case $p=2,r=1$ needs a separate parity argument.
 
-The proof has four ingredients:
+## Apéry numbers
 
-1. each summand is a six-part multinomial coefficient;
-2. Legendre carry counting kills the terms with \(p\nmid k\);
-3. Ljunggren--Jacobsthal--Kazandzidis scaling transfers the terms with
-   \(p\mid k\) to the previous level; and
-4. a separate parity argument repairs the exceptional \(p=2,r=1\) case.
+The [July 2026 note](related-results/AperyRankOneDefectPacket.md) reduced
+several of Bala’s questions to three relations between changes in adjacent
+Apéry numbers. It left those relations and a boundary case at five to be
+proved.
 
-The [friendly proof](PROOF.md) contains the complete argument. The
-[dyadic policy](DYADIC_POLICY.md) explains why the prime \(2\) is audited
-separately throughout the repository.
+Laurits Nitter Rognerud [credits the reduction](related-results/AperyRankOneDefectPacket.md#7-later-work)
+and traces earlier proofs of all twelve congruences. For a different
+question about powers of the summation index, see [odd Apéry moments and
+Quinn Savitt’s extension](CITATIONS.md#odd-apéry-moments).
 
-## Portfolio dashboard
+<a id="portfolio-dashboard"></a>
 
-The portfolio is organized by mathematical mechanism rather than by the date
-that a file was added.
+## Explore the collection
 
-| Lane | Flagship results | What the lane contributes |
-| --- | --- | --- |
-| Core and named OEIS problems | [A183068](PROOF.md), [Bala queue](related-results/BalaOeisSupercongruenceQueue.md), [July 31 update](related-results/BalaJuly31ResearchUpdate.md), [Bober sporadic packet](related-results/BoberSporadicFactorialRatioPacket.md), [A364176 affine-Landau theorem](related-results/A364176AffineLandauTower.md), [August coefficient packet](related-results/BalaAugustCoefficientPacket.md), [negative-binomial prefix theorem](related-results/MixedNegativeBinomialCubicTower.md), [prime-three prefix boundary](related-results/PrimeThreeNegativeBinomialBoundary.md), [symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md), [balanced factorial ratios](related-results/BalancedFactorialRatioCubicTowers.md), [rational gamma-ratio towers](related-results/RationalGammaRatioCubicTowers.md), [binomial-quotient closures](related-results/BinomialQuotientCancellation.md), [coefficient-framing family](related-results/CoefficientFramingCubicTower.md), [A132303 trinomial-cube tower](related-results/A132303TrinomialCubeTower.md), [A156554 Legendre coefficient tower](related-results/A156554LegendreCoefficientTower.md), [A351858 family boundary](related-results/A351858CyclotomicFamilyBoundary.md), [A263843 reversion reduction](related-results/A263843ReversionCoefficientReduction.md), [Straub prime-five source audit](related-results/StraubPrimeFiveCoefficientPacket.md), [A108628 half-index boundary](related-results/A108628HalfIndexBoundary.md), [A288470 odd-prime tower](related-results/A288470OddPrimeTower.md), [A005725 quadrinomial tower](related-results/QuadrinomialCoefficientOddPrimeTower.md), [A246437 mixed-step tower](related-results/MixedStepCoefficientQuadraticTower.md), [A141057 multinomial-power tower](related-results/MultinomialPowerFrobeniusTowers.md), [A091527/A262732 odd-unit block towers](related-results/OddUnitBlockFrobeniusTowers.md), [A275652/A275654 Dixon--Legendre towers](related-results/DixonLegendreHalfBinomialTowers.md), [A364173 integrality and tower](related-results/A364173IntegralHalfBinomialTower.md), [literature census](related-results/SupercongruenceLiteratureCensus.md) | Named conjectures, published baselines, new family closures, and a reproducible target queue |
-| General theorem engines | [Arithmetic Frobenius packets](related-results/ArithmeticFrobeniusPacketFramework.md), [Landau depth](related-results/LandauDepthSupercongruenceSynthesis.md), [q-calculus](related-results/QCalculusCyclotomicSupercongruences.md), [cyclotomic rational framings](related-results/CyclotomicRationalFramingTower.md), [binomial-power Frobenius](related-results/BinomialPowerFrobeniusTheorem.md), [Euler products](related-results/EulerProductGaussianTower.md) | Local-to-global assembly plus reusable carry, transfer, Frobenius, and cyclotomic mechanisms |
-| Gaussian and Eisenstein local arithmetic | [Inert-prime scaling](related-results/GaussianLucasPrimePowerTheorem.md), [ramified \(1+i\) theorem](related-results/GaussianLucasRamifiedTwoTheorem.md), [lattice-walk transfer congruences](related-results/LatticeWalkFrobeniusCongruences.md), [planar-noise and Y-game Walsh congruences](related-results/BlackNoiseWalshCongruences.md), [canonical products](related-results/GaussianLucasCanonicalProducts.md) | Split/inert/ramified prime separation, exact local valuations, and finite transfer- or Walsh-polynomial congruences for planar models |
-| Dyadic structure | [Dyadic policy](DYADIC_POLICY.md), [Euler-product defect](related-results/DyadicHypercubeDefect.md), [Roe-inspired packet](ROE_2ADIC.md), [finite abelian counts](related-results/GQ2FiniteAbelianCounts.md), [dihedral counts](related-results/GQ2DihedralCounts.md), [quaternion counts](related-results/GQ2QuaternionCounts.md), [maximal-cyclic counts](related-results/GQ2MaximalCyclicCounts.md), [extraspecial obstruction](related-results/GQ2ExtraspecialObstruction.md) | Explicit binary normalization, parity, finite-shadow tests, uniform lift fibers, commutator and central-square corrections, first-level boundaries, and generator-rank obstructions |
-| Finite-field and Frobenius packets | [Crystalline support bridge](related-results/CrystallineLocusSupportFrobeniusBridge.md), [primitive collision-orbit bridge](related-results/JacobianCollisionEulerOrbitBridge.md), [weighted-lift collisions](related-results/WeightedLiftCollisionSynthesis.md), [degree-five elliptic packet](related-results/JacobianDegreeFiveEllipticFrobenius.md), [hyperdeterminant Fourier packet](related-results/HyperdeterminantFourierSupercongruence.md), [hyperdeterminant entropy profile](related-results/HyperdeterminantEntropyProfile.md) | Support-order packets, exact Dold/Gauss orbit criteria, zeta factors, corrected adjacent towers, finite-field Fourier structure, and arithmetic entropy laws |
-| Measurement and certification | [Dyadic joint spectrum](related-results/DyadicHypercubeJointSpectrum.md), [affine-spectrum hashing](related-results/AffineSpectrumHashing.md), [exact matroid hashing law](related-results/MatroidHashingLaw.md) | Exact collision probabilities and efficient finite-spectrum measurement design |
-| Boundary results and corrections | [Zhang four-matrix counterexample](related-results/ZhangFourMatrixCounterexample.md), [rational-framing counterexample](related-results/RationalFramingCounterexample.md), [Gaussian reciprocal-power correction](related-results/GaussianWolstenholmeCitationNetwork.md#3-the-exact-obstruction-to-the-higher-power-conjecture), [Dwork boundaries](related-results/FrobeniusQuotientConstantTerms.md) | Exact counterexamples, minimal obstructions, and precise separation between a failed auxiliary route and its parent problem |
-| External-source transfers | [Ten-advances transfer ledger](related-results/OpenAITenAdvancesTransferLedger.md), [group-ring Gauss boundary](related-results/NonSoficGroupRingGaussBoundary.md), [sofic boundary note](related-results/SoficFiniteApproximationBoundary.md), [Ehrhart--Newton prime cutoff](related-results/EhrhartNewtonPrimeCutoff.md) | Routes all ten established results by actual relevance; proves the exact prime-torsion boundary for group-ring Gauss towers and an affine-matroid cutoff for eligible Newton supports |
-
-The last lane improves the experimental and certification infrastructure of
-the program. It does not strengthen a \(p\)-adic exponent by itself.
+- [The August word-counting argument](related-results/A331562UniformRationalDiagonal.md) counts constrained words. [Open Math Agents](related-results/A331562UniformRationalDiagonal.md#6-later-work) credits the determinant formula in its Lean proof for A331562.
+- [Browse the notes by topic](related-results/README.md) to find arguments and their checkers.
+- [The result index](RESULT_INDEX.md) records individual statements, reductions and counterexamples.
+- [The guide to related results](RELATED_RESULTS.md) explains how each direction grew out of the original problem.
+- [The census of 110 OEIS records](related-results/Bala110ProofCampaign.md) tracks the original investigation.
 
 ## Status language
 
-The exact label in [RESULT_INDEX.md](RESULT_INDEX.md) controls. In brief:
+Ravi Bajaj and Alexander Burns prepared the original A183068 proof draft.
+The project uses AI assistance. Computations can expose
+counterexamples. Each general claim needs a proof.
+The [index](RESULT_INDEX.md) describes what each local note establishes.
+[Citations and later proofs](CITATIONS.md) track work by other authors.
+
+<details>
+<summary>Proof and source labels</summary>
 
 | Label | Meaning |
 | --- | --- |
@@ -99,159 +95,58 @@ Source status is recorded separately as **named open problem**,
 **explicit source direction**, or **structural follow-on**. A high ranking
 never upgrades a proof status.
 
-## Current review queue
+</details>
 
-The highest-value specialist-review targets are:
+## Reproduction
 
-1. the new [symmetric-box plane-partition tower](related-results/SymmetricBoxPlanePartitionTower.md), which proves A352656 and A352657 and subsumes A008793;
-2. the [dimension-minimal counterexample to Zhang's four-matrix conjecture](related-results/ZhangFourMatrixCounterexample.md);
-3. the exact ramified Gaussian valuation at \(1+i\);
-4. inert Gaussian adjacent prime-power scaling;
-5. the new [first two A365029 levels](related-results/A365029FirstTwoLevels.md);
-6. the all-degree weighted-lift collision theorem;
-7. the primitive collision-orbit interpretation and sharp obstruction;
-8. the degree-five elliptic Frobenius packet; and
-9. the original A183068 proof.
+From the repository root, run any of these independent checks with Python 3.10 or later.
 
-The active Bala campaign has now proved another named fractional-index case
-in addition to its earlier census closures
-and matched 12 more to published sources. Its recent
-half-binomial work proves five named $p^{3r}$ towers:
-[A091527](https://oeis.org/A091527) and
-[A262732](https://oeis.org/A262732) by an
-[odd-unit block argument](related-results/OddUnitBlockFrobeniusTowers.md),
-then [A275652](https://oeis.org/A275652) and
-[A275654](https://oeis.org/A275654) by one
-[Dixon--Legendre half-binomial argument](related-results/DixonLegendreHalfBinomialTowers.md),
-and [A364173](https://oeis.org/A364173) by a related
-[factorization and carry-interval argument](related-results/A364173IntegralHalfBinomialTower.md)
-that also proves the source page's integrality conjecture. The new
-[A364176 affine-Landau argument](related-results/A364176AffineLandauTower.md)
-proves the conjectural integrality of $A295456(n/2)$ and its full cubic tower.
-The subsequent
-[rational gamma-ratio theorem](related-results/RationalGammaRatioCubicTowers.md)
-works at every fixed denominator and closes the A364175 tower using David
-Radcliffe's July 2026 integrality proof; the same theorem reduces the rest
-of A364172--A364184 to global integrality and proves the all-row A365025
-conjecture together with every stable row of A364513.
-The August 3
-[Bober packet](related-results/BoberSporadicFactorialRatioPacket.md) then
-applies these two engines to a new source-supplied queue: all 52 ordinary
-ratios A295431--A295482 inherit the full cubic tower for $p\ge5$, while the
-15 currently visible fractional-index variants inherit the quotient tower;
-all eleven half-index cases and all four denominator-three/four cases are now
-unconditional.
-The [binomial-quotient cancellation theorem](related-results/BinomialQuotientCancellation.md)
-also closes the complete two-parameter conjecture on
-[A357509](https://oeis.org/A357509), rather than only its displayed
-sequence.
-The [Apéry odd-moment theorem](related-results/AperyOddMomentPrimeClassification.md)
-then proves the prime conjecture on A357510 and gives an exact
-exceptional-prime formula for every higher positive odd moment. In
-particular, it proves the prime slice of A357512 and exhibits two missing
-exceptions in one proposed family member, while leaving the record's
-composite-\(n\) claim open.
+```sh
+python3 verification/verify_a183068.py
+python3 verification/related/verify_apery_rank_one_defect.py
+python3 verification/related/verify_a331562_uniform_rational_diagonal.py
+python3 verification/related/verify_collatz_example.py
+```
+
+The [full runner](verification/run_all.py) executes the registered checks.
+The [integrity check](verification/check_repository_integrity.py) covers
+local links, Markdown fences and the preserved response to Bala.
+
+<a id="current-review-queue"></a>
+
+<details>
+<summary>Coefficient questions from the original review queue</summary>
+
+These excerpts describe the local results at the time of the
+[October review](https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/README.md#current-review-queue).
+See [the December source update](https://github.com/rbajaj5/a183068-supercongruence/pull/127) for later work on A113424 and A229452.
+
 The [coefficient-root theorem](related-results/CoefficientPowerGaussBaseline.md)
-then finishes the factorial route's source audit: it proves the displayed
+proves the
 root series on A002897, A008978, and A113424 integral and establishes their
 universal \(p^r\) variable-power baseline, while leaving the two genuinely
 stronger \(p^{3r}\) conjectures explicitly open.
 The [Apéry defect packet](related-results/AperyRankOneDefectPacket.md)
-also finishes the derived route's source audit: six records and two
-nonlinear companions collapse to three linear adjacent-defect congruences,
-apart from one explicit higher `p=5` boundary.  The
-[A212334 prime-boundary theorem](related-results/A212334EnhancedPrimeCongruence.md)
-independently proves that record's conjectured `p^5` congruence for every
-prime `p>=5`.  The three common higher-defect relations remain open.
-The [modular-product packet](related-results/ModularProductPrimeCoefficientPacket.md)
-proves seven further named records: four by a universal prime-coefficient
-formula and three by specialization of the colored Euler-product theorem.
-It also supplies quadratic baselines for four proposed cubic towers. The
-route now has no untouched record. The follow-on
+reduces several questions to three relations among four differences and a boundary case.
+
+The follow-on
 [Cartier-square reduction](related-results/EulerProductCubicCartierMoments.md)
-shows that those four cubic towers, together with A380290, reduce at every
-adjacent level to one coefficientwise Cartier-square estimate.  The two
-initial weighted moments and every term of Frobenius degree at least three
-are thereby removed from the final proof obligation. The
+removes two initial moments from a coefficient estimate. The
 [A229452 coefficient-root theorem](related-results/A229452CoefficientRootBaseline.md)
 proves that record's all-\(m\) integrality conjecture and all-prime
 \(p^r\) towers for both source parameter families while leaving the proposed
 cubic gains open. The
 [A049505 paired-product theorem](related-results/A049505SymmetricPlanePartitionCongruences.md)
 proves all three displayed symmetric-plane-partition congruences from one
-stronger prime-power evaluation. The
-[A008793 cube-plane-partition theorem](related-results/A008793CubePlanePartitionTower.md)
-proves its full nonlinear all-prime \(p^{4r}\) tower by exact product
-splitting and reduced-residue reciprocal blocks, including the separate
-binary argument.
-The [symmetric-box theorem](related-results/SymmetricBoxPlanePartitionTower.md)
-now shows that this is one member of an infinite family: for every fixed
-\(c\geq1\), plane partitions in an \(N\times N\times cN\) box satisfy the
-same all-prime nonlinear \(p^{4r}\) tower. Its \(c=2\) and \(c=3\)
-specializations prove the named A352656 and A352657 conjectures, while a
-refined reciprocal-interval pairing absorbs the exceptional prime \(3\)
-uniformly.
-The [coefficient-framing theorem](related-results/CoefficientFramingCubicTower.md)
-then closes six more source records at once: A002003, A348410, A351857,
-A352373, A370101, and A370102 follow from one self-contained elementary
-Cartier proof, with the sharper $3^{3r-1}$ exceptional-prime bound.
-An [exact counterexample](related-results/RationalFramingCounterexample.md)
-shows that the broader rational-framing congruences previously cited for
-these records do not hold as printed. The six records are therefore counted
-as proved here, not as published-source closures.
-The [cyclotomic rational-framing theorem](related-results/CyclotomicRationalFramingTower.md)
-also proves the full all-but-finitely-many-primes principle printed on
-A228960 and A350383. Its reduced Frobenius logarithm has no support on the
-relevant prime sublattice, so the linear defect vanishes and every remaining
-term has the conjectured quadratic depth.
-The subsequent
-[August coefficient packet](related-results/BalaAugustCoefficientPacket.md)
-extends the elementary proof to arbitrary integral coefficient slopes. It
-proves every ray $A119258(An,Bn)$ and Bala's full Chebyshev coefficient
-family for every $p\ge5$, with no fixed-denominator exclusions, and closes
-A119259, A333562, A333564, A333565, and A103885. The
-[mixed-binomial follow-on](related-results/BalaAugustMixedBinomialFollowOn.md)
-then proves A333473's quadratic tower for every odd prime and classifies
-fixed products and alternating twists by their number of generalized
-binomial factors. The
-[full algebraic-family theorem](related-results/A333473AlgebraicFamilyTower.md)
-extends the named A333473 case to every positive $(R,S)$ coefficient family,
-coefficientwise modulo $p^{2r}$. It also rejects an AI-generated negative-binomial exponent
-bonus: the exact leading defect is $2p^3B_{p-3}$ modulo $p^4$, so the
-proposed $p^5$ congruence already fails at $p=7$.  The
-[prefix-Cartier theorem](related-results/MixedNegativeBinomialCubicTower.md)
-proves the corrected ordinary cubic tower for every $p\ge5$, and the
-[first-defect kernel](related-results/BalaAugustFirstDefectKernel.md)
-reduces the observed normalized-defect stabilization to one explicit
-Cartier-fixed moment identity.
+stronger prime-power evaluation.
 
-See [RANKINGS.md](RANKINGS.md) for the complete multi-criteria assessment and
-the separate queue of reductions and computational targets.
+</details>
 
-## Reproduction
+<a id="repository-structure"></a>
+<a id="public-research-policy"></a>
 
-Run the core checker:
-
-```text
-python verification/verify_a183068.py
-```
-
-Run every registered exact checker:
-
-```text
-python verification/run_all.py
-```
-
-Run the repository integrity and local-link audit:
-
-```text
-python verification/check_repository_integrity.py
-```
-
-The integrity checker also protects the published
-[`BALA_VERSION.md`](BALA_VERSION.md) bridge document from accidental edits.
-
-## Repository structure
+<details>
+<summary>Repository structure and research policies</summary>
 
 | Path | Purpose |
 | --- | --- |
@@ -265,22 +160,24 @@ The integrity checker also protects the published
 | [`AUDIT.md`](AUDIT.md) | Corrections and machine-assisted audits |
 | [`DYADIC_POLICY.md`](DYADIC_POLICY.md) | Required checklist for all-prime and ramified claims |
 | [`ROE_2ADIC.md`](ROE_2ADIC.md) | Public Roe--Turturean-inspired dyadic packet |
-| [`ROE_TURTUREAN_NOTE.md`](ROE_TURTUREAN_NOTE.md) | Short source-facing statement of the finite abelian \(2\)-target result |
+| [`ROE_TURTUREAN_NOTE.md`](ROE_TURTUREAN_NOTE.md) | Short source-facing statement of the finite abelian $2$-target result |
 | [`paper/`](paper/README.md) | Compact review manuscript and submission checklist |
 | [`output/pdf/`](output/pdf/) | Rendered review copies of repository manuscripts |
 
-## Public research policy
+[Research workflow](RESEARCH_WORKFLOW.md) · [Original rankings](RANKINGS.md) · [Review checklist](paper/README.md)
 
 1. Cite the originating sequence, conjecture, and prior theorem.
 2. Separate theorem, proof candidate, computation, reduction, and analogy.
 3. Preserve counterexamples and corrections.
 4. Treat negative literature searches as routing evidence, not proof of
    novelty.
-5. Require an explicit \(p=2\) analysis before calling an all-prime theorem
+5. Require an explicit $p=2$ analysis before calling an all-prime theorem
    complete.
 6. Keep verification scripts reproducible and distinguish them from proofs.
 7. Promote a claim only through the gates in
    [RESEARCH_WORKFLOW.md](RESEARCH_WORKFLOW.md).
+
+</details>
 
 ## Attribution
 

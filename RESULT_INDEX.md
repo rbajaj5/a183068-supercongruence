@@ -1,5 +1,15 @@
 # Result index
 
+[Home](README.md) · [Browse by topic](related-results/README.md) · [Collatz application](COLLATZ.md) · [Proof status](README.md#status-language)
+
+Search by OEIS number or claim ID. Proof status here describes each
+local note. See [citations and later proofs](CITATIONS.md) for outside work,
+including [Apéry numbers](related-results/AperyRankOneDefectPacket.md#7-later-work)
+and [A331562](related-results/A331562UniformRationalDiagonal.md#6-later-work).
+For the December update on A113424, A229452 and A362733, see [draft #127](https://github.com/rbajaj5/a183068-supercongruence/pull/127).
+
+[Core result](#core-result) · [Named sequences](#named-oeis-follow-ons) · [Generalizations](#direct-generalizations) · [Gaussian integers](#gaussian-integer-results) · [Reductions and computations](#reductions-and-computational-reports) · [Other applications](#cryptography-connections) · [Search discipline](#search-discipline)
+
 This is the repository's claim-level index. It lists mathematical results
 separately even when several appear in one note. Check this page before
 starting a new search or describing a result as new.
@@ -26,7 +36,7 @@ Source-status labels are separate from proof status:
 
 For any statement advertised for every prime, the status also includes its
 binary proof burden. The [dyadic audit policy](DYADIC_POLICY.md) requires an
-explicit \(p=2\) normalization, sign analysis, boundary-level check, and
+explicit $p=2$ normalization, sign analysis, boundary-level check, and
 cancellation argument where applicable. An unresolved binary step keeps the
 entry at **Reduction** or **Computational**, regardless of the odd-prime
 proof.
@@ -37,7 +47,7 @@ proof.
 
 - **Claim:** $a(np^r)\equiv a(np^{r-1})\pmod {p^{2r}}$ for every prime $p$.
 - **Dyadic status:** Complete in the draft: the possible scaling sign is
-  resolved and the \(p=2,r=1\) deficit is repaired by central-binomial
+  resolved and the $p=2,r=1$ deficit is repaired by central-binomial
   parity.
 - **Status:** Audited draft.
 - **Proof:** [PROOF.md](PROOF.md)
@@ -90,10 +100,10 @@ proof.
 
 ### BALA-BOUNDARY — A365029 boundary family
 
-- **Claim:** For every odd prime \(p\) and positive integers \(A,B\), the
+- **Claim:** For every odd prime $p$ and positive integers $A,B$, the
   two-parameter A365029 family satisfies
-  \(C_{A,B}(p-1)\equiv1\pmod {p^{A+B}}\). The OEIS conjecture is the case
-  \((A,B)=(2,1)\).
+  $C_{A,B}(p-1)\equiv1\pmod {p^{A+B}}$. The OEIS conjecture is the case
+  $(A,B)=(2,1)$.
 - **Source status:** Named open problem, strengthened.
 - **Status:** Complete unchecked elementary proof; priority preliminary.
 - **Proof:** [Peter Bala's OEIS queue](related-results/BalaOeisSupercongruenceQueue.md#2-a-stronger-boundary-theorem-for-a365029)
@@ -101,22 +111,22 @@ proof.
 
 ### A365029-R12 — first two adjacent levels
 
-- **Claim:** For every prime \(p\ge5\), positive integer \(n\), and
-  \(r\in\{1,2\}\),
-  \(a(np^r)\equiv a(np^{r-1})\pmod {p^{3r}}\) for A365029.
+- **Claim:** For every prime $p\ge5$, positive integer $n$, and
+  $r\in\{1,2\}$,
+  $a(np^r)\equiv a(np^{r-1})\pmod {p^{3r}}$ for A365029.
 - **Source status:** Named open problem; these are the first two complete
-  levels of Peter Bala's proposed \(p^{3r}\) tower.
+  levels of Peter Bala's proposed $p^{3r}$ tower.
 - **Status:** Complete unchecked proof; priority preliminary.
 - **Proof:** [First two A365029 levels](related-results/A365029FirstTwoLevels.md)
 - **Exact checker:** [`verify_a365029_first_two_levels.py`](verification/related/verify_a365029_first_two_levels.py)
 
 ### BALA-ODD — A375178--A375180 complete odd-power families
 
-- **Claim:** For \(m\ge1\), primes \(p\ge2m+5\), and every integer
-  dilation \(A\), the shifted family A375178 and the signed family
-  \(S_{A,m}\) satisfy their prime-level congruences modulo
-  \(p^{2m+3}\). The shifted and signed generalized-binomial theorems also
-  prove their higher towers modulo \(p^{3r+2m+1}\). The cases \(A=2,3\)
+- **Claim:** For $m\ge1$, primes $p\ge2m+5$, and every integer
+  dilation $A$, the shifted family A375178 and the signed family
+  $S_{A,m}$ satisfy their prime-level congruences modulo
+  $p^{2m+3}$. The shifted and signed generalized-binomial theorems also
+  prove their higher towers modulo $p^{3r+2m+1}$. The cases $A=2,3$
   are A375179 and A375180.
 - **Source status:** Named open problem.
 - **Status:** Complete unchecked elementary proof; priority preliminary.
@@ -136,10 +146,10 @@ proof.
 
 ### BALA-EVEN — A112028 and A219562 prime-level fifth powers
 
-- **Claim:** For even \(q\ge2\) and primes \(p\ge q+3\),
-  \(B_q(p)\equiv1\pmod {p^{q+1}}\). Together with the odd-power theorem,
-  this proves the conjectured \(p^5\) boundaries for A112028 (\(q=3\))
-  and A219562 (\(q=4\)) for every prime \(p\ge7\).
+- **Claim:** For even $q\ge2$ and primes $p\ge q+3$,
+  $B_q(p)\equiv1\pmod {p^{q+1}}$. Together with the odd-power theorem,
+  this proves the conjectured $p^5$ boundaries for A112028 ($q=3$)
+  and A219562 ($q=4$) for every prime $p\ge7$.
 - **Source status:** Named open prime-level refinements; Coster supplies only
   the ordinary cubic tower used as the higher-level baseline.
 - **Status:** Complete unchecked elementary prime-level proof. Both
@@ -163,20 +173,19 @@ proof.
 
 ### A219562-HIGH — complete enhanced quartic shifted-binomial tower
 
-- **Claim:** For every prime \(p\ge5\) and \(r\ge2\),
-  \(\operatorname{A219562}(p^r-1)\equiv
-  \operatorname{A219562}(p^{r-1}-1)\pmod {p^{3r+3}}\).
+- **Claim:** For every prime $p\ge5$ and $r\ge2$,
+  $\operatorname{A219562}(p^r-1)\equiv \operatorname{A219562}(p^{r-1}-1)\pmod {p^{3r+3}}$.
 - **Mechanism:** Unit/scaled shell decomposition; every noncritical stratum
   is termwise deep enough, while the last stratum collapses to the inverse-
-  square power sum on \(\mathbb F_p^\times\).
+  square power sum on $\mathbb F_p^\times$.
 - **Status:** Complete unchecked elementary proof; priority preliminary.
 - **Proof:** [Enhanced A219562 tower](related-results/A219562EnhancedTower.md)
 - **Exact checker:** [`verify_a219562_enhanced_tower.py`](verification/related/verify_a219562_enhanced_tower.py)
 
 ### A333-COSTER — complete A333593 tower
 
-- **Claim:** For every prime \(p\ge5\) and positive integers \(n,r\),
-  \(A(np^r)\equiv A(np^{r-1})\pmod {p^{3r}}\) for A333593.
+- **Claim:** For every prime $p\ge5$ and positive integers $n,r$,
+  $A(np^r)\equiv A(np^{r-1})\pmod {p^{3r}}$ for A333593.
 - **Source status:** Named open problem.
 - **Status:** Complete reduction to Coster's published generalized Apéry
   theorem and the Jacobsthal--Kazandzidis binomial congruence; priority of
@@ -186,30 +195,30 @@ proof.
 
 ### BALA-BINOMIAL — A357509, A357568, and A364506
 
-- **Claim 1:** For every prime \(p\ge5\), every \(r\ge2\), and all
-  integers \(j,k\), the complete A357509 family
-  \[
+- **Claim 1:** For every prime $p\ge5$, every $r\ge2$, and all
+  integers $j,k$, the complete A357509 family
+  ```math
   U_{j,k}(N)=
   k^2(k-1)\binom{jN}{N}
   -j^2(j-1)\binom{kN}{N}
-  \]
+  ```
   satisfies
-  \[
+  ```math
   U_{j,k}(p^r)\equiv U_{j,k}(p^{r-1})
   \pmod {p^{3r+3}}.
-  \]
-- **Claim 2:** For every odd prime \(p\), every \(r\ge2\), and every
-  \(k\ge1\), the full family on A357568 satisfies
-  \[
+  ```
+- **Claim 2:** For every odd prime $p$, every $r\ge2$, and every
+  $k\ge1$, the full family on A357568 satisfies
+  ```math
   9\binom{2p^r}{p^r}^{k}
   -k2^k\binom{3p^r}{p^r}
   \equiv
   9\binom{2p^{r-1}}{p^{r-1}}^{k}
   -k2^k\binom{3p^{r-1}}{p^{r-1}}
   \pmod {p^{3r+3}}.
-  \]
+  ```
 - **Claim 3:** Every row of A364506 satisfies its conjectured
-  \(p^{3r}\) tower for \(p\ge5\).
+  $p^{3r}$ tower for $p\ge5$.
 - **Source status:** Three named OEIS conjectures. The first two proofs use
   one universal reduced-unit quotient cancellation; the third is a
   reduction to the classical binomial scaling theorem.
@@ -229,7 +238,10 @@ proof.
   $p-1\mid2m-2$ and $p\nmid2m-5$.
 - **Source status:** Claim 1 is the named A357510 conjecture. Claim 2
   proves the prime slice of A357512 and corrects its proposed
-  exceptional-prime table; the composite-$n$ statement remains open.
+  exceptional-prime table.
+- **Composite indices:** Section 5 gives $n^4\mid U_5(n-1)$ whenever
+  $\gcd(n,6)=1$. See [Savitt’s extension](CITATIONS.md#odd-apéry-moments)
+  for general odd moments.
 - **Status:** Complete unchecked elementary proof; priority preliminary.
 - **Proof:** [Apéry odd moments at the prime boundary](related-results/AperyOddMomentPrimeClassification.md)
 - **Exact checker:** [`verify_apery_odd_moment_prime_classification.py`](verification/related/verify_apery_odd_moment_prime_classification.py)
@@ -240,7 +252,7 @@ proof.
   integers $n,r$,
   $A_{\alpha,\beta}(np^r)\equiv
   A_{\alpha,\beta}(np^{r-1})\pmod {p^{3r}}$, where
-  $A_{\alpha,\beta}(N)=[x^N]((1+x)^\alpha(1-x)^\beta)^N$.
+  $A_{\alpha,\beta}(N)=[x^N]\,((1+x)^\alpha(1-x)^\beta)^N$.
 - **Exceptional odd prime:** The uniform modulus at $p=3$ is $3^{3r-1}$.
 - **Named records:** A002003, A348410, A351857, A352373, A370101, and
   A370102.
@@ -256,7 +268,7 @@ proof.
 ### BALA-RAYS - A119258 rays and Chebyshev coefficient towers
 
 - **Claim 1:** For integers $a,b$ and $c\geq0$, the coefficient
-  $C_{a,b;c}(N)=[x^{cN}](1+x)^{aN}(1-x)^{bN}$ satisfies the full
+  $C_{a,b;c}(N)=[x^{cN}]\,(1+x)^{aN}(1-x)^{bN}$ satisfies the full
   $p^{3r}$ adjacent tower for every $p\geq5$; at $p=3$ the uniform modulus
   is $3^{3r-1}$.
 - **Claim 2:** If $T(N,K)$ is A119258 and $A>B\geq1$, then
@@ -279,15 +291,15 @@ proof.
 
 - **Claim:** For fixed nonzero integers $a_j$, positive integers $b_j,c$,
   and
-  \[
+  ```math
   P_N(X)=\sum_{k=0}^{cN}
   \left(\prod_{j=1}^d\binom{a_jN}{b_jk}\right)X^k,
-  \]
+  ```
   every odd prime $p$ with $p\nmid b_j$ for all $j$ satisfies
-  \[
+  ```math
   P_{np^r}(X)\equiv P_{np^{r-1}}(X^p)
   \pmod {p^{\min\{dr,\,3r-\epsilon_p\}}},
-  \]
+  ```
   coefficientwise, where $\epsilon_3=1$ and $\epsilon_p=0$ for $p\ge5$.
 - **Consequences:** Two factors give a quadratic tower; three or more give
   a cubic tower for $p\ge5$. Evaluation at $X=1$ and $X=-1$ classifies
@@ -315,15 +327,15 @@ proof.
 
 - **Claim:** If $F=1+x+xF^2$ with $F(0)=1$, then for all positive
   $R,S,n,r$ and every odd prime $p$,
-  \[
+  ```math
   [x^{Rnp^r}]F(x)^{Snp^r}
   \equiv [x^{Rnp^{r-1}}]F(x)^{Snp^{r-1}}
   \pmod {p^{2r}}.
-  \]
+  ```
 - **Mechanism:** Lagrange inversion produces the locally integral summand
-  \[
+  ```math
   \frac{SN}{SN+2j}\binom{RN}{j}\binom{SN+2j}{RN}.
-  \]
+  ```
   Unit-index terms contain two independent $p^r$ factors. Divisible-index
   terms transfer through a product of two adjacent Jacobsthal quotients.
 - **Boundary:** No exclusions are needed when $p$ divides $R$ or $S$.
@@ -336,13 +348,13 @@ proof.
 ### INDEX-COMPANION - full towers for the substitution companions
 
 - **Claim:** For every $p\ge5$ and positive $n,c,r$, both
-  \[
+  ```math
   \sum_{k=0}^{N}\binom{-N}{k}\binom Nk\binom{2k}{N}\binom{N+k}{k}
-  \]
+  ```
   and
-  \[
+  ```math
   \sum_{k=0}^{cN}\binom{-N}{k}^2\binom{2k}{N}\binom{N+k}{k}
-  \]
+  ```
   take congruent values at $N=np^r$ and $N=np^{r-1}$ modulo $p^{3r}$.
 - **Mechanism:** Scaled indices transfer by adjacent binomial scaling.
   Doubling the coefficient index converts the two Lucas carry states into
@@ -360,12 +372,12 @@ proof.
 
 - **Claim:** For positive integers $a,b,c$, every prime $p\geq5$, and all
   $n,r\geq1$,
-  \[
+  ```math
   \sum_{k=0}^{cnp^r}\binom{-anp^r}{k}\binom{-bnp^r}{k}
   \equiv
   \sum_{k=0}^{cnp^{r-1}}\binom{-anp^{r-1}}{k}
   \binom{-bnp^{r-1}}{k}\pmod {p^{3r}}.
-  \]
+  ```
 - **Consequences:** This proves Bala's $u(N)$ cubic tower and the cubic
   tower for every positive-parameter member
   $\sum_{k=0}^{AN}\binom{BN+k-1}{k}^2$ surrounding A333592.
@@ -386,11 +398,11 @@ proof.
 
 - **Claim:** For every positive-slope prefix $U_{a,b;c}$, prime $p\geq5$,
   and $n,r\geq1$, the normalized defect has the explicit first residue
-  \[
+  ```math
   \frac{U_{a,b;c}(np^r)-U_{a,b;c}(np^{r-1})}{p^{3r}}
   \equiv n^3\operatorname{CT}\mathscr B_{p;a,b,c}G^{np^{r-1}}
   \pmod p,
-  \]
+  ```
   where $\mathscr B_{p;a,b,c}$ is a single $p$-integral Cartier kernel.
 - **Consequences:** The ordinary cubic exponent is sharp exactly when this
   moment is nonzero. A vanishing moment gives at least one extra power of
@@ -398,11 +410,11 @@ proof.
   this first-defect shell.
 - **Stabilization reduction:** The difference between normalized defects at
   adjacent levels equals
-  \[
+  ```math
   n^3\operatorname{CT}
   (\mathcal C_p\mathscr B_{p;a,b,c}-\mathscr B_{p;a,b,c})G^{np^{r-2}}
   \pmod p.
-  \]
+  ```
   A finite-logarithm calculation and a piecewise-linear Green kernel prove
   the stronger coefficientwise identity
   $\mathcal C_p\mathscr B=\mathscr B\pmod p$. Hence the first normalized
@@ -419,10 +431,10 @@ proof.
 
 - **Claim:** Bala's growing-modulus conjecture is equivalent, without any
   division, to
-  \[
+  ```math
   u(np^r)-(1+p^3)u(np^{r-1})+p^3u(np^{r-2})
   \equiv0\pmod {p^{5r-2-\delta_p}}.
-  \]
+  ```
 - **Mechanism:** The left side has an exact decomposition into the unit,
   once-scaled, and twice-scaled valuation shells. None generally reaches
   the target separately. The quartic coefficient lift controls degree four;
@@ -492,17 +504,15 @@ proof.
 
 ### STRAUB-5 — prime-five multivariate Apéry packet
 
-- **Claim:** The cubic part of Straub's multivariate Apéry coefficient
-  theorem extends from its published range \(p>5\) to \(p=5\).
-- **Named records:** This closes the \(p\geq5\) towers stated on A108625,
-  A143007, and A177316.
-- **Mechanism:** At \(p=5\), Jacobsthal scaling loses no valuation because
-  \(12\) is a 5-adic unit. The remaining signed reciprocal-square block
-  vanishes by unit permutation for sign \(+1\) and complementary pairing for
-  sign \(-1\).
-- **Source status:** Published theorem for \(p>5\), with a proved-here
-  boundary extension at \(p=5\).
-- **Status:** Complete proof candidate; independent review pending.
+- **Claim:** Straub’s Theorem 3.2(b) includes $p=5$ in the cubic
+  congruence. The local calculation checks this endpoint.
+- **Named records:** A108625, A143007 and A177316.
+- **Mechanism:** At $p=5$, Jacobsthal scaling loses no valuation because
+  $12$ is a 5-adic unit. The remaining signed reciprocal-square block
+  vanishes by unit permutation for sign $+1$ and complementary pairing for
+  sign $-1$.
+- **Source status:** Published theorem for $p\ge5$.
+- **Status:** Source reconciliation and independent endpoint check.
 - **Proof:** [Straub prime-five coefficient packet](related-results/StraubPrimeFiveCoefficientPacket.md)
 - **Exact checker:** [`verify_straub_prime5_packet.py`](verification/related/verify_straub_prime5_packet.py)
 
@@ -528,18 +538,18 @@ proof.
 
 - **Claim:** For every $d\ge2$, $q\ge3$, prime $p\ge5$, and
   positive integers $n,r$, the multivariate polynomial
-  \[
+  ```math
   \mathcal P_{d,q,N}(\mathbf X)=
   \sum_{b_1+\cdots+b_d=N}
   \binom{N}{b_1,\ldots,b_d}^{q}\mathbf X^{\mathbf b}
-  \]
+  ```
   satisfies
-  \[
+  ```math
   \mathcal P_{d,q,np^r}(\mathbf X)
   \equiv
   \mathcal P_{d,q,np^{r-1}}(\mathbf X^p)
   \pmod {p^{3r}}.
-  \]
+  ```
   The theorem also holds at $p=3$ when $3\mid q$, and at $p=2$
   when $4\mid q$.
 - **Source status:** Named open problem at $d=q=3$, strengthened.
@@ -551,7 +561,7 @@ proof.
 
 ### A132303-TRICUBE — trinomial-coefficient cube tower
 
-- **Claim:** If $t(N,k)=[z^k](1+z+z^2)^N$, then for every prime
+- **Claim:** If $t(N,k)=[z^k]\,(1+z+z^2)^N$, then for every prime
   $p\ge5$ and positive integers $n,r$,
 
   ```math
@@ -605,29 +615,29 @@ proof.
 
 ### A245926-ALG — algebraic coefficient identity and quadratic tower
 
-- **Claim:** If \(a(N)\) is A245926, then
+- **Claim:** If $a(N)$ is A245926, then
 
   ```math
   a(N)=[x^N]
   \left(\frac{(1+x+x^2)(1+x)^2}{(1-x)^2}\right)^N,
   ```
 
-  and, for every prime \(p\ge5\),
+  and, for every prime $p\ge5$,
 
   ```math
   a(np^r)\equiv a(np^{r-1})\pmod {p^{2r}}.
   ```
 
-- **Representation proof:** For \(y=z\Phi(y)\), Lagrange inversion gives
-  the coefficient generating function as \(zy'/y\). The substitution
-  \(u=(1+y)/(1-y)\), \(v=u^2\) reduces the kernel equation to
-  \(3zv^2+(z-1)v+1=0\), whose discriminant is \(1-14z+z^2\); eliminating
-  \(v\) recovers exactly the algebraic generating function on A245926.
+- **Representation proof:** For $y=z\Phi(y)$, Lagrange inversion gives
+  the coefficient generating function as $zy'/y$. The substitution
+  $u=(1+y)/(1-y)$, $v=u^2$ reduces the kernel equation to
+  $3zv^2+(z-1)v+1=0$, whose discriminant is $1-14z+z^2$; eliminating
+  $v$ recovers exactly the algebraic generating function on A245926.
 - **Congruence proof:** The kernel factors as
-  \((1-x^3)(1-x^2)^2/(1-x)^5\). At \(p\ge5\), the reduced Frobenius
-  logarithm has no exponent divisible by \(p\), so the linear defect has
+  $(1-x^3)(1-x^2)^2/(1-x)^5$. At $p\ge5$, the reduced Frobenius
+  logarithm has no exponent divisible by $p$, so the linear defect has
   zero constant term and every higher exponential term contains
-  \(p^{2r}\).
+  $p^{2r}$.
 - **Status:** Complete unchecked elementary proof; priority preliminary.
 - **Proof:** [A245926 algebraic coefficient tower](related-results/A245926AlgebraicCoefficientTower.md)
 - **Exact checker:** [`verify_a245926_algebraic_coefficient.py`](verification/related/verify_a245926_algebraic_coefficient.py)
@@ -657,11 +667,10 @@ proof.
 
   Both differences have valuation exactly two, so the all-$k$ conjecture
   and the broader coefficient-slope family are false.
-- **Surviving target:** The named A351858 sequence has $k=2$. Its stated
-  primes satisfy $p\ge5$, so these step-ramification counterexamples do not
-  apply; that named cubic tower remains open.
-- **Status:** Complete exact counterexample to the family claim; named case
-  partial/open; priority preliminary.
+- **Named case:** Sections 5–7 treat $k=2$ for primes $p\ge5$ by a
+  six-residue Cartier calculation.
+- **Status:** Complete proof candidate for the named case, with
+  counterexamples to the two broader statements. Independent review pending.
 - **Proof:** [A351858 cyclotomic-family boundary](related-results/A351858CyclotomicFamilyBoundary.md)
 - **Exact checker:** [`verify_a351858_cyclotomic_boundary.py`](verification/related/verify_a351858_cyclotomic_boundary.py)
 
@@ -686,10 +695,9 @@ proof.
   every $p\ge5$, including $p\mid d$. It also proves the $p=3$ tower when
   $3\mid d$. The line $d=0$ is the explicit parity sequence
   $-1-3(-1)^{cN-1}$.
-- **Open boundary:** Only $p=3$ with $3\nmid(c+s)$ remains. This includes
-  the named $(c,s)=(1,1)$ ternary case; exact tests support but do not prove
-  the extra power.
-- **Status:** Complete reduction and partial family proof.
+- **Ternary case:** Section 4 treats $3\nmid(c+s)$ by cancellation
+  between the quadratic and cubic exponential terms.
+- **Status:** Complete proof candidate for all $p\ge3$. Independent review pending.
 - **Proof:** [A263843 reversion reduction](related-results/A263843ReversionCoefficientReduction.md)
 - **Exact checker:** [`verify_a263843_reversion_reduction.py`](verification/related/verify_a263843_reversion_reduction.py)
 
@@ -902,16 +910,16 @@ proof.
 
 ### COEFF-POWER-GAUSS — integral coefficient roots and universal baseline
 
-- **Claim:** If \(A(1)=c>0\), \(c\mid A(n)\), and \(A(n)/c\) has the
-  Gauss property, then the unique series \(F\) defined by
+- **Claim:** If $A(1)=c>0$, $c\mid A(n)$, and $A(n)/c$ has the
+  Gauss property, then the unique series $F$ defined by
 
   ```math
   [x^n]F(x)^{cn}=A(n)
   ```
 
-  is integral. Its exponential companion \(E\) is integral, the two
+  is integral. Its exponential companion $E$ is integral, the two
   variable-power families satisfy an exact Lagrange identity, and every
-  integral series \(H\) satisfies
+  integral series $H$ satisfies
 
   ```math
   [x^{np^r}]H(x)^{knp^r}
@@ -921,12 +929,13 @@ proof.
   ```
 
 - **Applications:** Resolves the displayed root-integrality assertions on
-  A002897, A008978, and A113424 and supplies their all-prime \(p^r\)
+  A002897, A008978, and A113424 and supplies their all-prime $p^r$
   coefficient-power baseline.
 - **Boundary:** The universal exponent is sharp. The stronger
   A008978/A113424 \(p^{3r}\) conjectures remain open.
 - **Mechanism:** Euler exponents, formal inversion and Lagrange inversion,
   followed by cyclic word orbits and integer LTE.
+- **Later work:** [December update on A113424](https://github.com/rbajaj5/a183068-supercongruence/pull/127).
 - **Status:** Complete elementary theorem; application priority
   preliminary.
 - **Proof:** [Integral coefficient roots and the universal Gauss baseline](related-results/CoefficientPowerGaussBaseline.md)
@@ -946,22 +955,23 @@ proof.
   ```
 
   where the four symbols are the adjacent defects of A005258, A005259,
-  and their shifted sequences, and \(L_1=5\), \(L_r=3r+3\) for \(r\ge2\).
-- **Strengthening:** For \(p\ge7\), the four-coordinate defect vector is
-  one-dimensional modulo \(p^{L_r}\).  A polynomial closure lemma explains
+  and their shifted sequences, and $L_1=5$, $L_r=3r+3$ for $r\ge2$.
+- **Strengthening:** For $p\ge7$, the four-coordinate defect vector is
+  one-dimensional modulo $p^{L_r}$.  A polynomial closure lemma explains
   both nonlinear exponent choices by their gradients.
-- **Boundary:** The isolated \(p=3\) claim on A357506 is verified exactly.
-- **Status:** Complete algebraic reduction; the three displayed defect
-  congruences remain open.
+- **Boundary:** The isolated $p=3$ claim on A357506 is verified exactly.
+- **Status:** Algebraic reduction in this repository. See the
+  [later proofs of the three relations](related-results/AperyRankOneDefectPacket.md#7-later-work).
 - **Proof:** [The Apéry enhanced-congruence packet](related-results/AperyRankOneDefectPacket.md)
 - **Exact checker:** [`verify_apery_rank_one_defect.py`](verification/related/verify_apery_rank_one_defect.py)
 
 ### BALA-TOWERS — remaining higher-level Bala tower queue
 
-- **Claim:** The A365029 \(p^{3r}\) tower for \(r\ge3\) is the retained
-  first-queue target.
-- **Source status:** Named open problems.
-- **Status:** Reduction plus computation. A365029 is proved through \(r=2\)
+- **Claim:** For A365029, the target beyond the first two levels is
+  $a(np^r)\equiv a(np^{r-1})\pmod{p^{3r}}$ for $p\ge5$, $n\ge1$ and $r\ge3$.
+- **Later work:** [Kapre and Bereiter](CITATIONS.md#a365029) give proofs
+  for the full tower.
+- **Status:** Reduction plus computation. A365029 is proved through $r=2$
   and reduced above it by an [exact all-level digit factorization](related-results/A365029AllLevelDigitReduction.md)
   to one complete-digit cancellation, verified through four levels. The complete enhanced
   A375178 exponent family and its signed companions are now proved
@@ -987,7 +997,7 @@ proof.
 
 - **Claim:** The depth-$3$ subfamily satisfies an all-prime $p^{3r}$
   congruence.
-- **Dyadic status:** Included by the theorem's explicit \(p=2\) compensation
+- **Dyadic status:** Included by the theorem's explicit $p=2$ compensation
   clause, not by the odd-prime scaling exponent alone.
 - **Status:** Complete proof candidate; internal recheck passed, independent
   review and priority pending.
@@ -1136,19 +1146,19 @@ proof.
 
 ### WALK-FROB — finite lattice-walk Frobenius congruences
 
-- **Claim:** If \(M\) is a finite matrix over a number ring and
-  \(a_N=\operatorname{tr}(M^N)\), then at a prime ideal with a Frobenius lift
-  \(\sigma\),
-  \[
+- **Claim:** If $M$ is a finite matrix over a number ring and
+  $a_N=\operatorname{tr}(M^N)$, then at a prime ideal with a Frobenius lift
+  $\sigma$,
+  ```math
   a_{np^r}\equiv\sigma(a_{np^{r-1}})\pmod{\mathfrak p^r}.
-  \]
-  This yields explicit split/inert tables over \(\mathbb Z[i]\) and
-  \(\mathbb Z[\omega]\), plus ramified uniformizer congruences at \(1+i\)
-  and \(1-\omega\). Weighted closed-walk counts and periodic finite-width
+  ```
+  This yields explicit split/inert tables over $\mathbb Z[i]$ and
+  $\mathbb Z[\omega]$, plus ramified uniformizer congruences at $1+i$
+  and $1-\omega$. Weighted closed-walk counts and periodic finite-width
   transfer-matrix partition functions are immediate applications.
 - **Boundary:** This does not assert a congruence for unrestricted
   infinite-lattice self-avoiding-walk counts, and it does not use the
-  conjectural \(\mathrm{SLE}_{8/3}\) scaling limit as a proof step.
+  conjectural $\mathrm{SLE}_{8/3}$ scaling limit as a proof step.
 - **Source status:** Structural follow-on. The unramified part is standard
   number-field Gauss-congruence infrastructure; priority of the ramified
   formulation is not established.
@@ -1160,8 +1170,8 @@ proof.
 
 - **Claim:** If a Gaussian-integer-valued observable on a finite Boolean
   cube changes sign under global bit complementation, its integral
-  noise-stability polynomial \(\mathcal N_g\) satisfies, at every Gaussian
-  prime \(\varpi\),
+  noise-stability polynomial $\mathcal N_g$ satisfies, at every Gaussian
+  prime $\varpi$,
 
   $$
     \mathcal N_g(\varpi^r)
@@ -1192,17 +1202,17 @@ proof.
 
 ### BINOMIAL-POWER — all-prime binomial-power polynomial tower
 
-- **Claim:** For \(m\ge3\) and
-  \(P_N^{(m)}(X)=\sum_k\binom Nk^mX^k\),
-  \[
+- **Claim:** For $m\ge3$ and
+  $P_N^{(m)}(X)=\sum_k\binom Nk^mX^k$,
+  ```math
   P_{np^r}^{(m)}(X)\equiv P_{np^{r-1}}^{(m)}(X^p)
   \pmod {p^{E_{p,m}(r)}},
-  \]
+  ```
   where
-  \(E_{p,m}(r)=3r-\varepsilon_p+v_p(m)\) and
-  \(\varepsilon_2=2,\varepsilon_3=1,\varepsilon_p=0\) for \(p\ge5\).
-  Evaluation at \(X=i\) gives the split/inert Gaussian theorem and the
-  ramified \(i\mapsto-1\) cross-twist.
+  $E_{p,m}(r)=3r-\varepsilon_p+v_p(m)$ and
+  $\varepsilon_2=2,\varepsilon_3=1,\varepsilon_p=0$ for $p\ge5$.
+  Evaluation at $X=i$ gives the split/inert Gaussian theorem and the
+  ramified $i\mapsto-1$ cross-twist.
 - **Status:** Complete elementary deduction; literature priority not
   established.
 - **Proof:** [Binomial-power Frobenius theorem](related-results/BinomialPowerFrobeniusTheorem.md)
@@ -1211,22 +1221,22 @@ proof.
 ### QUADRATIC-GAUSSIAN — A005259 and A333592-family polynomial towers
 
 - **Claim:** If
-  \[
+  ```math
   \mathcal A_N(X)=
   \sum_k\left(\binom Nk\binom{N+k}k\right)^2X^k
-  \]
+  ```
   and
-  \[
+  ```math
   \mathcal B_N^{u,v}(X)=
   \sum_{k=0}^{uN}\binom{vN+k-1}k^2X^k,
-  \]
-  then, for either family \(\mathcal F\),
-  \[
+  ```
+  then, for either family $\mathcal F$,
+  ```math
   \mathcal F_{np^r}(X)\equiv
   \mathcal F_{np^{r-1}}(X^p)\pmod {p^{2r}}
-  \]
-  for every prime \(p\), with \(u,v\ge1\) in the second family.
-  Evaluation at \(X=i\) gives the split, inert, and ramified Gaussian
+  ```
+  for every prime $p$, with $u,v\ge1$ in the second family.
+  Evaluation at $X=i$ gives the split, inert, and ramified Gaussian
   specializations.
 - **Status:** Complete elementary deduction from classical scaling. The named
   A333592 untwisted cubic specialization is separately closed by the
@@ -1238,22 +1248,22 @@ proof.
 ### CYCLOTOMIC-PAIR — A228960 and A350383 coefficientwise towers
 
 - **Claim:** If
-  \[
+  ```math
   \mathcal C_N(X)=\sum_{3k\le N}\binom Nk\binom N{3k}X^k
-  \]
+  ```
   and
-  \[
+  ```math
   \mathcal D_N(X)=
   \sum_{3k\le N}(-1)^{N-k}
   \binom{N+k-1}k\binom N{3k}X^k,
-  \]
-  then, for either family \(\mathcal F\) and every prime \(p\ge5\),
-  \[
+  ```
+  then, for either family $\mathcal F$ and every prime $p\ge5$,
+  ```math
   \mathcal F_{np^r}(X)\equiv
   \mathcal F_{np^{r-1}}(X^p)\pmod {p^{2r}}.
-  \]
-  At \(X=1\) this proves the named A228960 and A350383 conjectures; at
-  \(X=i\) it gives their split/inert Gaussian specializations.
+  ```
+  At $X=1$ this proves the named A228960 and A350383 conjectures; at
+  $X=i$ it gives their split/inert Gaussian specializations.
 - **Status:** Complete elementary proof candidate with explicit small-prime
   counterexamples; priority search preliminary. The broader scalar
   rational-function conjecture is closed separately by CYCLOTOMIC-RATIONAL.
@@ -1262,20 +1272,20 @@ proof.
 
 ### CYCLOTOMIC-RATIONAL — general cyclotomic rational-framing tower
 
-- **Claim:** Let \(f\) be a finite quotient of cyclotomic products, \(k>0\),
-  and \(m\in\mathbb Z\). Write
-  \(f(x)/f(0)=\prod_d(1-x^d)^{c_d}\). For every odd prime \(p\) dividing
-  none of the finitely many steps with \(c_d\ne0\),
-  \[
+- **Claim:** Let $f$ be a finite quotient of cyclotomic products, $k>0$,
+  and $m\in\mathbb Z$. Write
+  $f(x)/f(0)=\prod_d(1-x^d)^{c_d}$. For every odd prime $p$ dividing
+  none of the finitely many steps with $c_d\ne0$,
+  ```math
   [x^{knp^r}]f(x)^{mnp^r}
   \equiv
   [x^{knp^{r-1}}]f(x)^{mnp^{r-1}}
   \pmod {p^{2r}}.
-  \]
+  ```
   This proves the general all-but-finitely-many-primes principle printed on
   A228960 and A350383, including negative power parameters.
 - **Status:** Complete elementary proof candidate. The reduced Frobenius
-  logarithm has no support on the \(p\)-sublattice, so its linear
+  logarithm has no support on the $p$-sublattice, so its linear
   constant-term defect vanishes exactly; every higher exponential degree
   supplies the quadratic valuation. Literature priority is unestablished.
 - **Proof:** [Cyclotomic rational-framing tower](related-results/CyclotomicRationalFramingTower.md)
@@ -1283,26 +1293,26 @@ proof.
 
 ### EULER-PRODUCT — colored product Frobenius tower
 
-- **Claim:** For \(d\ge1\), finitely many colors, arbitrary integers
-  \(h_{\nu,m}\), and
-  \[
+- **Claim:** For $d\ge1$, finitely many colors, arbitrary integers
+  $h_{\nu,m}$, and
+  ```math
   \mathcal E_N(\mathbf Z)=
   [x^N]\prod_{\nu,m}
   (1-Z_\nu x^m)^{Nh_{\nu,m}m^d},
-  \]
+  ```
   every odd prime satisfies
-  \[
+  ```math
   \mathcal E_{np^r}(\mathbf Z)\equiv
   \mathcal E_{np^{r-1}}(\mathbf Z^p)\pmod {p^{2r}}.
-  \]
-  This proves A281267 by the specialization \(d=1\), \(h_m=1\), \(Z=1\),
+  ```
+  This proves A281267 by the specialization $d=1$, $h_m=1$, $Z=1$,
   proves the quadratic product families in Bala's A380290/A380291 notes,
   including all integral mixed powers, and gives the split/inert Gaussian
-  specialization at \(Z=i\).
+  specialization at $Z=i$.
 - **Status:** Complete elementary proof candidate closing A281267. For
   A380290 this is a quadratic baseline, not the stronger conjectured
   untwisted cubic tower.
-  The coefficientwise and Gaussian exponents are sharp; \(d=0\) and \(p=2\)
+  The coefficientwise and Gaussian exponents are sharp; $d=0$ and $p=2$
   have explicit counterexamples.
 - **Proof:** [Colored Euler-product theorem](related-results/EulerProductGaussianTower.md)
 - **Exact checker:** [`verify_euler_product_gaussian_tower.py`](verification/related/verify_euler_product_gaussian_tower.py)
@@ -1310,18 +1320,18 @@ proof.
 ### MODULAR-PRIME — seven modular-product OEIS records
 
 - **Claim:** For
-  \[
+  ```math
   F(x)=\prod_{m\ge1}(1-x^m)^{h_m},
   \qquad h_m\in\mathbb Z,
-  \]
-  and every odd prime \(p\),
-  \[
+  ```
+  and every odd prime $p$,
+  ```math
   [x^p]F(x)^p\equiv-h_1-ph_p\pmod {p^2}.
-  \]
+  ```
   This proves the displayed prime-level claims on A008485, A008705,
   A270913, and A270919. A separate logarithmic splitting proves
-  \(a(2p)\equiv p-1\pmod {p^2}\) for A008705. Specializing EULER-PRODUCT
-  closes the full \(p^{2r}\) towers on A255672, A270922, and A270924.
+  $a(2p)\equiv p-1\pmod {p^2}$ for A008705. Specializing EULER-PRODUCT
+  closes the full $p^{2r}$ towers on A255672, A270922, and A270924.
 - **Status:** Complete elementary proof candidate for seven named records,
   with four additional quadratic baselines. A229452 has the separate
   partial result, while A049505 and A008793 are complete follow-ons below.
@@ -1331,42 +1341,43 @@ proof.
 
 ### A229452-ROOT — parameterized integral coefficient root
 
-- **Claim:** For every \(m\ge1\),
-  \[
+- **Claim:** For every $m\ge1$,
+  ```math
   B_m(n)=\frac{(mn)!}{m!(n!)^m}
-  \]
+  ```
   satisfies a strong all-prime multinomial Gauss tower. Therefore
-  \[
+  ```math
   E_m(x)=\exp\left(\sum_{n\ge1}\frac{B_m(n)}n x^n\right)
-  \]
-  is integral. Its canonical root \(F_m\) satisfies
-  \([x^n]F_m(x)^n=B_m(n)\) and
-  \(2[x^n]E_m(x)^n=[x^n]F_m(x)^{2n}\). The A229452 family
-  \(b_m(N)=[x^N]E_m(x)^N\) consequently satisfies an all-prime
-  \(p^r\) adjacent tower. More generally, every
-  \([x^{RN}]E_m(x)^{SN}\), with \(R\ge1\) and \(S\in\mathbb Z\), satisfies
+  ```
+  is integral. Its canonical root $F_m$ satisfies
+  $[x^n]F_m(x)^n=B_m(n)$ and
+  $2[x^n]E_m(x)^n=[x^n]F_m(x)^{2n}$. The A229452 family
+  $b_m(N)=[x^N]E_m(x)^N$ consequently satisfies an all-prime
+  $p^r$ adjacent tower. More generally, every
+  $[x^{RN}]E_m(x)^{SN}$, with $R\ge1$ and $S\in\mathbb Z$, satisfies
   the same baseline.
-- **Status:** Complete elementary proof of the record's all-\(m\)
+- **Status:** Complete elementary proof of the record's all-$m$
   integrality conjecture and universal baselines for both parameter
   families. The proposed \(p^{3r}\) towers for \(p\ge5\) remain open.
 - **Proof:** [A229452 coefficient-root baseline](related-results/A229452CoefficientRootBaseline.md)
+- **Later work:** [December update on A229452](https://github.com/rbajaj5/a183068-supercongruence/pull/127).
 - **Exact checker:** [`verify_a229452_coefficient_root.py`](verification/related/verify_a229452_coefficient_root.py)
 
 ### SYMBOX-4 — symmetric-box plane-partition tower
 
-- **Claim:** For every fixed integer \(c\geq1\), let \(B_c(N)\) count
-  plane partitions in an \(N\times N\times cN\) box. Every prime \(p\)
-  and all \(n,r\geq1\) satisfy
-  \[
+- **Claim:** For every fixed integer $c\geq1$, let $B_c(N)$ count
+  plane partitions in an $N\times N\times cN$ box. Every prime $p$
+  and all $n,r\geq1$ satisfy
+  ```math
   B_c(np^r)\equiv B_c(np^{r-1})^p\pmod {p^{4r}}.
-  \]
-- **Named consequences:** The specialization \(c=1\) is A008793,
-  \(c=2\) proves Conjecture 3 on A352656, and \(c=3\) proves Conjecture 2
+  ```
+- **Named consequences:** The specialization $c=1$ is A008793,
+  $c=2$ proves Conjecture 3 on A352656, and $c=3$ proves Conjecture 2
   on A352657.
 - **Mechanism:** Complementary factors split off the preceding level
   exactly. A reciprocal-interval involution supplies the full odd-prime
-  depth, including the exceptional factor at \(p=3\). At \(p=2\), even
-  \(c\) has three bonus powers in the local variable, while odd \(c\) is
+  depth, including the exceptional factor at $p=3$. At $p=2$, even
+  $c$ has three bonus powers in the local variable, while odd $c$ is
   completed by box complementation and a hyperfactorial valuation-doubling
   identity.
 - **Status:** Complete elementary proof candidate for the full symmetric
@@ -1377,18 +1388,18 @@ proof.
 ### FACTRATIO-3 - balanced factorial-ratio cubic tower
 
 - **Claim:** Every balanced factorial ratio
-  \[
+  ```math
   F(N)=\prod_m((mN)!)^{c_m},\qquad \sum_m m c_m=0,
-  \]
+  ```
   whose values are $p$-integral satisfies
-  \[
+  ```math
   F(np^r)\equiv F(np^{r-1})\pmod {p^{3r}}
-  \]
+  ```
   for every prime $p\geq5$ and all $n,r\geq1$.
 - **Named consequences:** The integral sporadic factorial ratio A061164 and
   all 52 Bober ratios A295431--A295482 satisfy the full ordinary cubic tower.
 - **Mechanism:** A telescoping identity writes every balanced factorial
-  ratio as a Laurent product of \(\binom{jN}{N}\). Classical
+  ratio as a Laurent product of $\binom{jN}{N}$. Classical
   Ljunggren--Jacobsthal scaling then applies factor by factor.
 - **Status:** Complete deduction from a classical theorem. The mechanism is
   broad but not claimed as new; no assertion is made for $p=2,3$.
@@ -1433,16 +1444,16 @@ proof.
 
 ### A008793-CUBE — nonlinear cube-plane-partition tower
 
-- **Claim:** For the number \(A(N)\) of plane partitions in an
-  \(N\)-cube, every prime \(p\) and all \(n,r\ge1\) satisfy
-  \[
+- **Claim:** For the number $A(N)$ of plane partitions in an
+  $N$-cube, every prime $p$ and all $n,r\ge1$ satisfy
+  ```math
   A(np^r)\equiv A(np^{r-1})^p\pmod {p^{4r}}.
-  \]
-- **Mechanism:** Complementary factors give \(A(N)=2^NP(N)\). Splitting
-  \(P(pN)\) by \(p\mid s\) extracts \(P(N)^p\) exactly. Reduced-residue
-  reciprocal blocks force the remaining unit product to depth \(4r\) at
-  odd primes. At \(p=2\), its sharp depth is two powers shorter, and the
-  uniform evenness of \(A(N)\) supplies exactly those two powers.
+  ```
+- **Mechanism:** Complementary factors give $A(N)=2^NP(N)$. Splitting
+  $P(pN)$ by $p\mid s$ extracts $P(N)^p$ exactly. Reduced-residue
+  reciprocal blocks force the remaining unit product to depth $4r$ at
+  odd primes. At $p=2$, its sharp depth is two powers shorter, and the
+  uniform evenness of $A(N)$ supplies exactly those two powers.
 - **Status:** Complete elementary proof candidate for the full named
   all-prime conjecture. No literature-priority claim is made.
 - **Proof:** [The A008793 cube-plane-partition tower](related-results/A008793CubePlanePartitionTower.md)
@@ -1451,19 +1462,19 @@ proof.
 ### A049505-SPP — symmetric-plane-partition product
 
 - **Claim:** If
-  \[
+  ```math
   a(N)=\prod_{1\le i\le j\le N}\frac{N+i+j-1}{i+j-1},
-  \]
-  then every odd prime \(p\) and every \(r\ge1\) satisfy
-  \[
+  ```
+  then every odd prime $p$ and every $r\ge1$ satisfy
+  ```math
   a(p^r)\equiv2^{(p^r+1)/2}\pmod {p^3}.
-  \]
+  ```
   This stronger evaluation implies all three congruences displayed on
-  A049505, including the \(p=2\) boundary of the third conjecture.
-- **Mechanism:** Pair the factor indexed by \(s=i+j-1\) with the factor
-  indexed by \(2p^r-s\). The pair is exactly
-  \(1+3p^{2r}/(s(2p^r-s))\). Only the final \(p\)-adic shell survives
-  modulo \(p^3\), and its weighted reciprocal-square sum vanishes.
+  A049505, including the $p=2$ boundary of the third conjecture.
+- **Mechanism:** Pair the factor indexed by $s=i+j-1$ with the factor
+  indexed by $2p^r-s$. The pair is exactly
+  $1+3p^{2r}/(s(2p^r-s))$. Only the final $p$-adic shell survives
+  modulo $p^3$, and its weighted reciprocal-square sum vanishes.
 - **Status:** Complete elementary proof of three named OEIS conjectures.
   No literature-priority claim is made.
 - **Proof:** [The three A049505 congruences](related-results/A049505SymmetricPlanePartitionCongruences.md)
@@ -1472,26 +1483,26 @@ proof.
 ### DYADIC-Q — binary Euler-product tower and hypercube defect
 
 - **Claim:** Every integral colored Euler product with degree weight
-  \(m^d\), \(d\ge1\), satisfies the sharp coefficientwise binary tower
-  \[
+  $m^d$, $d\ge1$, satisfies the sharp coefficientwise binary tower
+  ```math
   \mathcal E_{n2^r}(\mathbf Z)\equiv
   \mathcal E_{n2^{r-1}}(\mathbf Z^2)\pmod {2^{e(r)}},
   \qquad
   e(1)=1,\quad e(r)=2r\ (r\ge2).
-  \]
-  At \(r=1\), the exact missing bit is the coefficient of the quadratic
+  ```
+  At $r=1$, the exact missing bit is the coefficient of the quadratic
   operator
-  \(\mathfrak q(F)=(F^2-\phi(F))/2\bmod2\), an explicit degree-two Boolean
+  $\mathfrak q(F)=(F^2-\phi(F))/2\bmod2$, an explicit degree-two Boolean
   map on the two bit layers of the truncated coefficient vector.  After
-  division by \(\phi(F)\), this defect is additive on products and has a
+  division by $\phi(F)$, this defect is additive on products and has a
   closed logarithmic formula supported exactly on odd part sizes with odd
   exponent multiplicity.
 - **Source status:** Structural follow-on.
 - **Dyadic status:** Complete, including the binary scaling sign, the sharp
-  modulus-\(4\) counterexample, and restoration of the full quadratic
+  modulus-$4$ counterexample, and restoration of the full quadratic
   exponent at every later level.
 - **Status:** Complete unchecked elementary proof; the operator is standard
-  \(2\)-derivation infrastructure and no priority claim is made.
+  $2$-derivation infrastructure and no priority claim is made.
 - **Proof:** [Dyadic hypercube defect](related-results/DyadicHypercubeDefect.md)
 - **Exact checker:** [`verify_dyadic_hypercube_defect.py`](verification/related/verify_dyadic_hypercube_defect.py)
 
@@ -1511,7 +1522,7 @@ proof.
 
 - **Claim:** Every XOR test of finitely many dyadic defect coordinates is
   governed by an explicit alternating additive-convolution matrix over
-  \(\mathbb F_2\). Its rank and radical determine the complete plateaued
+  $\mathbb F_2$. Its rank and radical determine the complete plateaued
   Walsh spectrum, and finite Fourier inversion recovers every joint output
   count exactly. The same rank profile gives exact collision probability and
   chi-squared distance from uniform, together with support and
@@ -1523,14 +1534,14 @@ proof.
 
 ### HASH-MATROID — exact linear measurement law
 
-- **Claim:** For every finite nonempty \(A\subseteq\mathbb F_2^n\), if
-  \(M_A\) is the binary matroid represented by the distinct nonzero
-  differences \((A+A)\setminus\{0\}\), then a uniformly random linear map
-  \(L:\mathbb F_2^n\to\mathbb F_2^t\) is injective on \(A\) with probability
-  \[
+- **Claim:** For every finite nonempty $A\subseteq\mathbb F_2^n$, if
+  $M_A$ is the binary matroid represented by the distinct nonzero
+  differences $(A+A)\setminus\{0\}$, then a uniformly random linear map
+  $L:\mathbb F_2^n\to\mathbb F_2^t$ is injective on $A$ with probability
+  ```math
   \frac{\chi_{M_A}(2^t)}
        {2^{t\,\operatorname{rank}(M_A)}}.
-  \]
+  ```
   For each affine Walsh support in DYADIC-JOINT this specializes to the exact
   full-rank product formula and supplies a measurement-design certificate.
 - **Source status:** Known theorem/application: the general identity is the
@@ -1561,24 +1572,24 @@ proof.
   certificates.  If carry vanishing has depth $d$, transfer has depth
   $\kappa$, and the local loss is $\varepsilon$, the automatic exponent
   is
-  \[
+  ```math
   \min(d,\kappa)r-\delta(d,\kappa,\varepsilon),
-  \]
+  ```
   where
-  \[
+  ```math
   \delta=
   \begin{cases}
   \max(0,d+\varepsilon-\kappa),&d\le\kappa,\\
   \varepsilon,&d>\kappa.
   \end{cases}
-  \]
+  ```
   For finite-type $X/\mathbb F_q$, Frobenius-orbit decomposition also gives
-  \[
+  ```math
   \#X(\mathbb F_{q^{n\ell^r}})
   \equiv
   \#X(\mathbb F_{q^{n\ell^{r-1}}})
   \pmod{\ell^{r+v_\ell(n)}}.
-  \]
+  ```
   At split Gaussian primes, the local divisor of a rectangular product is
   exactly the count of lattice points on its lifted null lines.
 - **Status:** Complete elementary framework and routing synthesis; not a
@@ -1589,8 +1600,8 @@ proof.
 ### GBQ-PILOT — exact Gaussian-twist boundary experiment
 
 - **Claim:** In 195 exact adjacent-scale tests, A005260 retains exponent
-  \(3r\) for \(p\ge5\) and \(3r-1\) at \(p=3\), while A005259 and A333592
-  retain \(2r\). Exact equality witnesses reject naive cubic twisted claims;
+  $3r$ for $p\ge5$ and $3r-1$ at $p=3$, while A005259 and A333592
+  retain $2r$. Exact equality witnesses reject naive cubic twisted claims;
   all three observations are now proved by BINOMIAL-POWER and
   QUADRATIC-GAUSSIAN.
 - **Status:** Historical computational triage; its three positive targets
@@ -1600,14 +1611,14 @@ proof.
 
 ### CDE-DEFECT — Chowla--Dwork--Evans split-prime defect
 
-- **Claim:** The published Chowla--Dwork--Evans modulo-\(p^2\) theorem is
+- **Claim:** The published Chowla--Dwork--Evans modulo-$p^2$ theorem is
   equivalent to the normalized first-defect law
-  \[
+  ```math
   \frac{\binom{(p-1)/2}{(p-1)/4}-2a}{p}
   \equiv a q_p(2)-(2a)^{-1}\pmod p
-  \]
-  for \(p=a^2+b^2\), \(a\equiv1\pmod4\). Extra divisibility occurs exactly
-  when \(2a^2q_p(2)\equiv1\pmod p\).
+  ```
+  for $p=a^2+b^2$, $a\equiv1\pmod4$. Extra divisibility occurs exactly
+  when $2a^2q_p(2)\equiv1\pmod p$.
 - **Status:** Exact corollary of a published theorem; no novelty claim.
 - **Note:** [Split-prime defect](related-results/ChowlaDworkEvansSplitDefect.md)
 - **Exact checker:** [`verify_chowla_dwork_evans_defect.py`](verification/related/verify_chowla_dwork_evans_defect.py)
@@ -1622,14 +1633,14 @@ proof.
 
 ### BS-DWORK — Bhatt--Singh/Dwork period scaling
 
-- **Claim:** For \(A_d(n)=(dn)!/(n!)^d\), multinomial scaling and a
-  base-\(p\) digit-sum estimate give
-  \[
+- **Claim:** For $A_d(n)=(dn)!/(n!)^d$, multinomial scaling and a
+  base-$p$ digit-sum estimate give
+  ```math
   v_p(A_d(np^r)-A_d(np^{r-1}))
   \ge 3(r+v_p(n))-\epsilon_p+s_p(n)v_p(d!).
-  \]
+  ```
   This places an explicit all-prime supercongruence beside the
-  Bhatt--Singh \(F\)-pure-threshold tower for Fermat Calabi--Yau
+  Bhatt--Singh $F$-pure-threshold tower for Fermat Calabi--Yau
   hypersurfaces.
 - **Status:** Complete elementary deduction with exact checks; no novelty
   claim and priority unchecked.
@@ -1639,16 +1650,16 @@ proof.
 ### QUADRINOMIAL-2 — the two A005725 congruences
 
 - **Claim:** If
-  \[
+  ```math
   A(N)=[x^N](1+x+x^2+x^3)^N,
-  \]
-  then for every odd prime \(p\),
-  \[
+  ```
+  then for every odd prime $p$,
+  ```math
   A(np^r)\equiv A(np^{r-1})\pmod {p^{2r}}.
-  \]
-  If \(F(x)=1+x+x^2+x^3\) and
-  \(B(N)=[x^N](F(x)/F(-x))^N\), then
-  \(B(p)\equiv2\pmod {p^3}\) for every prime \(p\ge5\).
+  ```
+  If $F(x)=1+x+x^2+x^3$ and
+  $B(N)=[x^N]\,(F(x)/F(-x))^N$, then
+  $B(p)\equiv2\pmod {p^3}$ for every prime $p\ge5$.
 - **Status:** Complete elementary proof candidate closing both conjectures
   printed on A005725; priority not searched beyond the source record.
 - **Proof:** [Quadrinomial and ratio-coefficient congruences](related-results/QuadrinomialCoefficientOddPrimeTower.md)
@@ -1656,15 +1667,15 @@ proof.
 
 ### MIXED-STEP-2 — mixed positive/negative-binomial coefficient tower
 
-- **Claim:** For positive \(u,v,c\), put
-  \[
+- **Claim:** For positive $u,v,c$, put
+  ```math
   A_{u,v,c}(N)=[x^{cN}]\left(\frac{1+x^u}{1-x^v}\right)^N.
-  \]
-  If \(p\) is odd and \(p\nmid uv\), then
-  \[
+  ```
+  If $p$ is odd and $p\nmid uv$, then
+  ```math
   A_{u,v,c}(np^r)\equiv A_{u,v,c}(np^{r-1})\pmod {p^{2r}}.
-  \]
-  The specialization \((u,v,c)=(3,2,1)\) proves A246437.
+  ```
+  The specialization $(u,v,c)=(3,2,1)$ proves A246437.
 - **Status:** Complete elementary family theorem and named OEIS closure;
   priority not searched beyond the source record.
 - **Proof:** [Mixed-step coefficient tower](related-results/MixedStepCoefficientQuadraticTower.md)
@@ -1672,14 +1683,14 @@ proof.
 
 ### FF-DET - finite-field determinant bias
 
-- **Claim:** The additive determinant character sum over \(n\)-by-\(n\)
-  matrices over \(\mathbf F_q\) has an exact closed form. Its high-degree end
+- **Claim:** The additive determinant character sum over $n$-by-$n$
+  matrices over $\mathbf F_q$ has an exact closed form. Its high-degree end
   gives a uniform non-asymptotic Fourier-bias bound, while its low-degree end
   gives the sharp adjacent-extension identity
-  \[
+  ```math
   v_p(\mathcal S_n(p^r)-\mathcal S_n(p^{r-1}))
   =\frac{n^2-n+2}{2}(r-1).
-  \]
+  ```
 - **Status:** Complete elementary theorem with exact checks; new to this
   program. The rank count is classical; the sharp adjacent-extension
   valuation and two-ended formulation appear new in a targeted search, with
@@ -1690,12 +1701,12 @@ proof.
 ### FF-PFAFF - finite-field Pfaffian bias
 
 - **Claim:** The Pfaffian additive-character sum on alternating
-  \(2m\)-by-\(2m\) matrices has an exact closed form, Fourier bias of order
-  \(q^{-3}\), and the sharp adjacent-extension valuation
-  \[
+  $2m$-by-$2m$ matrices has an exact closed form, Fourier bias of order
+  $q^{-3}$, and the sharp adjacent-extension valuation
+  ```math
   v_p(\mathcal P_m(p^r)-\mathcal P_m(p^{r-1}))
   =(m^2-m+1)(r-1).
-  \]
+  ```
 - **Status:** Complete elementary theorem with exact checks. Alternating-rank
   counts are classical; the sharp valuation and two-ended formulation appear
   new in a targeted search, with priority provisional.
@@ -1704,13 +1715,13 @@ proof.
 
 ### FF-HYPERDET - hyperdeterminant Fourier packet
 
-- **Claim:** Cayley's \(2\times2\times2\) hyperdeterminant has explicit
+- **Claim:** Cayley's $2\times2\times2$ hyperdeterminant has explicit
   square/nonsquare fibers over every odd finite field. Its additive Fourier
   coefficient contains one quadratic Gauss sum; pairing the two quadratic
   character classes gives an integer sequence satisfying
-  \[
+  ```math
   v_p(\mathcal K(p^r)-\mathcal K(p^{r-1}))=8(r-1)
-  \]
+  ```
   for every odd prime. The same fibers determine the full Rényi profile,
   localize every divergence from uniformity on the three
   zero/square/nonsquare classes, make Pinsker asymptotically sharp, and give
@@ -1727,20 +1738,20 @@ proof.
 ### JC-ORBIT - primitive collision-orbit criterion
 
 - **Claim:** If
-  \[
+  ```math
   Z_a(T)=\exp\left(\sum_{n\geq1}a_nT^n/n\right)
         =\prod_{d\geq1}(1-T^d)^{-b_d},
-  \]
+  ```
   then the tower
-  \(a_{mp^r}\equiv a_{mp^{r-1}}\pmod {p^{hr}}\) for every prime and
+  $a_{mp^r}\equiv a_{mp^{r-1}}\pmod {p^{hr}}$ for every prime and
   level is equivalent to integrality of the Euler exponents together with
-  \(p^{(h-1)r}\mid b_{mp^r}\) whenever \(p\nmid m\). For a finite-field
-  collision scheme, \(b_d\) counts primitive closed collision points of
-  degree \(d\). In particular, the realizable Apéry and fourth-order Franel
-  sequences have primitive-orbit multiplicities divisible by \(p^{2r}\) at
-  lengths \(mp^r\), for \(p\ge5\) and \(p\nmid m\). The degree-three
+  $p^{(h-1)r}\mid b_{mp^r}$ whenever $p\nmid m$. For a finite-field
+  collision scheme, $b_d$ counts primitive closed collision points of
+  degree $d$. In particular, the realizable Apéry and fourth-order Franel
+  sequences have primitive-orbit multiplicities divisible by $p^{2r}$ at
+  lengths $mp^r$, for $p\ge5$ and $p\nmid m$. The degree-three
   Jacobian collision scheme is sharp at the ordinary Gauss level:
-  \(v_q(c(q)-c(1))=1\) in every odd characteristic \(q\ne3\), so neither
+  $v_q(c(q)-c(1))=1$ in every odd characteristic $q\ne3$, so neither
   a quadratic nor a cubic Bala-style tower follows from the Keller
   condition.
 - **Status:** Complete elementary Dold/Gauss synthesis and exact obstruction.
@@ -1752,19 +1763,18 @@ proof.
 ### CRYS-SUPPORT - crystalline support filtration and Frobenius ghosts
 
 - **Claim:** For a valid local crystalline-locus move on the difference word,
-  the codimension change is exactly \(0,-1\), or \(-2\), with change \(0\)
+  the codimension change is exactly $0,-1$, or $-2$, with change $0$
   precisely for the invertible boundary pair
-  \((1,0)\leftrightarrow(0,p)\), and change \(-2\) precisely for a
-  \(\theta\)- or \(\nu\)-move at \((0,0)\). More generally, every nested
-  pair \(S\subseteq T\) of Frobenius-stable, locally finite closed-point
-  supports has nonnegative primitive multiplicities \(b_d\) and relative
+  $(1,0)\leftrightarrow(0,p)$, and change $-2$ precisely for a
+  $\theta$- or $\nu$-move at $(0,0)$. More generally, every nested
+  pair $S\subseteq T$ of Frobenius-stable, locally finite closed-point
+  supports has nonnegative primitive multiplicities $b_d$ and relative
   ghost
-  \[
+  ```math
   a_n=\#(T\setminus S)^{F^n}=\sum_{d\mid n}d\,b_d.
-  \]
-  Hence \(a_{m\ell^r}\equiv a_{m\ell^{r-1}}\pmod
-  {\ell^{r+v_\ell(m)}}\), while a stronger \(\ell^{hr}\) tower is
-  equivalent to \(\ell^{(h-1)r}\mid b_{m\ell^r}\) for \(\ell\nmid m\).
+  ```
+  Hence $a_{m\ell^r}\equiv a_{m\ell^{r-1}}\pmod {\ell^{r+v_\ell(m)}}$, while a stronger $\ell^{hr}$ tower is
+  equivalent to $\ell^{(h-1)r}\mid b_{m\ell^r}$ for $\ell\nmid m$.
   The Barsotti--Tate/Steinberg exception has identical semisimple support
   and therefore zero relative ghost despite nontrivial stack geometry.
 - **Status:** Complete synthesis of the Kansal--Levin--Savitt
@@ -1777,20 +1787,20 @@ proof.
 ### JC-WL - all-degree weighted-lift collision theorem
 
 - **Claim:** If a normalized weighted-lift Keller map has generic fiber
-  degree \(n\), its finite-field collision obstruction is the projective
+  degree $n$, its finite-field collision obstruction is the projective
   second divided-difference curve
-  \[
+  ```math
   \frac{\Phi(t)-\Phi(r)-(t-r)\Phi'(r)}{(t-r)^2}=0
-  \]
-  of degree \(n-2\) and arithmetic genus
-  \((n-3)(n-4)/2\). The complete collision count is the sum of a Tate term,
+  ```
+  of degree $n-2$ and arithmetic genus
+  $(n-3)(n-4)/2$. The complete collision count is the sum of a Tate term,
   twice the curve's Frobenius trace, and explicit finite infinity,
   diagonal, and bitangency packets, with one boundary correction when the
   seed's linear coefficient vanishes. Removing the complete non-Tate packet
-  gives exact adjacent valuation \(2r-2\) in every degree.
+  gives exact adjacent valuation $2r-2$ in every degree.
 - **Status:** Complete all-degree theorem with exact cross-degree checks for
-  degrees \(3\) through \(7\), manufactured boundary exceptions, and smooth
-  canonical reductions through genus \(6\). Literature priority is
+  degrees $3$ through $7$, manufactured boundary exceptions, and smooth
+  canonical reductions through genus $6$. Literature priority is
   provisional.
 - **Proof:** [All-degree collision theorem for weighted-lift Keller maps](related-results/WeightedLiftCollisionSynthesis.md)
 - **Exact checker:** [`verify_weighted_lift_collision_synthesis.py`](verification/related/verify_weighted_lift_collision_synthesis.py)
@@ -1799,24 +1809,24 @@ proof.
 
 - **Claim:** For the three-dimensional Jacobian-conjecture counterexample
   publicly credited to Claude Fable, every odd finite-field fiber has size
-  \(0\), \(1\), or \(3\), with a complete closed factorization-type
+  $0$, $1$, or $3$, with a complete closed factorization-type
   distribution. The collision variance is
-  \[
+  ```math
   \mathcal V(q)=
   \begin{cases}
   (q-1)(q^2+2),&\mathrm{char}\,\mathbb F_q\ne3,\\
   q^2(q-1),&\mathrm{char}\,\mathbb F_q=3,
   \end{cases}
-  \]
+  ```
   yielding an exact collision zeta function and
-  \[
+  ```math
   v_p(\mathcal V(p^r)-\mathcal V(p^{r-1}))
   =
   \begin{cases}
   r-1,&p\ge5,\\
   2r-2,&p=3.
   \end{cases}
-  \]
+  ```
 - **Status:** Complete elementary theorem with prime-field and
   extension-field checks. It answers the unweighted finite-field version of
   a counting direction raised in the immediate literature; priority remains
@@ -1827,15 +1837,15 @@ proof.
 ### JC4-FF - degree-four Frobenius obstruction and repair
 
 - **Claim:** For Gallagher's degree-four weighted-lift Keller map, the
-  off-diagonal collision count over \(\mathbb F_q\), in characteristic at
-  least \(5\), is
-  \[
+  off-diagonal collision count over $\mathbb F_q$, in characteristic at
+  least $5$, is
+  ```math
   \mathcal V_4(q)
   =(q-1)\left(q^2+3+\chi_q(2)+2\chi_q(-2)+2\chi_q(6)\right).
-  \]
+  ```
   Its zeta function has three explicit quadratic Artin factors. Those factors
-  make the raw adjacent difference a \(p\)-adic unit unless
-  \(p\equiv1\pmod {24}\). Passing from \(r\) to \(r-2\), or adding the
+  make the raw adjacent difference a $p$-adic unit unless
+  $p\equiv1\pmod {24}$. Passing from $r$ to $r-2$, or adding the
   explicit Frobenius correction, restores sharp valuation laws.
 - **Status:** Complete elementary theorem with direct prime-field and
   quadratic-extension checks. Literature priority is provisional.
@@ -1846,20 +1856,20 @@ proof.
 
 - **Claim:** For Gallagher's degree-five weighted-lift Keller map, the
   tangent-secant obstruction is a smooth plane cubic whose Jacobian is
-  \[
+  ```math
   E:\ y^2=x^3-2594700x-2076643440.
-  \]
+  ```
   Away from the explicitly listed bad characteristics, the off-diagonal
   collision count is
-  \[
+  ```math
   \mathcal V_5(q)
   =(q-1)\bigl(q^2+2a_E(q)-2+2I(q)+2D(q)+H(q)\bigr),
-  \]
-  with one additional \(-q(q-1)\) term in characteristic \(17\).
-  Here \(I,D,H\) are finite root-count packets. The local zeta function
+  ```
+  with one additional $-q(q-1)$ term in characteristic $17$.
+  Here $I,D,H$ are finite root-count packets. The local zeta function
   factors into Tate, elliptic, and finite Artin pieces. Removing the complete
   non-Tate packet gives a corrected tower with exact adjacent valuation
-  \(2r-2\).
+  $2r-2$.
 - **Status:** Complete theorem with direct prime-field and
   quadratic-extension collision checks, an explicit plane-cubic/elliptic
   identification, and exact tower checks. Literature priority is
@@ -1915,7 +1925,7 @@ proof.
   $6r-3+v_\varpi(CD(A-C+i(B-D)))$. The unnormalized difference has
   valuation at least $6r-4$.
 - **Dyadic status:** Separate ramified proof candidate, normalized by
-  \(v_\varpi(\varpi)=1\) and \(v_\varpi(2)=2\).
+  $v_\varpi(\varpi)=1$ and $v_\varpi(2)=2$.
 - **Status:** Complete proof candidate with independent machine-assisted
   audits and exact checks, including excess valuation $53$; conventional
   review and a priority search required.
@@ -1936,16 +1946,16 @@ proof.
 
 ### GL-ISO — ramified Gaussian disk isometry
 
-- **Claim:** For \(r\ge2\), the mixed-block product satisfies
-  \(v_{1+i}(F_r(Z)-F_r(W))=6r-3+v_{1+i}(Z-W)\). After division by its
+- **Claim:** For $r\ge2$, the mixed-block product satisfies
+  $v_{1+i}(F_r(Z)-F_r(W))=6r-3+v_{1+i}(Z-W)$. After division by its
   first logarithmic coefficient, it is a bijective analytic isometry of
-  \(\mathbb Z_2[i]\). The same conclusion holds throughout the explicit
+  $\mathbb Z_2[i]$. The same conclusion holds throughout the explicit
   full-dimensional anisotropic polydisc
-  \(a_\xi\in1+(1+i)^{4r-2+v_{1+i}(\xi)}\mathbb Z_2[i]\), which lies inside
+  $a_\xi\in1+(1+i)^{4r-2+v_{1+i}(\xi)}\mathbb Z_2[i]$, which lies inside
   the first-moment-dominance chamber. Each coordinate radius is optimal;
-  mixed-parity unit residues admit exponent \(4r-2\), while odd--odd
-  residues require exponent \(4r-1\). On the immediately larger polydisc,
-  a single affine parity law over \(\mathbf F_2\) exactly classifies which
+  mixed-parity unit residues admit exponent $4r-2$, while odd--odd
+  residues require exponent $4r-1$. On the immediately larger polydisc,
+  a single affine parity law over $\mathbf F_2$ exactly classifies which
   first-order residue patterns preserve the leading valuation.
 - **Status:** Complete deduction from the ramified reciprocal-moment theorem;
   3,000 exact pair checks, four sharp-radius checks, and 5,274 critical-shell
@@ -1957,12 +1967,12 @@ proof.
 ### GL-AFFINE — ramified Gaussian affine-depth filtration
 
 - **Claim:** The mixed-block reciprocal square satisfies the improved bound
-  \(v_{1+i}(S_{r,2})\ge4r-2\), raising every higher logarithmic coefficient
-  to valuation at least \(8r-4\). On the critical weighted shell, the first
-  coefficient is exactly \((1+i)^{6r-3}\Lambda_r\) for an explicit affine
-  functional \(\Lambda_r\). Every nonzero stratum
-  \(v_{1+i}(\Lambda_r)=t\le2r-2\) is a bijective analytic isometry chamber
-  with similarity exponent \(6r-3+t\).
+  $v_{1+i}(S_{r,2})\ge4r-2$, raising every higher logarithmic coefficient
+  to valuation at least $8r-4$. On the critical weighted shell, the first
+  coefficient is exactly $(1+i)^{6r-3}\Lambda_r$ for an explicit affine
+  functional $\Lambda_r$. Every nonzero stratum
+  $v_{1+i}(\Lambda_r)=t\le2r-2$ is a bijective analytic isometry chamber
+  with similarity exponent $6r-3+t$.
 - **Status:** Complete deduction from the four-coset recurrence and the
   dominant-moment lemma; 2,400 exact depth-stratified pair checks and 224
   higher-coefficient checks are present. Conventional review and priority
@@ -1972,10 +1982,10 @@ proof.
 
 ### GL-DYN — translated-product return filtration
 
-- **Claim:** For every unit \(u\), the translated isometry
-  \(T_{r,u}=G_r+u\) satisfies
-  \(v_{1+i}(T_{r,u}^{2^m}(Z)-Z)=2m\). Thus every orbit modulo
-  \((1+i)^n\) has length \(2^{\lceil n/2\rceil}\), exactly as for ordinary
+- **Claim:** For every unit $u$, the translated isometry
+  $T_{r,u}=G_r+u$ satisfies
+  $v_{1+i}(T_{r,u}^{2^m}(Z)-Z)=2m$. Thus every orbit modulo
+  $(1+i)^n$ has length $2^{\lceil n/2\rceil}$, exactly as for ordinary
   addition.
 - **Status:** Complete deduction from the ramified reciprocal-moment
   estimates. A stronger compatible-conjugacy statement remains conjectural;
@@ -1987,7 +1997,7 @@ proof.
 
 - **Claim:** The current results sit at the intersection of Gaussian
   Wolstenholme--Lucas congruences, local product expansions, generalized
-  factorial ideals, Dwork/Frobenius questions, and compatible \(p\)-adic
+  factorial ideals, Dwork/Frobenius questions, and compatible $p$-adic
   dynamics.
 - **Status:** Literature synthesis, not a theorem or a novelty certificate.
 - **Note:** [Gaussian Lucas literature puzzle](related-results/GaussianLucasLiteraturePuzzle.md)
@@ -2011,7 +2021,7 @@ proof.
 ### GQ2-ORIENT — exact dyadic orientation lifting
 
 - **Claim:** The compatible orientation classes in Roe--Turturean Remark C.7
-  define one nonintegral \(2\)-adic exponent, with a unique lift at every
+  define one nonintegral $2$-adic exponent, with a unique lift at every
   finite precision.
 - **Status:** Complete elementary sharpening with a targeted current-PDF
   audit. It is not a correction of the source classification theorem and
@@ -2022,29 +2032,29 @@ proof.
 - **Exact checkers:** [`verify_gq2_orientation_lifts.py`](verification/related/verify_gq2_orientation_lifts.py)
   and [`verify_gq2_appendices.py`](verification/related/verify_gq2_appendices.py).
 
-### GQ2-ABCOUNT — finite abelian \(2\)-target counts
+### GQ2-ABCOUNT — finite abelian $2$-target counts
 
 - **Claim:** If
-  \(H\cong(C_2)^e\oplus\bigoplus_{j=1}^h C_{2^{\lambda_j}}\), with
-  \(\lambda_j\ge2\), \(d=e+h\), and \(q=|2H|\), then
+  $H\cong(C_2)^e\oplus\bigoplus_{j=1}^h C_{2^{\lambda_j}}$, with
+  $\lambda_j\ge2$, $d=e+h$, and $q=|2H|$, then
   $$
   |\operatorname{Sur}(G_{\mathbb Q_2},H)|
   =q^2\,2^h\left(P_d+(2^e-1)4P_{d-1}\right).
   $$
-  where \(P_j=\prod_{i=0}^{j-1}(4-2^i)\) for \(j\le2\) and \(P_j=0\)
-  for \(j>2\).
-- **Consequence:** There are \(7\) quadratic extensions of \(\mathbb Q_2\)
-  and \(3\cdot2^m\) cyclic \(2^m\)-extensions for \(m\ge2\).
+  where $P_j=\prod_{i=0}^{j-1}(4-2^i)$ for $j\le2$ and $P_j=0$
+  for $j>2$.
+- **Consequence:** There are $7$ quadratic extensions of $\mathbb Q_2$
+  and $3\cdot2^m$ cyclic $2^m$-extensions for $m\ge2$.
 - **Status:** Complete elementary consequence of the Roe--Turturean
-  abelianization. It solves the finite abelian \(2\)-group subcase of their
+  abelianization. It solves the finite abelian $2$-group subcase of their
   explicit-counting question, not the general finite-target problem, and
   makes no novelty claim.
 - **Proof:** [Closed finite abelian target counts](related-results/GQ2FiniteAbelianCounts.md)
 - **Exact checker:** [`verify_gq2_finite_abelian_counts.py`](verification/related/verify_gq2_finite_abelian_counts.py)
 
-### GQ2-DIHEDRAL — exact dihedral \(2\)-target counts
+### GQ2-DIHEDRAL — exact dihedral $2$-target counts
 
-- **Claim:** For the dihedral group \(D_{2^m}\) of order \(2^m\),
+- **Claim:** For the dihedral group $D_{2^m}$ of order $2^m$,
   $$
   |\operatorname{Sur}(G_{\mathbb Q_2},D_{2^m})|=
   \begin{cases}
@@ -2052,8 +2062,8 @@ proof.
   2^{2m+1},&m\ge4.
   \end{cases}
   $$
-- **Consequence:** There are \(18\) \(D_8\)-extensions of \(\mathbb Q_2\)
-  and \(16\) \(D_{2^m}\)-extensions for every \(m\ge4\).
+- **Consequence:** There are $18$ $D_8$-extensions of $\mathbb Q_2$
+  and $16$ $D_{2^m}$-extensions for every $m\ge4$.
 - **Status:** Complete direct calculation from the Roe--Turturean relator,
   solving the first nonabelian family in their explicit-counting direction.
   Existing local-field enumeration literature makes this a new derivation,
@@ -2061,10 +2071,10 @@ proof.
 - **Proof:** [Exact dihedral target counts](related-results/GQ2DihedralCounts.md)
 - **Exact checker:** [`verify_gq2_dihedral_counts.py`](verification/related/verify_gq2_dihedral_counts.py)
 
-### GQ2-QUATERNION — exact generalized-quaternion \(2\)-target counts
+### GQ2-QUATERNION — exact generalized-quaternion $2$-target counts
 
-- **Claim:** For the generalized quaternion group \(Q_{2^m}\) of order
-  \(2^m\),
+- **Claim:** For the generalized quaternion group $Q_{2^m}$ of order
+  $2^m$,
   $$
   |\operatorname{Sur}(G_{\mathbb Q_2},Q_{2^m})|=
   \begin{cases}
@@ -2073,9 +2083,9 @@ proof.
   2^{2m+1},&m\ge5.
   \end{cases}
   $$
-- **Consequence:** There are \(6\) \(Q_8\)-extensions, \(20\)
-  \(Q_{16}\)-extensions, and \(16\) \(Q_{2^m}\)-extensions for every
-  \(m\ge5\).
+- **Consequence:** There are $6$ $Q_8$-extensions, $20$
+  $Q_{16}$-extensions, and $16$ $Q_{2^m}$-extensions for every
+  $m\ge5$.
 - **Status:** Complete direct calculation from the Roe--Turturean relator.
   Yamagishi's counting method and later local-field tables cover the
   enumeration, so this is a short new derivation and exact certificate, not
@@ -2085,7 +2095,7 @@ proof.
 
 ### GQ2-MAXCYCLIC — exact semidihedral and modular target counts
 
-- **Claim:** For \(m\ge4\),
+- **Claim:** For $m\ge4$,
   $$
   |\operatorname{Sur}(G_{\mathbb Q_2},SD_{2^m})|=
   \begin{cases}
@@ -2098,9 +2108,9 @@ proof.
   |\operatorname{Sur}(G_{\mathbb Q_2},M_{2^m})|
   =9\cdot2^{2m-2}.
   $$
-- **Consequence:** The extension counts are \(36\) for \(SD_{16}\),
-  \(32\) for every \(SD_{2^m}\) with \(m\ge5\), and
-  \(9\cdot2^{m-2}\) for \(M_{2^m}\).
+- **Consequence:** The extension counts are $36$ for $SD_{16}$,
+  $32$ for every $SD_{2^m}$ with $m\ge5$, and
+  $9\cdot2^{m-2}$ for $M_{2^m}$.
 - **Status:** Complete direct calculation from the Roe--Turturean relator
   with an exact all-orders certificate. Ito and Yamagishi already published
   the extension enumeration, so this is a new derivation rather than a
@@ -2110,16 +2120,16 @@ proof.
 
 ### GQ2-EXTRASPECIAL — higher extraspecial rank obstruction
 
-- **Claim:** If \(E\) is extraspecial of order \(2^{1+2n}\) with \(n\ge2\),
+- **Claim:** If $E$ is extraspecial of order $2^{1+2n}$ with $n\ge2$,
   then
   $$
   |\operatorname{Sur}(G_{\mathbb Q_2},E)|=0.
   $$
-- **Reason:** \(E/\Phi(E)\cong(C_2)^{2n}\), so \(E\) needs \(2n\ge4\)
-  generators, whereas the maximal pro-\(2\) quotient of
-  \(G_{\mathbb Q_2}\) has three displayed generators.
-- **Status:** Complete elementary obstruction. The order-\(8\) boundary
-  consists of \(D_8\) and \(Q_8\), whose nonzero counts are recorded
+- **Reason:** $E/\Phi(E)\cong(C_2)^{2n}$, so $E$ needs $2n\ge4$
+  generators, whereas the maximal pro-$2$ quotient of
+  $G_{\mathbb Q_2}$ has three displayed generators.
+- **Status:** Complete elementary obstruction. The order-$8$ boundary
+  consists of $D_8$ and $Q_8$, whose nonzero counts are recorded
   separately.
 - **Proof:** [The extraspecial rank obstruction](related-results/GQ2ExtraspecialObstruction.md)
 - **Exact checker:** The rank boundary is included in
@@ -2128,20 +2138,20 @@ proof.
 ### GQ2-TWIST — dyadic HNN Dehn-twist tower
 
 - **Claim:** The HNN shears extend to an exact
-  \(\mathbb Z_2\)-parameterized tower of outer Dehn twists. Its finite affine
+  $\mathbb Z_2$-parameterized tower of outer Dehn twists. Its finite affine
   shadow has an explicit multiplication law and exact commutator filtration.
 - **Status:** Complete elementary structural extraction in the
   Roe--Turturean setting; no claim about a broader mapping-class group and no
   novelty claim.
-- **Proof:** [The pro-\(2\) Dehn-twist tower](related-results/GQ2OrientationLifts.md#theorem-exact-pro-2-dehn-twist-tower)
+- **Proof:** [The pro-$2$ Dehn-twist tower](related-results/GQ2OrientationLifts.md#theorem-exact-pro-2-dehn-twist-tower)
 - **Exact checker:** [`verify_gq2_orientation_lifts.py`](verification/related/verify_gq2_orientation_lifts.py)
 
 ### GQ2-H2 — mixed dyadic affine obstruction
 
 - **Claim:** For the natural multiplicative action,
-  \(H^2_{\mathrm{cont}}(\mathbb Z_2^\times,\mathbb Z_2(1))\cong\mathbb Z/2\).
+  $H^2_{\mathrm{cont}}(\mathbb Z_2^\times,\mathbb Z_2(1))\cong\mathbb Z/2$.
   The nonzero class vanishes on each factor
-  \(\{\pm1\}\) and \(1+4\mathbb Z_2\), and has an explicit extension model
+  $\{\pm1\}$ and $1+4\mathbb Z_2$, and has an explicit extension model
   whose splitting is governed by one parity bit.
 - **Status:** Complete standard continuous-cohomology calculation with an
   explicit representative. It computes only the linear proxy, not the
@@ -2182,10 +2192,10 @@ proof.
 
 ### GQ2-SHELL — dyadic Dehn-twist conjugacy moments
 
-- **Claim:** In the finite affine shadow modulo \(2^m\), two nonzero
-  translation images are conjugate exactly when they have the same \(2\)-adic
-  depth. The depth-\(v\) class has size \(2^{m-v-1}\), and its weighted
-  moments satisfy \(D_{m+1,j}-2D_{m,j}=2^{jm}\) exactly.
+- **Claim:** In the finite affine shadow modulo $2^m$, two nonzero
+  translation images are conjugate exactly when they have the same $2$-adic
+  depth. The depth-$v$ class has size $2^{m-v-1}$, and its weighted
+  moments satisfy $D_{m+1,j}-2D_{m,j}=2^{jm}$ exactly.
 - **Status:** Complete elementary deduction in the affine quotient; it does
   not classify conjugacy in the full outer automorphism group and makes no
   novelty claim.
@@ -2194,19 +2204,19 @@ proof.
 
 ### ZHANG-4 — exact counterexample to Zhang's four-matrix inequality
 
-- **Claim:** Four explicit real \(2\times2\) rank-one orthogonal projectors
-  violate Teng Zhang's Conjecture 4.1 by the exact factor \(1+\sqrt2\).
+- **Claim:** Four explicit real $2\times2$ rank-one orthogonal projectors
+  violate Teng Zhang's Conjecture 4.1 by the exact factor $1+\sqrt2$.
   Dimension one satisfies the conjecture by scalar AM--GM, so the
-  counterexample is dimension-minimal. Adding \(tI_2\) to every projector
+  counterexample is dimension-minimal. Adding $tI_2$ to every projector
   gives positive-definite counterexamples for every
-  \(0<t<0.1255393107\ldots\).
+  $0<t<0.1255393107\ldots$.
 - **Status:** Complete exact counterexample with an independent
   rational-arithmetic checker. A targeted search found no prior resolution,
   but priority remains provisional pending specialist review and author
   feedback. Refuting this auxiliary inequality does not settle the parent
   four-factor Recht--Ré problem.
 - **Source:** [Zhang, Conjecture 4.1](https://arxiv.org/abs/1411.5058)
-- **Proof:** [Exact \(2\times2\) counterexample](related-results/ZhangFourMatrixCounterexample.md)
+- **Proof:** [Exact $2\times2$ counterexample](related-results/ZhangFourMatrixCounterexample.md)
 - **Exact checker:** [`verify_zhang_four_matrix_counterexample.py`](verification/related/verify_zhang_four_matrix_counterexample.py)
 
 ### MEANDER-ADJ — adjacent-binomial meander-row towers
@@ -2301,7 +2311,7 @@ proof.
   numerator `N_d(x)D_d(x^p)-N_d(x^p)D_d(x)`.
 - **Status:** Exact reduction, not a proof of the cubic tower. The
   transfer-matrix identity is elementary and the remaining estimate is
-  explicit; sampled first untreated rows include sharp cases.
+  explicit. See the [later Lean proof](related-results/A331562UniformRationalDiagonal.md#6-later-work) of the all-row congruence.
 - **Report:** [A331562 uniform rational diagonal](related-results/A331562UniformRationalDiagonal.md)
 - **Exact checker:** [`verify_a331562_uniform_rational_diagonal.py`](verification/related/verify_a331562_uniform_rational_diagonal.py)
 
@@ -2344,10 +2354,13 @@ proof.
   The remaining obligations are explicit quadratic or cubic estimates on
   the Cartier-defect coefficient. Rational intermediate Euler iterates are
   retained rather than silently assumed integral.
+- **Later work:** [Bereiter’s counterexample](CITATIONS.md#a060941) addresses the recursive A060941 claim.
 - **Report:** [Exponential-coefficient Cartier reduction](related-results/ExponentialCoefficientCartierReduction.md)
 - **Exact checker:** [`verify_exponential_coefficient_cartier.py`](verification/related/verify_exponential_coefficient_cartier.py)
 
 ### A376-PAIR — the final two A108625 companion records
+
+For subsequent work on A376466 see [the ordinary-index proofs](CITATIONS.md#a376466).
 
 - **Claim 1:** A376458 has the exact single-sum representation
 
@@ -2412,9 +2425,9 @@ proof.
 ### CAT-ODD — Catalan ballot-power supercongruences
 
 - **Claim:** The three named conjectures A183069, A361889, and A361892 have
-  one common \(p^{3r}\) shape for \(p\ge5\). Exact tests also support sharp
-  losses to \(3r-1\) at \(p=3\), and at \(p=2\) for \(r\ge2\), with exponent
-  \(1\) at \(p=2,r=1\).
+  one common $p^{3r}$ shape for $p\ge5$. Exact tests also support sharp
+  losses to $3r-1$ at $p=3$, and at $p=2$ for $r\ge2$, with exponent
+  $1$ at $p=2,r=1$.
 - **Dyadic status:** Experimental; the binary exponent profile is checked but
   not proved.
 - **Status:** Reproducible computational target, not a proof. The official
