@@ -74,7 +74,7 @@ with
 
 ```math
 U_{p,c}(N)=
-\prod_{\substack{1\leq s<pN\\p\nmid s}}
+\prod_{1\leq s\lt pN,\,p\nmid s}
 \left(1+\frac{c(c+2)p^2N^2}{s(2pN-s)}\right)^s.
 ```
 
@@ -87,7 +87,7 @@ It remains to bound this residual unit product.
 Let \(p\) be odd, \(q=p^r\), and \(n,r\geq1\).  Then
 
 ```math
-\sum_{\substack{nq<t<2nq\\p\nmid t}}\frac1t
+\sum_{nq\lt t\lt 2nq,\,p\nmid t}\frac1t
 \equiv0\pmod {p^{2r}}.
 ```
 
@@ -98,7 +98,7 @@ has no unit fixed point.  For a set \(J\) containing one member from each
 pair,
 
 ```math
-\sum_{\substack{nq<t<2nq\\p\nmid t}}\frac1t
+\sum_{nq\lt t\lt 2nq,\,p\nmid t}\frac1t
 =3nq\sum_{t\in J}\frac1{t(3nq-t)}.
 ```
 
@@ -108,7 +108,7 @@ times there, while inversion permutes the units.  Therefore it is enough to
 use
 
 ```math
-\sum_{\substack{1\leq u<q\\p\nmid u}}u^2
+\sum_{1\leq u\lt q,\,p\nmid u}u^2
 =\frac{q(p-1)(2p(q/p)^2-1)}6.
 ```
 
@@ -130,7 +130,7 @@ For \(p\nmid s\), \(v_p(x_s)\geq2r\).  The linear term in
 
 ```math
 c(c+2)p^2N^2
-\sum_{\substack{1\leq s<pN\\p\nmid s}}\frac1{2pN-s}.
+\sum_{1\leq s\lt pN,\,p\nmid s}\frac1{2pN-s}.
 ```
 
 After writing \(q=p^r\), the denominators are precisely the units strictly
