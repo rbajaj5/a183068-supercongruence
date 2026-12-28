@@ -145,6 +145,52 @@ Every logarithmic term of degree \(k\geq2\) has valuation at least
 
 Thus \(U_{p,c}(N)\equiv1\pmod {p^{4r}}\) for every odd prime \(p\).
 
+### Corollary for cubes at 3
+
+Write $A=B_1$ ([A008793](https://oeis.org/A008793)). For $n,r\ge 1$,
+
+$$
+A(n3^r)\equiv A(n3^{r-1})^3\pmod{3^{4r+1}}.
+$$
+
+Enze Long [states this refinement as Theorem 2](https://github.com/lavidal/SolvedConjectures/blob/7a917ae17909588cffc5ceb531eeb1c167527ce0/papers/macmahon-a008793/paper.tex#L41-L59)
+and [formalizes it in Lean](https://github.com/lavidal/SolvedConjectures/blob/7a917ae17909588cffc5ceb531eeb1c167527ce0/SolvedConjectures/MacMahonA008793.lean#L2017-L2033).
+The [August 1, 2026 version of this note](https://github.com/rbajaj5/a183068-supercongruence/blob/1f43abaa751edf279b21c23a4ce53146a34b3e56/related-results/SymmetricBoxPlanePartitionTower.md#L66-L146)
+gave the ingredients below and stated only the uniform exponent $4r$.
+
+**Proof.** Set $M=n3^r$, $U=U_{3,1}(M/3)$ and
+$S=\sum_{M<t<2M,\,3\nmid t}1/t$. In §2 each increment
+$x_s=3M^2/[s(2M-s)]$ has $v_3(x_s)\ge 2r+1$, since $3\nmid s$.
+In the finite product, all terms of degree at least two in the increments
+vanish modulo $3^{4r+2}$. Hence
+
+$$
+U-1\equiv\sum_{\substack{1\le s<M\\3\nmid s}}s x_s
+=3M^2 S\pmod{3^{4r+2}}.
+$$
+
+Lemma 1 gives $v_3(S)\ge 2r$. Thus $v_3(U-1)\ge 4r+1$.
+Multiplying by the integer $A(M/3)^3$ proves the congruence, including
+when $3\mid n$. The exponent is sharp for $n=r=1$ since
+$980-2^3=4\cdot3^5$.
+
+**Exact valuation.** The same calculation gives a more precise formula.
+Put $d=v_3(M)$ and $m=M/3^d$. Reflecting the interval as in Lemma 1 gives
+
+$$
+\frac{2S}{3M}=\sum_{\substack{M<t<2M\\3\nmid t}}\frac{1}{t(3M-t)}
+\equiv -m\sum_{\substack{1\le u<3^d\\3\nmid u}}u^2\pmod{3^d}.
+$$
+
+The square sum has valuation $d-1$ by §3. Since $3\nmid m$, this gives
+$v_3(S)=2d$. Applying the product expansion with $(m,d)$ in place of
+$(n,r)$, the linear term has valuation $4d+1$ and all higher terms
+have valuation at least $4d+2$. Consequently
+
+$$
+v_3\bigl(A(M)-A(M/3)^3\bigr)=4d+1+3v_3\bigl(A(M/3)\bigr).
+$$
+
 ## 5. The binary prime
 
 Write \(N=2^tm\), with \(m\) odd.  We use the elementary odd-block bound
@@ -214,7 +260,8 @@ The exact checker verifies:
 2. the paired product and exact residual decomposition;
 3. both reciprocal-sum lemmas;
 4. binary evenness and the valuation-doubling identity; and
-5. the full theorem for several values of \(c,p,n,r\).
+5. the full theorem for several values of \(c,p,n,r\), including the
+   exact valuation for cubes at 3.
 
 Run:
 
