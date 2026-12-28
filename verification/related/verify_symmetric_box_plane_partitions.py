@@ -155,6 +155,12 @@ def main() -> None:
                     ) - symmetric_box(low_index, c) ** prime
                     actual = valuation_int(difference, prime)
                     assert actual >= 4 * r
+                    if c == 1 and prime == 3:
+                        # Include n divisible by 3 and nonunit lower counts.
+                        d = valuation_int(high_index, 3)
+                        lower_v = valuation_int(symmetric_box(low_index, 1), 3)
+                        assert actual == 4 * d + 1 + 3 * lower_v
+                        assert actual >= 4 * r + 1
                     if actual == 4 * r:
                         sharp_witnesses.append((c, prime, n, r, actual))
                     tower_checks += 1
