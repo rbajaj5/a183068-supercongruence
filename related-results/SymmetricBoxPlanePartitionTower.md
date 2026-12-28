@@ -165,7 +165,7 @@ In the finite product, all terms of degree at least two in the increments
 vanish modulo $3^{4r+2}$. Hence
 
 ```math
-U-1\equiv\sum_{\substack{1\le s<M\\3\nmid s}}s x_s
+U-1\equiv\sum_{1\le s\lt M,\,3\nmid s}s x_s
 =3M^2 S\pmod{3^{4r+2}}.
 ```
 
@@ -174,12 +174,14 @@ Multiplying by the integer $A(M/3)^3$ proves the congruence, including
 when $3\mid n$. The exponent is sharp for $n=r=1$ since
 $980-2^3=4\cdot3^5$.
 
-**Exact valuation.** The same calculation gives a more precise formula.
+#### Exact valuation
+
+The same calculation gives a more precise formula.
 Put $d=v_3(M)$ and $m=M/3^d$. Reflecting the interval as in Lemma 1 gives
 
 ```math
-\frac{2S}{3M}=\sum_{\substack{M<t<2M\\3\nmid t}}\frac{1}{t(3M-t)}
-\equiv -m\sum_{\substack{1\le u<3^d\\3\nmid u}}u^2\pmod{3^d}.
+\frac{2S}{3M}=\sum_{M\lt t\lt 2M,\,3\nmid t}\frac{1}{t(3M-t)}
+\equiv -m\sum_{1\le u\lt 3^d,\,3\nmid u}u^2\pmod{3^d}.
 ```
 
 The square sum has valuation $d-1$ by §3. Since $3\nmid m$, this gives
