@@ -17,6 +17,14 @@ same calculation are worth distinguishing.
 - **The original conjecture.** [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L22-L41) credits the ratio and develops the additional arithmetic for the [cubic congruence in every row](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L6645-L6672) for primes $p\ge5$.
 - **An application by this project.** [Plasma AI pull request #61](https://github.com/plasma-ai/collatz/pull/61) uses residues as states to count extra cancellation in a finite family of rational cycles. The [worked example](COLLATZ.md) separates this calculation from the asymptotic argument.
 
+## A008793 and the extra power of 3
+
+Enze Long [cites the July 30 proof](https://github.com/lavidal/SolvedConjectures/blob/7a917ae17909588cffc5ceb531eeb1c167527ce0/papers/macmahon-a008793/paper.tex#L34-L45)
+of [Bala's cube congruence](https://github.com/rbajaj5/a183068-supercongruence/pull/78)
+and [formalizes the stronger modulus $3^{4r+1}$](https://github.com/lavidal/SolvedConjectures/blob/7a917ae17909588cffc5ceb531eeb1c167527ce0/SolvedConjectures/MacMahonA008793.lean#L2017-L2033).
+The [corollary for cubes at 3](related-results/SymmetricBoxPlanePartitionTower.md#corollary-for-cubes-at-3)
+derives this refinement from the August 1 argument and gives the exact valuation.
+
 ## Adjacent Apéry numbers
 
 Peter Bala [listed twelve congruences](https://oeis.org/A357956/a357956.pdf).
