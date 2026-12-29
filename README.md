@@ -18,6 +18,7 @@ Bala proposed for every prime.
 | How does this connect to Plasma AI? | [Counting rational Collatz cycles](COLLATZ.md) shows why 24 of 3,024 classes cancel an extra factor of five. |
 | How does the original proof work? | [The proof in one screen](PROOF.md#the-proof-in-one-screen) explains the split into two kinds of summands. |
 | What happened to Bala’s Apéry conjectures? | [The July reduction](related-results/AperyRankOneDefectPacket.md) and [later proofs](#apéry-numbers) explain how three relations connect several conjectures. |
+| Does the extra power of 3 hold for rectangular boxes? | [The rectangular box proof](related-results/RectangularBoxesAt3.md) gives the exact exponent and shows why a 1 × 3 × 4 box is sharp at every step. |
 | Where can I find a sequence or method? | [Browse by topic](related-results/README.md) or search the [result index](RESULT_INDEX.md) by OEIS number or claim ID. |
 
 <details>

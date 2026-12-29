@@ -1385,6 +1385,20 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-3 — exact valuations for rectangular boxes at 3
+
+Let $P(a,b,c)$ count plane partitions in an $a\times b\times c$ box.
+For positive integers $a,b,c,r$, set $P_j=P(3^ja,3^jb,3^jc)$ for
+$j\ge0$ and $D=abc(a+b+c)$.
+
+- **RECTBOX-3-D** gives $v_3(P_r-P_{r-1}^3)=4r+v_3(D)+3^r v_3(P_0)$.
+  This is at least $4r+1$, with equality at every step for $(1,3,4)$.
+- **RECTBOX-3-Q** gives $v_3(P_r/P_{r-1}^3-1)=4r+v_3(D)$.
+  For $(1,1,2)$ at $r=1$ this is 4, while the difference has valuation 7.
+- **Scope and status** · Structural follow-on to SYMBOX-4 at the prime 3.
+  Complete unchecked draft. Independent review and priority work remain.
+- [Proof and examples](related-results/RectangularBoxesAt3.md) · [Exact checker](verification/related/verify_rectangular_boxes_at_3.py)
+
 ### FACTRATIO-3 - balanced factorial-ratio cubic tower
 
 - **Claim:** Every balanced factorial ratio

@@ -24,6 +24,9 @@ of [Bala's cube congruence](https://github.com/rbajaj5/a183068-supercongruence/p
 and [formalizes the stronger modulus $3^{4r+1}$](https://github.com/lavidal/SolvedConjectures/blob/7a917ae17909588cffc5ceb531eeb1c167527ce0/SolvedConjectures/MacMahonA008793.lean#L2017-L2033).
 The [corollary for cubes at 3](related-results/SymmetricBoxPlanePartitionTower.md#corollary-for-cubes-at-3)
 derives this refinement from the August 1 argument and gives the exact valuation.
+The [rectangular box proof draft](related-results/RectangularBoxesAt3.md)
+extends the congruence at 3 to arbitrary side lengths and distinguishes
+the valuation of the difference from that of the quotient minus one.
 
 ## Adjacent Apéry numbers
 
