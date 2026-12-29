@@ -357,10 +357,37 @@ does not settle priority.
 
 ## Verification
 
+### An independent exterior-square count
+
+Flatten the two slices as rows \(u=(a,b,c,d)\), \(v=(e,f,g,h)\), in
+row-major order. Write \(m_{ij}=u_i v_j-u_j v_i\), the coordinates of
+\(u\wedge v\). Expanding (1) gives
+
+\[
+\Delta=(m_{14}-m_{23})^2-4m_{12}m_{34}.
+\]
+
+Dependent rows contribute \(1+(q^4-1)(q+1)\) zeros: the zero matrix
+and the rank-one matrices (nonzero outer products modulo scalar rescaling).
+For independent rows, enumerate the \((q^2+1)(q^2+q+1)\) two-planes
+in \(\mathbf F_q^4\) once using their reduced row-echelon bases.
+Changing the ordered basis by \(g\) multiplies the wedge by \(\det g\)
+and the displayed discriminant by \((\det g)^2\).
+
+Thus a plane with zero discriminant contributes all
+\((q-1)|\mathrm{SL}_2(q)|\) ordered bases to zero. Otherwise it contributes
+\(2|\mathrm{SL}_2(q)|\) bases to **each** nonzero value of its square
+class and none to the other class: there are two choices of determinant,
+each with \(q(q^2-1)\) preimages. This checks the fiber formulas without
+the proof's rank split on the first slice. It reduces enumeration from
+\(q^8\) tensors to \(O(q^4)\) planes, not a new supercongruence.
+
 The companion
 [`verify_hyperdeterminant_fourier.py`](../verification/related/verify_hyperdeterminant_fourier.py)
 
 - exhaustively enumerates \(q^8\) tensors for \(q=3,5,7\);
+- cross-checks those counts using exterior squares and extends the latter
+  enumeration to every prime from 11 through 31 (prime fields only);
 - checks every individual discriminant fiber against (2) and (3);
 - verifies the paired product (9);
 - checks the exact valuation (10) on a larger prime-and-extension grid.
