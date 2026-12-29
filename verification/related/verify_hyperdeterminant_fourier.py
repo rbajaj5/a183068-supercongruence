@@ -2,6 +2,11 @@
 
 from itertools import combinations, product
 
+if __package__:
+    from .verify_higher_degree_box_polynomial import FiniteField
+else:
+    from verify_higher_degree_box_polynomial import FiniteField
+
 
 def hyperdeterminant(values: tuple[int, ...], p: int) -> int:
     a, b, c, d, e, f, g, h = values
@@ -98,6 +103,62 @@ def plane_counts(p: int) -> list[int]:
     ]
 
 
+def check_split(field: FiniteField) -> None:
+    """Count via two ternary forms; check Fourier identities in Z[zeta_p]."""
+    p = field.p
+    elements = field.elements_in_subspace((1 << field.degree) - 1)
+    q = len(elements)
+    index = {x: i for i, x in enumerate(elements)}
+    add = [[index[field.add(x, y)] for y in elements] for x in elements]
+    mul = [[index[field.mul(x, y)] for y in elements] for x in elements]
+    assert elements[0] == field.zero
+    assert all(len(set(row)) == q for row in mul[1:])  # check the modulus
+    squares = {mul[x][x] for x in range(1, q)}
+    # Bucket all yz, then shift the histogram by x^2. The factor -4
+    # in the split form is absorbed by a bijection on y.
+    products = [0] * q
+    for row in mul:
+        for t in row:
+            products[t] += 1
+    ternary = [0] * q
+    for x in range(q):
+        for z, frequency in enumerate(products):
+            ternary[add[mul[x][x]][z]] += frequency
+    sl = q * (q*q - 1)
+    counts = [sl * n*n for n in ternary]
+    counts[0] += 1 + (q**4 - 1) * (q + 1) - sl
+    assert sum(counts) == q**8 and counts[0] == zero_fiber(q)
+    for t in range(1, q):
+        assert counts[t] == (square_fiber(q) if t in squares else nonsquare_fiber(q))
+    if field.degree == 1:
+        assert counts == expected_counts(p)
+
+    # psi(t) = zeta_p^(constant coefficient of t). Two coefficient
+    # lists agree at zeta_p iff their difference is constant.
+    def reduce_packet(coeffs: list[int]) -> tuple[int, ...]:
+        return tuple(c - coeffs[-1] for c in coeffs[:-1])
+
+    packets = {}
+    for a in range(1, q):
+        h, g = [0] * p, [0] * p
+        for t, count in enumerate(counts):
+            i = elements[mul[a][t]][0]
+            h[i] += count
+            if t:
+                g[i] += 1 if t in squares else -1
+        rhs = [2 * q**4 * (q*q - 1) * c for c in g]
+        rhs[0] += q**4
+        assert reduce_packet(h) == reduce_packet(rhs)
+        key = a in squares
+        assert h == packets.setdefault(key, h)
+    assert len(packets) == 2
+    pair = [0] * p
+    for i, x in enumerate(packets[True]):
+        for j, y in enumerate(packets[False]):
+            pair[(i + j) % p] += x*y
+    assert reduce_packet(pair) == (paired_product(q),) + (0,) * (p - 2)
+
+
 def exhaustive_prime_field(p: int) -> None:
     counts = [0] * p
     for values in product(range(p), repeat=8):
@@ -117,6 +178,17 @@ def main() -> None:
         counts = plane_counts(p)
         assert counts == expected_counts(p)
         assert sum(counts) == p**8
+
+    fields = [FiniteField(p, (0, 1)) for p in exhaustive_primes + larger_primes]
+    fields.extend([
+        FiniteField(3, (1, 0, 1)),     # 9
+        FiniteField(5, (2, 0, 1)),     # 25
+        FiniteField(3, (1, 2, 0, 1)),  # 27
+        FiniteField(7, (1, 0, 1)),     # 49
+        FiniteField(3, (2, 1, 0, 0, 1)),  # 81
+    ])
+    for field in fields:
+        check_split(field)
 
     fiber_cases = 0
     valuation_cases = 0
@@ -139,6 +211,8 @@ def main() -> None:
         "exhaustive fields;",
         len(larger_primes),
         "additional exterior-square fields;",
+        len(fields),
+        "split-form and exact Fourier checks (including 5 extensions);",
         fiber_cases,
         "symbolic fiber cases;",
         valuation_cases,

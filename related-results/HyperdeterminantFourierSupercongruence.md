@@ -382,6 +382,50 @@ each with \(q(q^2-1)\) preimages. This checks the fiber formulas without
 the proof's rank split on the first slice. It reduces enumeration from
 \(q^8\) tensors to \(O(q^4)\) planes, not a new supercongruence.
 
+### A split count without enumerating planes
+
+There is a further reduction that also works over extension fields. In
+odd characteristic the six wedge coordinates change invertibly to
+
+\[
+X=(m_{14}-m_{23},m_{12},m_{34}),\qquad
+Y=(m_{14}+m_{23},m_{13},m_{24}).
+\]
+
+For \(Q(x,y,z)=x^2-4yz\), we have \(\Delta=Q(X)\) and
+
+\[
+Q(Y)-Q(X)=4(m_{12}m_{34}-m_{13}m_{24}+m_{14}m_{23}).
+\]
+
+Thus the single Plücker relation is exactly \(Q(X)=Q(Y)\).
+Conversely, every nonzero point satisfying the relation is a wedge:
+after permuting coordinates to make \(m_{12}\ne0\), take
+\(u=(1,0,-m_{23}/m_{12},-m_{24}/m_{12})\) and
+\(v=(0,m_{12},m_{13},m_{14})\). The relation gives the last minor.
+All bases giving this **same wedge**, not just the same plane, differ
+by a determinant-one change of basis.
+
+Write \(R_t=\#Q^{-1}(t)\). There are \(R_t^2\) pairs of triples, but
+at zero the origin must be removed and the dependent rows put back.
+With \(s=q(q^2-1)\) and \(D=1+(q^4-1)(q+1)\), this proves
+
+\[
+\boxed{N_t=sR_t^2+\mathbf1_{t=0}(D-s).}
+\]
+
+In particular \(R_t=q^2+q\chi(t)\), with \(\chi(0)=0\), by counting
+the products \(yz\) as in (5). This gives (2) and (3) without a rank
+split. For an independent numerical check, histogram all products \(yz\)
+and shift the histogram once per \(x^2\) (absorb \(-4\) into \(y\)).
+This costs \(O(q^2)\) field operations and integer additions in the
+unit-cost model, **without** using the character formula for \(R_t\).
+The histogram needs \(O(q)\) counters; the checker also caches quadratic
+arithmetic tables. This is a verification shortcut, not a speed claim
+against evaluating the closed formulas.
+
+### Checks
+
 The companion
 [`verify_hyperdeterminant_fourier.py`](../verification/related/verify_hyperdeterminant_fourier.py)
 
@@ -389,7 +433,13 @@ The companion
 - cross-checks those counts using exterior squares and extends the latter
   enumeration to every prime from 11 through 31 (prime fields only);
 - checks every individual discriminant fiber against (2) and (3);
-- verifies the paired product (9);
+- checks the split count on those ten prime fields and over actual
+  fields of sizes 9, 25, 27, 49 and 81;
+- verifies (7) for every nontrivial additive character of those fields and
+  (9) by cyclic convolution, reducing exactly modulo
+  \(1+z+\cdots+z^{p-1}\). A nonzero linear functional (the constant
+  coefficient) composed with multiplication by each nonzero field element
+  gives all such characters, since each nonzero multiplier is invertible;
 - checks the exact valuation (10) on a larger prime-and-extension grid.
 
 The entropy consequences have a separate
