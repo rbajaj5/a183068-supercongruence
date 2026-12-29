@@ -1,0 +1,6 @@
+# Exact reviewed UTF-8 proof bytes use LF on every platform.
+# The generic proof's final blank line is part of its reviewed hash.
+related-results/GenericMultinomialCoefficientTransfer.md text eol=lf whitespace=-blank-at-eof
+related-results/A113424SignedStrengthening.md text eol=lf
+# Preserve the CRLF checkout bytes required by the existing protected hash.
+BALA_VERSION.md text eol=crlf

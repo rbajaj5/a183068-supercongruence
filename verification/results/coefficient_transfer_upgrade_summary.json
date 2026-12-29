@@ -1,0 +1,90 @@
+{
+  "research_date": "2026-12-02",
+  "arithmetic": "exact integers and Fraction; no floating point",
+  "status": "finite verification; the script itself does not prove infinite statements",
+  "a113424_strengthened": {
+    "checks": 70,
+    "passed": 70,
+    "failed": 0,
+    "log_derivative_checks": 7,
+    "negative_slope_checks": 28,
+    "p_divisible_nonzero_slope_checks": 21,
+    "p_divisible_index_n_checks": 20,
+    "max_coefficient_index": 98,
+    "sharp_cases": 64,
+    "minimum_slack": 0
+  },
+  "safe_c1_unequal_weight_transfer": {
+    "checks": 144,
+    "passed": 144,
+    "failed": 0,
+    "log_derivative_checks": 24,
+    "negative_slope_checks": 48,
+    "p_divisible_nonzero_slope_checks": 24,
+    "p_divisible_index_n_checks": 0,
+    "max_coefficient_index": 49,
+    "sharp_cases": 54,
+    "minimum_slack": 0
+  },
+  "general_degree_slopes": {
+    "checks": 19,
+    "passed": 19,
+    "failed": 0,
+    "p_divisible_degree_slope_checks": 9,
+    "exceptional_R_equals_cK_checks": 4,
+    "max_coefficient_index": 49
+  },
+  "small_prime_exploration": {
+    "2": {
+      "checks": 72,
+      "passed": 72,
+      "failed": 0,
+      "log_derivative_checks": 8,
+      "negative_slope_checks": 24,
+      "p_divisible_nonzero_slope_checks": 48,
+      "p_divisible_index_n_checks": 9,
+      "max_coefficient_index": 24,
+      "sharp_cases": 15,
+      "minimum_slack": 0
+    },
+    "3": {
+      "checks": 60,
+      "passed": 60,
+      "failed": 0,
+      "log_derivative_checks": 6,
+      "negative_slope_checks": 18,
+      "p_divisible_nonzero_slope_checks": 36,
+      "p_divisible_index_n_checks": 10,
+      "max_coefficient_index": 27,
+      "sharp_cases": 6,
+      "minimum_slack": 0
+    },
+    "5": {
+      "checks": 60,
+      "passed": 60,
+      "failed": 0,
+      "log_derivative_checks": 6,
+      "negative_slope_checks": 18,
+      "p_divisible_nonzero_slope_checks": 36,
+      "p_divisible_index_n_checks": 10,
+      "max_coefficient_index": 125,
+      "sharp_cases": 15,
+      "minimum_slack": 0
+    }
+  },
+  "independent_validation": {
+    "checks": 225,
+    "passed": true,
+    "methods": [
+      "triangular root construction",
+      "signed polynomial powers",
+      "direct logarithmic derivative",
+      "truncated exponential"
+    ]
+  },
+  "source_prs": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/122694",
+    "https://github.com/lefttosolve2/open-math-agents/pull/71613",
+    "https://github.com/lefttosolve2/open-math-agents/pull/54936"
+  ]
+}

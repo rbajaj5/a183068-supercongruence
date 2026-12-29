@@ -1,7 +1,14 @@
 # Integral coefficient roots and the universal Gauss baseline
 
-**Status:** complete elementary theorem and exact applications; the cubic
-conjectures on A008978 and A113424 remain open.
+**Status:** complete elementary baseline and exact applications.
+
+**December 1, 2026 update:** A113424's registered integrality and positive-slope
+cubic target at primes $p\ge7$ is accepted upstream in PR #122694. A008978's
+separate PR #108457 remains open. See the [December 1 source audit](../research/CoefficientTransferSourceStatus.md).
+The historical baseline arguments below are preserved; their old open-target
+statements describe the status before this update. The
+[signed strengthening](A113424SignedStrengthening.md) is an audited handwritten
+deduction, not a new formal certificate or specialist review.
 
 Several records in the Bala census introduce an apparently integral series
 $F(x)$ by requiring

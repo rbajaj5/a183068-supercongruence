@@ -1,0 +1,905 @@
+{
+  "date": "2026-12-02",
+  "status": "exact_finite_matrix_rank_pilot_not_a_cohomological_or_smoothness_certificate",
+  "polynomial": "P=(x_1+...+x_r)^D / product_i x_i^d_i; f=1-tP; D=sum_i d_i",
+  "lattice": "L={u in Z^r: sum_i u_i=0}; relative interior in L tensor R",
+  "interior_count_theorem": "binomial(D-1,r-1); origin is unique iff all d_i=1 (r>=2)",
+  "beta_definition": "beta_p(u,v)=[x^(p*v-u)](1-tP)^(p-1)",
+  "beta_formula": "sum_{j=0}^{p-1} binomial(p-1,j)*(-t)^j*multinomial(D*j; j*d+p*v-u)",
+  "invalid_multinomial_convention": "zero if any lower entry is negative or lower entries do not sum to upper entry",
+  "specialization_warning": "Fixed characteristic-zero Newton indexing set is used even at t=0 or other degenerate specializations.",
+  "finite_checks": {
+    "interior_counts": 6,
+    "point_memberships": 29,
+    "direct_laurent_matrix_entries": 330,
+    "origin_period_values": 69
+  },
+  "interior_count_checks": [
+    {
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "D": 3,
+      "count": 1
+    },
+    {
+      "weights": [
+        1,
+        1,
+        2
+      ],
+      "D": 4,
+      "count": 3
+    },
+    {
+      "weights": [
+        1,
+        2,
+        3
+      ],
+      "D": 6,
+      "count": 10
+    },
+    {
+      "weights": [
+        2,
+        2,
+        2
+      ],
+      "D": 6,
+      "count": 10
+    },
+    {
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": 4,
+      "count": 1
+    },
+    {
+      "weights": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "D": 5,
+      "count": 4
+    }
+  ],
+  "cases": [
+    {
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "D": 3,
+      "lattice_rank": 2,
+      "interior_count": 1,
+      "points_in_row_and_column_order": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "primes": [
+        {
+          "p": 5,
+          "ranks_by_t": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "rank_histogram": {
+            "0": 1,
+            "1": 4
+          },
+          "full_rank_t": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "origin_entry_by_t": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ],
+          "matrix_at_t_1": [
+            [
+              2
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        },
+        {
+          "p": 7,
+          "ranks_by_t": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "rank_histogram": {
+            "1": 7
+          },
+          "full_rank_t": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "origin_entry_by_t": [
+            1,
+            6,
+            2,
+            3,
+            2,
+            6,
+            1
+          ],
+          "matrix_at_t_1": [
+            [
+              6
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        },
+        {
+          "p": 11,
+          "ranks_by_t": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "rank_histogram": {
+            "0": 3,
+            "1": 8
+          },
+          "full_rank_t": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "origin_entry_by_t": [
+            1,
+            6,
+            8,
+            0,
+            8,
+            3,
+            0,
+            3,
+            5,
+            10,
+            0
+          ],
+          "matrix_at_t_1": [
+            [
+              6
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        }
+      ]
+    },
+    {
+      "weights": [
+        1,
+        1,
+        2
+      ],
+      "D": 4,
+      "lattice_rank": 2,
+      "interior_count": 3,
+      "points_in_row_and_column_order": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "primes": [
+        {
+          "p": 5,
+          "ranks_by_t": [
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "rank_histogram": {
+            "1": 2,
+            "2": 3
+          },
+          "full_rank_t": [],
+          "origin_entry_by_t": [
+            1,
+            3,
+            0,
+            2,
+            4
+          ],
+          "matrix_at_t_1": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              2,
+              3,
+              3
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        },
+        {
+          "p": 7,
+          "ranks_by_t": [
+            1,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2
+          ],
+          "rank_histogram": {
+            "1": 2,
+            "2": 5
+          },
+          "full_rank_t": [],
+          "origin_entry_by_t": [
+            1,
+            6,
+            4,
+            2,
+            0,
+            5,
+            3
+          ],
+          "matrix_at_t_1": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              3
+            ],
+            [
+              0,
+              3,
+              3
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        },
+        {
+          "p": 11,
+          "ranks_by_t": [
+            1,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rank_histogram": {
+            "1": 3,
+            "2": 8
+          },
+          "full_rank_t": [],
+          "origin_entry_by_t": [
+            1,
+            4,
+            0,
+            0,
+            4,
+            1,
+            2,
+            7,
+            5,
+            7,
+            2
+          ],
+          "matrix_at_t_1": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              1,
+              5,
+              5
+            ],
+            [
+              1,
+              5,
+              5
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        }
+      ]
+    },
+    {
+      "weights": [
+        1,
+        2,
+        3
+      ],
+      "D": 6,
+      "lattice_rank": 2,
+      "interior_count": 10,
+      "points_in_row_and_column_order": [
+        [
+          0,
+          -1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          2,
+          -2
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          -2
+        ],
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          2,
+          0,
+          -2
+        ],
+        [
+          3,
+          -1,
+          -2
+        ]
+      ],
+      "primes": [
+        {
+          "p": 5,
+          "ranks_by_t": [
+            1,
+            4,
+            4,
+            4,
+            4
+          ],
+          "rank_histogram": {
+            "1": 1,
+            "4": 4
+          },
+          "full_rank_t": [],
+          "origin_entry_by_t": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "matrix_at_t_1": [
+            [
+              1,
+              2,
+              1,
+              0,
+              2,
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              3,
+              1,
+              3,
+              1,
+              3,
+              3,
+              3,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              4,
+              2,
+              0,
+              4,
+              4,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              4,
+              3,
+              4,
+              3,
+              4,
+              4,
+              4,
+              3
+            ],
+            [
+              3,
+              0,
+              0,
+              3,
+              4,
+              4,
+              4,
+              4,
+              4,
+              3
+            ],
+            [
+              4,
+              1,
+              0,
+              3,
+              1,
+              0,
+              4,
+              0,
+              4,
+              3
+            ],
+            [
+              1,
+              3,
+              3,
+              1,
+              3,
+              1,
+              3,
+              3,
+              3,
+              1
+            ],
+            [
+              3,
+              4,
+              4,
+              3,
+              4,
+              3,
+              4,
+              4,
+              4,
+              3
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        },
+        {
+          "p": 7,
+          "ranks_by_t": [
+            1,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4
+          ],
+          "rank_histogram": {
+            "1": 1,
+            "3": 1,
+            "4": 5
+          },
+          "full_rank_t": [],
+          "origin_entry_by_t": [
+            1,
+            5,
+            2,
+            6,
+            3,
+            0,
+            4
+          ],
+          "matrix_at_t_1": [
+            [
+              4,
+              5,
+              4,
+              0,
+              1,
+              1,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              3,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              4,
+              6,
+              0,
+              5,
+              5,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              5,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              1,
+              3,
+              5,
+              3,
+              3,
+              3,
+              1
+            ],
+            [
+              4,
+              2,
+              5,
+              0,
+              1,
+              2,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              3
+            ],
+            [
+              4,
+              4,
+              3,
+              3,
+              4,
+              6,
+              2,
+              3,
+              2,
+              3
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        },
+        {
+          "p": 11,
+          "ranks_by_t": [
+            1,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "rank_histogram": {
+            "1": 1,
+            "3": 1,
+            "4": 9
+          },
+          "full_rank_t": [],
+          "origin_entry_by_t": [
+            1,
+            6,
+            0,
+            5,
+            10,
+            4,
+            9,
+            3,
+            8,
+            2,
+            7
+          ],
+          "matrix_at_t_1": [
+            [
+              1,
+              7,
+              1,
+              0,
+              2,
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              6,
+              9,
+              3,
+              9,
+              7,
+              9,
+              9,
+              9,
+              3
+            ],
+            [
+              6,
+              4,
+              9,
+              6,
+              7,
+              5,
+              7,
+              7,
+              7,
+              6
+            ],
+            [
+              4,
+              6,
+              4,
+              0,
+              8,
+              8,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              7,
+              3,
+              10,
+              7,
+              10,
+              9,
+              10,
+              10,
+              10,
+              7
+            ],
+            [
+              10,
+              2,
+              7,
+              10,
+              8,
+              4,
+              8,
+              8,
+              8,
+              10
+            ],
+            [
+              6,
+              6,
+              5,
+              5,
+              6,
+              10,
+              4,
+              5,
+              4,
+              5
+            ],
+            [
+              9,
+              1,
+              1,
+              9,
+              5,
+              6,
+              5,
+              5,
+              5,
+              9
+            ],
+            [
+              9,
+              0,
+              5,
+              3,
+              10,
+              9,
+              9,
+              4,
+              9,
+              3
+            ]
+          ],
+          "direct_expansion_at_t_1_verified": true
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://doi.org/10.1093/imrn/rnaa119",
+    "https://doi.org/10.1093/imrn/rnaa120",
+    "https://arxiv.org/pdf/1903.11155",
+    "https://arxiv.org/pdf/1907.10390"
+  ]
+}

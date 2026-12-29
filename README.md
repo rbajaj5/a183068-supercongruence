@@ -27,6 +27,7 @@ Bala proposed for every prime.
 | --- | --- | --- |
 | See the response to Peter Bala's suggested proof routes | **[BALA_VERSION.md](BALA_VERSION.md)** | Preserved public bridge document |
 | Review the compact manuscript | **[ArXiv review draft](paper/README.md)** ([PDF](output/pdf/supercongruence-portfolio.pdf)) | Working draft for external review; not submitted or peer reviewed |
+| Review cubic coefficient transfer | [General multinomial proof](related-results/GenericMultinomialCoefficientTransfer.md), [signed A113424 deductions](related-results/A113424SignedStrengthening.md), and [source status](research/CoefficientTransferSourceStatus.md) | Audited handwritten drafts; three registered targets accepted upstream; small-prime losses remain computational |
 | Check what was audited and corrected | [Audit log](AUDIT.md) | Exact-text audit record |
 
 </details>
@@ -101,6 +102,7 @@ The [index](RESULT_INDEX.md) describes what each local note establishes.
 | Label | Meaning |
 | --- | --- |
 | **Published theorem** | A cited external source proves the statement used here |
+| **External formal acceptance** | The exact registered target has accepted upstream source and recorded checks; not journal publication or specialist peer review |
 | **Audited draft** | A complete argument received a separate machine-assisted exact-text audit; not peer reviewed |
 | **Complete unchecked draft** | A complete written proof and checks are present; independent review and priority work remain |
 | **Deduction** | An explicit consequence of a broader theorem or proof candidate |
@@ -141,8 +143,10 @@ See [the December source update](https://github.com/rbajaj5/a183068-supercongrue
 The [coefficient-root theorem](related-results/CoefficientPowerGaussBaseline.md)
 proves the
 root series on A002897, A008978, and A113424 integral and establishes their
-universal \(p^r\) variable-power baseline, while leaving the two genuinely
-stronger \(p^{3r}\) conjectures explicitly open.
+universal \(p^r\) variable-power baseline. As of December 1, 2026,
+A113424's stronger registered cubic target is accepted upstream; A008978's
+separate PR remains open. The [source audit](research/CoefficientTransferSourceStatus.md)
+pins those scopes and the signed handwritten extension.
 The [Apéry defect packet](related-results/AperyRankOneDefectPacket.md)
 reduces several questions to three relations among four differences and a boundary case.
 
@@ -151,8 +155,9 @@ The follow-on
 removes two initial moments from a coefficient estimate. The
 [A229452 coefficient-root theorem](related-results/A229452CoefficientRootBaseline.md)
 proves that record's all-\(m\) integrality conjecture and all-prime
-\(p^r\) towers for both source parameter families while leaving the proposed
-cubic gains open. The
+\(p^r\) towers for both source parameter families. The registered cubic
+targets are now accepted in upstream PR #71613; its signed all-degree
+registered family is for $m=3$. The
 [A049505 paired-product theorem](related-results/A049505SymmetricPlanePartitionCongruences.md)
 proves all three displayed symmetric-plane-partition congruences from one
 stronger prime-power evaluation.
@@ -202,5 +207,12 @@ stronger prime-power evaluation.
 - Peter Bala added the factorial-sum formula and supercongruence conjecture in
   July 2024.
 - [Ravi Bajaj](https://github.com/rbajaj5) and [Alexander Burns](https://github.com/fqlx) co-authored the original [proof draft](PROOF.md).
+
+The December 1 coefficient-transfer additions were prepared for Ravi Bajaj
+with AI-assisted proof drafting, exact checks, and a separate AI-assisted
+[exact-text audit](research/MathematicalAudit.md). They retain the specific
+predecessor credits in the [source record](research/CoefficientTransferSourceStatus.md).
+Alexander Burns's original proof attribution above does not imply coauthorship
+or review of these later additions. Specialist review and priority remain open.
 
 Corrections, prior-art references, and specialist reviews are welcome.

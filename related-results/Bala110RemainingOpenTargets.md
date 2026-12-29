@@ -3,6 +3,13 @@
 **Extraction date:** August 12, 2026  
 **Status:** completion map; unresolved partial claims below are not declared proved
 
+**December 1, 2026 update:** A113424, A229452, and A362733 now have
+accepted upstream proofs of their exact registered targets and are recorded
+as `external-formal` in the [campaign ledger](Bala110ProofCampaign.md).
+A008978 remains partial with an open PR. The
+[source audit](../research/CoefficientTransferSourceStatus.md) records exact
+scope and checks; acceptance is not journal publication or specialist review.
+
 This note finishes the record-reading stage of the 110-record campaign.
 Every former `queued` entry now has a live conjecture or family attached to
 it. The status `open-target` meant:
@@ -125,8 +132,9 @@ same tower. Closure under this nonlinear operation is a separate theorem.
 
 - [A362722](https://oeis.org/A362722) asks for modulus `p^(2r)` at general
   adjacent levels and an extra power, `p^(2r+1)`, on the pure-prime line.
-- [A362733](https://oeis.org/A362733) asks for a cubic tower for every
-  `p >= 3`.
+- [A362733](https://oeis.org/A362733) asked for a cubic tower for every
+  prime `p >= 3`; this registered target is accepted in upstream PR #54936
+  and is removed from the remaining proof queue as of December 1, 2026.
 
 Both are defined through exponentials of earlier sequence data. The known
 Gauss congruence of the source coefficients does not by itself give the
@@ -144,5 +152,5 @@ The database stage is now closed:
 - ambiguous or conditional inputs are identified before theorem work.
 
 This does **not** assert that all remaining targets are true. Their next legitimate
-status change requires a proof, an exact published-source reduction, or a
-counterexample.
+status change requires a proof, an exact published-source reduction, a
+matched external formal acceptance, or a counterexample.

@@ -70,7 +70,7 @@ A351857	C	proved-here	related-results/CoefficientFramingCubicTower.md	independen
 A351858	C	proved-here	related-results/A351858CyclotomicFamilyBoundary.md	named k=2 cubic tower proved; broader all-k and all-parameter claims refuted; independent review
 A352373	C	proved-here	related-results/CoefficientFramingCubicTower.md	independent review and source-facing cross-reference
 A362722	C	partial	related-results/ExponentialCoefficientCartierReduction.md	prove the quadratic Cartier-defect estimates (10), including the pure-prime bonus
-A362733	C	partial	related-results/ExponentialCoefficientCartierReduction.md	prove the cubic Cartier-defect estimate (10), including p=3
+A362733	C	external-formal	research/CoefficientTransferSourceStatus.md	registered second-transform cubic tower at all odd primes accepted in PR 54936; do not infer closures for other seeds
 A363864	C	published-source	Straub Theorem 1.2 is cited on the live OEIS record	verify exact coefficient normalization in bibliography
 A363867	C	published-source	Straub Theorem 3.2 is cited on the live OEIS record	verify exact coefficient normalization in bibliography
 A363871	C	published-source	Straub Theorem 3.2 is cited on the live OEIS record	verify exact coefficient normalization in bibliography
@@ -79,7 +79,7 @@ A380290	C	partial	related-results/EulerProductCubicCartierMoments.md	prove the s
 A002897	F	no-explicit-open	related-results/CoefficientPowerGaussBaseline.md	live diagonal claim is source-closed; retain the proved coefficient-root integrality and universal p^r baseline
 A008978	F	partial	related-results/CoefficientPowerGaussBaseline.md	F/E integrality and the universal p^r variable-power tower are proved; prove the conjectural p^(3r) gain
 A091527	F	proved-here	OddUnitBlockFrobeniusTowers.md	independent review and priority search for the full coefficient family
-A113424	F	partial	related-results/CoefficientPowerGaussBaseline.md	F integrality and the universal p^r variable-power tower are proved; prove the conjectural p^(3r) gain
+A113424	F	external-formal	research/CoefficientTransferSourceStatus.md	registered integrality and positive-slope cubic target accepted in PR 122694; signed extensions are separate handwritten drafts
 A184423	F	published-source	Mestrovic equation (39) is cited on the live OEIS record	verify exact factorial specialization in bibliography
 A186420	F	published-source	Mestrovic equation (39) is cited on the live OEIS record	verify exact factorial specialization in bibliography
 A262732	F	proved-here	OddUnitBlockFrobeniusTowers.md	independent review and priority search for the full coefficient family
@@ -97,7 +97,7 @@ A023871	M	partial	related-results/EulerProductCubicCartierMoments.md	prove v_p([
 A023873	M	partial	related-results/EulerProductCubicCartierMoments.md	prove the single Cartier-square stratum bound; tested evidence suggests p>=5 may suffice
 A049505	M	proved-here	related-results/A049505SymmetricPlanePartitionCongruences.md	independent review and priority audit of the paired-product proof
 A206622	M	partial	related-results/EulerProductCubicCartierMoments.md	prove the single Cartier-square stratum bound, including the plus/minus contraction at p=5
-A229452	M	partial	related-results/A229452CoefficientRootBaseline.md	all-m integrality and the all-prime p^r towers for both source families are proved; prove the conjectural p^(3r) gain
+A229452	M	external-formal	research/CoefficientTransferSourceStatus.md	registered all-m diagonal and m=3 signed all-degree cubic targets accepted in PR 71613; retain exact source scope
 A255672	M	proved-here	related-results/ModularProductPrimeCoefficientPacket.md	independent review and priority audit of the Euler-product specialization
 A270913	M	proved-here	related-results/ModularProductPrimeCoefficientPacket.md	independent review and priority audit of the universal prime-coefficient lemma
 A270919	M	proved-here	related-results/ModularProductPrimeCoefficientPacket.md	independent review and priority audit of the universal prime-coefficient lemma

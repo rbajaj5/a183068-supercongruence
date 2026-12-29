@@ -9,6 +9,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTECTED = {
+    # Exact-text review recorded in research/MathematicalAudit.md.
+    "related-results/GenericMultinomialCoefficientTransfer.md": (
+        "7eb98848bcf46c7d93e0056acd299b512bd9cd01ffa6b8f64314060a97ec5320"
+    ),
+    "related-results/A113424SignedStrengthening.md": (
+        "61ef206e7ef8cb82a60b01007262413c7b0903e52f5eb1fb04e4bd1ef997ffd7"
+    ),
     "BALA_VERSION.md": (
         "6ac0d1bdc83af028475a3a0663435385da68808a7fda282b6029089eb38a7862"
     ),
