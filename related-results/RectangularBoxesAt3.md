@@ -186,8 +186,8 @@ The identities hold for all positive values of the remaining variables
 and hence as polynomial identities. Successive division by the monic
 factors $A,B,C,A+B+C$ proves the claim.
 
-Since $2+4^{-k}\equiv0\pmod3$, the valuation of the $k$th term divided
-by $L$ is at least
+Since $2+4^{-k}\equiv0\pmod3$, the term with index $k$, divided by $L$,
+has valuation at least
 
 ```math
 2k+1-v_3(k)-\lfloor\log_3(2k+1)\rfloor\ \ge\ 5.
