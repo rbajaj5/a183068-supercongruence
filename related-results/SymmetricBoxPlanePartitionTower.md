@@ -193,6 +193,14 @@ have valuation at least $4d+2$. Consequently
 v_3\bigl(A(M)-A(M/3)^3\bigr)=4d+1+3v_3\bigl(A(M/3)\bigr).
 ```
 
+#### Rectangular boxes at 3
+
+The [rectangular box proof](RectangularBoxesAt3.md) gives the exact
+valuation for arbitrary positive integer sides. In this note's family,
+the quotient $B_c(3N)/B_c(N)^3-1$ has valuation $4+4v_3(N)+v_3(c(c+2))$.
+When $3\nmid N$ and $c\equiv2\pmod3$, the extra factor in the integer
+difference comes from $B_c(N)^3$.
+
 ## 5. The binary prime
 
 Write \(N=2^tm\), with \(m\) odd.  We use the elementary odd-block bound
