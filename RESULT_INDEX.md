@@ -1385,6 +1385,54 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-M — exact MacMahon recurrence at a fixed box
+
+Take $p\ge5$ and positive integer sides with the common $p$-power
+removed. Put $F(t)=Dt^4G(t^2)$ as in RECTBOX-L, $A=F'/t$, and
+use $E,C_p$ from RECTBOX-U. Zeros of $F$ are on the closed unit disc.
+
+- **RECTBOX-M1** gives the rational first difference
+  $\Delta A=\sum_k\epsilon_k(pk)^2\sum_{1\le a\lt pk,\ p\nmid a}(pkt+a)^{-1}$
+  on the signed subset sums and uniqueness from $A(0)=0$.
+- **RECTBOX-M1a** proves differential transcendence of $A,F$ over
+  $\mathbb C_p(t)$ for each box.
+- **RECTBOX-M1b** gives rational rank at least $N-1$ modulo $E$ for
+  $A$ on any $N$ distinct integer translates of $t\notin E$ in the
+  disc. For $t\in\mathbb Z_p$ the size functions for $t$ and
+  $\Delta A(t)$ bound each other up to constant factors, an additive
+  constant and a fixed precision loss.
+- **RECTBOX-M2** recovers $W\bmod p^n$ for every $n\ge1$ via falling
+  powers, Laurent coefficients and Newton's identities. Divergence
+  for $w_j$ is equivalent to excluding all term polynomials through
+  each fixed size at some precision. Existence of that precision for
+  every size at each genuine nonzero lower coefficient is **open**.
+- **RECTBOX-M3** excludes $W(t^2)=0$ for nonzero rational
+  $t\in\mathbb Z_p$ when the four signed fractions are
+  $a,a,b,b$ with $0\lt a,b\lt 1$, $a+b\equiv1/2\bmod1$, or $a,a,a,1/2$
+  with $a=1/6$ or $5/6$, in any order.
+- **RECTBOX-M4** gives at most four distinct zeros of $F$ per
+  coset modulo $\mathbb Z$. Three force algebraicity. A denominator
+  prime dividing a nonempty list of subset sums of just one sign
+  gives at most two. At most one positive half-integer is a zero.
+- **RECTBOX-M4a** gives rational rank at least $N-2$ modulo $E$ for
+  $F$ at $N$ distinct integer translates of $t\notin E$ in the disc.
+  For $t\in\mathbb Z_p$ the size of $t$ is bounded by a constant times
+  one plus the sum of sizes of $F$ at any three distinct translates,
+  with fixed precision loss.
+- **RECTBOX-M5** proves that for fixed $p$ and $b\ge1$ prime to $p$
+  there are only finitely many positive integer triples $(A,B,C)$
+  with $\Phi(A/b,B/b,C/b)=0$. No effective bound is given.
+- **RECTBOX-M6** constructs a modified rational difference at 7 with
+  the same sums of principal parts over integer orbits and every
+  level valuation as the $(2,2,1)$ box but prepared factor $T-1/4$.
+  The exact right-hand side changes.
+- **Boundary** · At $p=2,3$ the actual $W=1$. Zero sides have constant
+  count. No prime with a nonconstant $W$ is exhibited.
+- **Status** · Audited proof drafts, structural follow-on to P and U.
+  No priority claim. M5 is proof only.
+- [Recurrence](related-results/RectangularBoxMacMahonRecurrence.md) · [Rational dilations](related-results/RectangularBoxRationalDilations.md) · [Translates](related-results/RectangularBoxRootTranslates.md) · [Bounded denominators](related-results/RectangularBoxBoundedDenominators.md) · [Audit](related-results/RectangularBoxRecurrenceAudit.md)
+- [Calculator](verification/related/rectangular_box_recurrence.py) · [Recurrence checks](verification/related/verify_rectangular_box_recurrence.py) · [Dilation checks](verification/related/verify_rectangular_box_rational_dilations.py) · [Translate checks](verification/related/verify_rectangular_box_root_translates.py)
+
 ### RECTBOX-U — elementary expressions at all precisions
 
 Fix any prime $p$. Let $E$ be the algebraically closed field generated

@@ -19,7 +19,9 @@ gives a sequence of exact finite tests. It does not turn the infinite
 growth condition into a decision at one precision. The
 [companion result](RectangularBoxPerturbation.md) proves why the
 valuation law, initial digits and finite samples cannot by themselves
-settle that growth.
+settle that growth. The [exact recurrence](RectangularBoxMacMahonRecurrence.md)
+fixes the series uniquely and gives additional restrictions on its zeros.
+The question for one nonzero lower coefficient remains open.
 
 > **Audited proof draft · all primes.** This extends the
 > [bounded algebraic test](RectangularBoxFixedValues.md#7-a-finite-test-for-any-individual-coefficient)

@@ -9,6 +9,15 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Exact MacMahon recurrence, December 30, 2026
+
+The [RECTBOX-M audit](related-results/RectangularBoxRecurrenceAudit.md)
+checks the rational first difference, coefficient calculation, rational
+root exclusions, translate bounds and finiteness on each fixed rational
+grid. A modified recurrence preserves pole sums and every level valuation
+while giving an elementary linear factor. Divergence for an individual
+nonzero lower coefficient of the genuine polynomial remains open.
+
 ## Elementary expressions at all precisions, December 30, 2026
 
 The [RECTBOX-U audit](related-results/RectangularBoxExpressionAudit.md)
