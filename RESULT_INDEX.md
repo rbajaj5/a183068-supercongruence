@@ -1483,6 +1483,39 @@ $j\ge0$ and $D=abc(a+b+c)$.
   Complete unchecked draft. Independent review and priority work remain.
 - [Proof and examples](related-results/RectangularBoxesAt3.md) · [Exact checker](verification/related/verify_rectangular_boxes_at_3.py)
 
+### BOX-COMP — comparing products of box and tiling counts
+
+For $r\ge1$ put $h=p^r$, $Q_r(X)=X_r/X_{r-1}^p$ and
+$C_r(X,Y)=X_rY_{r-1}^p-Y_rX_{r-1}^p$. Use the expanded dent sets $T_h$
+and box counts $P$ in the [proof](related-results/BoxTriplingComparisons.md).
+
+- **BOX-COMP-6** · At 3 let $M_r=P(h,3h,4h)$ and
+  $F_r=P(h,h,4h)^2 P(h,h,6h)$. Both separate tripling differences
+  have order $4r+1$, while [the cross difference](related-results/BoxTriplingComparisons.md#four-dents)
+  satisfies $v_3(C_r(F,M))=6r+1$.
+- **BOX-COMP-B** · With $S(h,c)$ the transpose-symmetric square count,
+  $B_r=P(h,h,4h)S(h,6h)$ starts at 35 but $v_3(B_r-B_{r-1}^3)=1$.
+  The [diagonal factor](related-results/BoxTriplingComparisons.md#how-the-second-region-arose)
+  gives $B_r^2=F_r\binom{8h}{2h}/\binom{4h}{h}$.
+- **BOX-COMP-8** · At 3 put $L_r(a,b)=T_h(1,1+a,1+a+b)$ for positive
+  gaps, $N=a^2+ab+b^2$ and $D=[ab(a+b)]^2$. For a second such pair with
+  $N=N'$ and $D\ne D'$, [the normalized order](related-results/BoxTriplingComparisons.md#three-dents)
+  is $v_3(Q_r(L/L')-1)=8r-1+v_3(D-D')\ge8r+1$. Unit seeds give
+  at least $8r+4$, attained by $(7,7)$ and $(2,11)$ at every level.
+  For nonunit seeds add $3^r(v_3(L_0)+v_3(L'_0))$ to get the integer order.
+- **BOX-COMP-FD** · For odd $p$, $m\ge1$ and the [alternating product](related-results/BoxTriplingComparisons.md#finite-differences)
+  $J_r=\prod_{j=0}^{2m}P(h,h,hpj)^{(-1)^j\binom{2m}{j}}$,
+  $v_p(Q_r(J)-1)\ge(2m+2)r+2m-1+v_p((2m+1)!/m)$, with equality
+  exactly when $(p-1)\mid2m$. No assertion at 2.
+- **BOX-COMP-BRAID** · For weak chains of positive left divisors,
+  [tripling the strands and height](related-results/BoxTriplingComparisons.md#braid-counterexample)
+  gives ordinary box tripling for two ordered bundles. The three-strand
+  half-twist at height one gives $22{,}475{,}980\not\equiv6^3\pmod3$.
+- **Status and scope** · Structural follow-ons to RECTBOX-3. Complete
+  unchecked proof drafts with an exact finite braid counterexample.
+  Independent specialist review and priority checks remain open.
+- [Proofs and audit questions](related-results/BoxTriplingComparisons.md) · [Standalone checker](verification/related/verify_box_tripling_comparisons.py)
+
 ### FACTRATIO-3 - balanced factorial-ratio cubic tower
 
 - **Claim:** Every balanced factorial ratio

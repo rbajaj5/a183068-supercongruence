@@ -105,6 +105,7 @@ See [A376466](CITATIONS.md#a376466) for the ordinary tower and
 | [Exact valuations for rectangular boxes](related-results/RectangularBoxValuations.md) | Determines the orders of the count, quotient minus one and difference at every prime and level | [Audited draft](related-results/RectangularBoxValuationAudit.md) with 14,196 valuation checks and both classical Wolstenholme primes |
 | [Rectangular box valuations across levels](related-results/RectangularBoxLevelLaw.md) | Gives a closed form in the level with fixed $p$-adic parameters, a uniform degree bound and an eventual slope independent of shape | [Audited draft](related-results/RectangularBoxLevelAudit.md) with 75,984 residue classes checked |
 | [Rectangular boxes at 3](related-results/RectangularBoxesAt3.md) | Extends the extra power of 3 from cubes to arbitrary rectangular boxes and gives the exact exponent at each step | Complete proof draft with 5,700 checks |
+| [Comparing box counts](related-results/BoxTriplingComparisons.md) | Derives higher orders by cancellation of distance moments, extends the construction to finite differences and gives a three-strand counterexample | Complete unchecked draft with [exact checks](verification/related/verify_box_tripling_comparisons.py) |
 
 </details>
 

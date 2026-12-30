@@ -22,6 +22,7 @@ Bala proposed for every prime.
 | Exactly how many factors of the prime divide the difference? | [The valuation theorem](related-results/RectangularBoxValuations.md) and [calculator](verification/related/rectangular_box_valuations.py) cover every rectangular box, prime and level. |
 | Can one formula cover every iteration, even at a hypothetical higher-order prime? | [The level formula](related-results/RectangularBoxLevelLaw.md) uses one polynomial per prime and primitive box. [Evaluate several levels](verification/related/rectangular_box_levels.py). |
 | Does the extra power of 3 hold for rectangular boxes? | [The rectangular box proof](related-results/RectangularBoxesAt3.md) gives the exact exponent and shows why a 1 × 3 × 4 box is sharp at every step. |
+| Can two regions agree to higher order? | [Comparing box counts](related-results/BoxTriplingComparisons.md) gives $6r+1$ and $8r+4$, an odd-prime generalization and a braid counterexample. |
 | Where can I find a sequence or method? | [Browse by topic](related-results/README.md) or search the [result index](RESULT_INDEX.md) by OEIS number or claim ID. |
 
 <details>
