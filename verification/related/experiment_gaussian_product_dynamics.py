@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import argparse
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, product
 
 from verify_gaussian_product_isometry import (
     GaussianRational,
@@ -29,7 +29,6 @@ from verify_gaussian_product_isometry import (
     normalized_product,
     vpi,
 )
-
 
 ONE: GaussianRational = (Fraction(1), Fraction(0))
 PI: GaussianRational = (Fraction(1), Fraction(1))
@@ -139,6 +138,40 @@ def cycle_lengths(mapping: list[int]) -> list[int]:
     return sorted(lengths, reverse=True)
 
 
+def lift(source: list[int], target: list[int], parent: list[int]) -> list[int]:
+    """Pair child cycles over matching parents, anchoring zero first."""
+    m = len(parent)
+    assert len(source) == len(target) == 2*m
+    result = [-1] * (2*m)
+    used = [False] * (2*m)
+    for a in range(2*m):
+        if result[a] != -1:
+            continue
+        b = parent[a % m]
+        if used[b]:
+            b += m
+        x, y = a, b
+        while result[x] == -1:
+            assert not used[y] and y % m == parent[x % m]
+            result[x] = y
+            used[y] = True
+            x, y = source[x], target[y]
+        assert (x, y) == (a, b)
+    assert result[0] == 0 and all(used)
+    assert all(result[s] == target[result[k]] for k, s in enumerate(source))
+    if m <= 8:
+        # The two lifts of each parent point can be paired either way.
+        count = fixed = 0
+        for swaps in product((0, 1), repeat=m):
+            low = [v + m*swaps[k] for k, v in enumerate(parent)]
+            candidate = low + [v ^ m for v in low]
+            if all(candidate[s] == target[candidate[k]] for k, s in enumerate(source)):
+                count += 1
+                fixed += candidate[0] == 0
+        assert count == 2 ** (2 ** ((m.bit_length()-1)//2)) == 2*fixed
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -172,18 +205,24 @@ def main() -> None:
 
     exhaustive_checks = 0
     for r, maximum_precision in ((2, 8), (3, 6)):
+        previous = {0: [0]}
         for precision in range(1, maximum_precision + 1):
             expected_length = 2 ** ((precision + 1) // 2)
             expected_count = 2 ** (precision // 2)
             expected = [expected_length] * expected_count
-            for mapping in permutations_for_all_unit_translations(
-                r, precision
-            ):
+            reps = quotient_representatives(precision)
+            current = {}
+            keys = range(1, 2**precision, 2)
+            maps = permutations_for_all_unit_translations(r, precision)
+            for key, mapping in zip(keys, maps, strict=True):
                 assert cycle_lengths(mapping) == expected
+                target = [quotient_key(gadd(v, reps[key]), precision) for v in reps]
+                current[key] = lift(mapping, target, previous[key % (2**(precision-1))])
                 exhaustive_checks += 1
+            previous = current
     print(
         "all-unit cycle-profile checks: "
-        f"{exhaustive_checks} exact quotient maps passed"
+        f"{exhaustive_checks} exact quotient maps and compatible conjugacies passed"
     )
 
     normal_form_checks = 0

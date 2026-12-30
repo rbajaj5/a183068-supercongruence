@@ -3,7 +3,8 @@
 ## Status
 
 **Complete deduction from the ramified reciprocal-moment estimates, July 26,
-2026. The conjugacy statement in Section 4 remains conjectural.**
+2026. Section 4 now gives a proof draft of the compatible isometric
+conjugacy, using the same estimates. Analytic conjugacy is not claimed.**
 
 The main result determines every finite-quotient cycle length exactly. Exact
 arithmetic independently checks the conclusion through the ranges in Section
@@ -305,11 +306,15 @@ Equations (18)--(19) are exactly the cycle profile of ordinary translation
 \(Z\mapsto Z+u\). This is not the profile of a random permutation and is not
 a single-cycle permutation once \(n\ge2\).
 
-## 4. Conjugacy conjecture
+## 4. Compatible conjugacy by lifting cycle blocks
 
-The agreement with translation suggests a stronger explanation.
+The agreement with translation has a stronger explanation. This is the
+uniform-orbit special case of the rooted-tree conjugacy viewpoint of
+P. W. Gawron, V. V. Nekrashevych and V. I. Sushchansky,
+[Conjugation in tree automorphism groups](https://research.polsl.pl/en/publications/conjugation-in-tree-automorphism-groups/)
+(2001). We give the construction directly; no novelty claim is intended.
 
-### Conjecture
+### Corollary (formerly conjectured)
 
 For every \(r\ge2\) and every unit \(u\in\mathcal O^\times\), there is a
 compatible bijective isometry \(H_{r,u}:\mathcal O\to\mathcal O\) such that
@@ -321,11 +326,49 @@ H_{r,u}(Z)+u.
 \tag{20}
 ```
 
-The first version to seek is topological or 1-Lipschitz conjugacy. Analytic
-conjugacy is stronger and should not be assumed without controlling the
-denominators in the associated Abel equation. The theorem is necessary
-evidence for (20), but matching cycle lengths on every finite quotient does
-not by itself construct a compatible conjugacy.
+### Proof
+
+Let $X_n=\mathcal O/\varpi^n\mathcal O$ with $X_0$ a singleton.
+Write $T_n$ for the induced permutation and $S_n$ for addition by $u$.
+Both commute with reduction $\rho:X_{n+1}\to X_n$. At each level
+**every** orbit of either permutation has the same length
+$L_n=2^{\lceil n/2\rceil}$, by (18) and $v_\varpi(ku)=2v_2(k)$.
+This uniformity, not just an equality of aggregate cycle counts, is key.
+
+Start with the unique $H_0$. Given a bijection $H_n$ intertwining the
+permutations, consider one $T_n$-cycle $C$ and its $S_n$-cycle $H_n(C)$.
+Each inverse image has $2L_n$ points. Each of its child cycles projects
+onto the entire parent cycle because reduction commutes with the action.
+Thus each side has exactly $2L_n/L_{n+1}$ child cycles: one for even
+$n$, two for odd $n$. Pair them bijectively **inside this block**.
+
+Fix $x\in C$. For each matched pair of child cycles choose $a$ above
+$x$ and $b$ above $H_n(x)$ in the respective cycles. Set
+
+$$
+H_{n+1}(T_{n+1}^j a)=S_{n+1}^j b,\qquad 0\le j<L_{n+1}.
+$$
+
+Equal lengths make this well-defined including the wrap-around.
+It conjugates on that cycle and reduces to $H_n$ at every point, since
+$S_n^j H_n(x)=H_n(T_n^j x)$. The blocks partition both sets. This
+constructs a bijection at the next level with $\rho H_{n+1}=H_n\rho$.
+If desired, take $x=0$ on its orbit and pair the cycles through zero
+with $a=b=0$ at every stage.
+
+Pass to the inverse limit. The inverses also commute with reduction, so
+the limit is a bijection. Two arguments agree modulo $\varpi^n$ if and
+only if their images do, by bijectivity of each $H_n$. Hence this map
+is an isometry and the finite intertwining equations give (20).
+The argument constructs no power series for $H$. $\square$
+
+**A count of the choices.** Fix the parent anchor $x$ in each cycle.
+Over a doubling cycle there are two choices for the image of a fixed
+lift of $x$. Over a splitting cycle there are two pairings and no
+further phase choice. Consequently any $H_n$ has exactly
+$2^{2^{\lfloor n/2\rfloor}}$ extensions to the next level, or half as
+many when $H_n(0)=0$ and the extension must also fix zero. This count
+concerns compatible lifts, not arbitrary conjugacies at level $n+1$.
 
 ## 5. Exact verification
 
@@ -343,8 +386,10 @@ The following tests pass:
 - \(r=3\): the same four translations through \(n=7\); and
 - deep mode: \(r=2,u=1\) through \(n=15\).
 
-The all-unit portion comprises 318 exact quotient permutations. No cycle
-length other than (18) occurs.
+The all-unit portion comprises 318 exact quotient permutations. The
+checker now also builds zero-preserving lifts for all of them, verifies
+(20) pointwise and checks reduction to the preceding lift. It counts
+all possible lifts of a fixed conjugacy through level four by brute force.
 
 Run:
 
@@ -372,8 +417,8 @@ pseudorandomness.
 Mathematically, (17) says that a nonlinear product built from Gaussian
 reciprocal sums has the same entire return-valuation filtration as addition.
 The proof separates into an arithmetic normal form and a general
-near-translation induction. The remaining Abel-equation problem is whether
-the agreement is explained by an actual compatible conjugacy.
+near-translation induction. Section 4 gives a compatible conjugacy;
+whether one can require analytic regularity is a different question.
 
 The general theory of compatible \(p\)-adic maps explains why transitivity on
 all finite quotients is the relevant ergodic condition. Work on analytic maps
@@ -394,7 +439,7 @@ an independent verification of them. Its main review points are:
 2. the \(r=3,k=2\) lift used before (6);
 3. the simultaneous induction (13)--(16);
 4. whether a general local-dynamics theorem already contains Lemma 2; and
-5. whether the finite conjugacies can be chosen compatibly to prove (20).
+5. the use of uniform cycle lengths over each parent in the lift for (20).
 
 No novelty claim is made before those points and a specialist priority search
 are resolved.

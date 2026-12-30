@@ -222,8 +222,9 @@ The exact experiment led to a rigid answer. Every unit translation has orbit
 length \(2^{\lceil n/2\rceil}\) modulo \(\varpi^n\), exactly the profile of
 ordinary addition by a unit, and therefore not a full cycle once \(n\ge2\).
 The [dynamics note](GaussianProductDynamicsConjectures.md) proves the return
-valuation through a mod-\(4\) near-translation lemma, formulates the stronger
-conjugacy conjecture, and records 318 exhaustive all-unit quotient checks.
+valuation through a mod-\(4\) near-translation lemma, then constructs a
+compatible isometric conjugacy by lifting cycles. The 318 all-unit quotient
+checks test both conclusions; analytic conjugacy remains separate.
 
 ### E. Higher-degree residue blocks
 
