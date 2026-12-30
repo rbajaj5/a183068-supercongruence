@@ -9,6 +9,15 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Full rational MacMahon shift, December 30, 2026
+
+The [RECTBOX-R audit](related-results/RectangularBoxFullShiftAudit.md)
+checks reconstruction, independence of translates and individual
+coefficient functions, a bound for short expressions at integer
+inputs, and the nonvanishing of the derivative at nonzero rational
+inputs. The integer estimate allows isolated exceptions. Divergence
+at a prescribed box remains open.
+
 ## Exact MacMahon recurrence, December 30, 2026
 
 The [RECTBOX-M audit](related-results/RectangularBoxRecurrenceAudit.md)

@@ -1385,6 +1385,53 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-R — full rational shift and individual coefficient functions
+
+For $p\ge5$ take positive integer sides with the common $p$-power
+removed. Use $b_k$ for the signed subset multiplicities, $F$ and
+$A=F'/t$ from RECTBOX-M, and $W$ from RECTBOX-L. Put $d=\deg W$,
+$m=\operatorname{ord}_0 W$ at integer inputs.
+
+- **RECTBOX-R1** recovers $p$ and the unordered primitive sides
+  uniquely from the labelled orbit sums of residues of $\Delta A$.
+  The pole denominators have gcd $p$. No nonzero rational first
+  difference added to $\Delta A$ gives another box right-hand side.
+- **RECTBOX-R2** gives joint algebraic independence over $\mathbb C_p(t)$
+  of every integer translate of $F$ and every derivative of $A$
+  including order zero, also jointly across boxes with linearly
+  independent vectors $b$ at the same prime. For other lists only
+  the resulting linear relations are needed.
+- **RECTBOX-R2a** characterizes divergence at a fixed $w$ by
+  $E$-linear independence modulo $E$ of all integer translates of
+  the right-hand side and its derivatives evaluated at $w$.
+  Equivalently the centered second differences of $F$ at the same
+  translates are rationally independent modulo $E$.
+- **RECTBOX-R3** fixes a positive integer $x$ and a primitive ball
+  of $(y,z)$ with fixed $\mu,d$ and $d>m$. The $d-m$ coefficients
+  $w_m,\ldots,w_{d-1}$ are algebraically independent as functions
+  over fields of meromorphic germs containing $\mathbb C_p,y,z$
+  stable under both derivatives and of finite ordinary transcendence
+  degree over $\mathbb C_p$. Generically $W/T^m$ is squarefree.
+- **RECTBOX-R3a** gives algebraic independence over $E(y,z)$
+  and eventual $C_p(w_j,n)>n/32$ for all these indices simultaneously
+  for Haar-almost every pair in that ball.
+- **RECTBOX-R4** bounds matches at any such index by any term of
+  fixed size at most $s$, even with input leaves, among integer
+  pairs in the ball with $1\le y,z\le N$. There are
+  $O_{p,x,B,s}(N+N^2p^{-n/D})$ matches at precision $n$ for some
+  fixed $D\ge1$, counting pairs once. Exact matches give $O_{p,x,B,s}(N)$.
+- **RECTBOX-R5** proves $A(t)$ is elementary and nonzero for
+  $0\ne t\in\mathbb Q\cap\mathbb Z_p$. It is positive rational
+  when all three dilated sides are integral, transcendental otherwise.
+  No $(T-t^2)^2$ divides $W$ for any nonzero rational $t$.
+- **Boundary** · The results leave growth for each prescribed nonzero
+  lower coefficient of a genuine fixed box open. At $p=2,3$ one has
+  $W=1$. Zero sides give constant counts.
+- **Status** · Audited drafts, structural follow-on to E, U and M.
+  R3–R4 are proof only. No priority claim.
+- [Full shift](related-results/RectangularBoxFullShift.md) · [Individual functions](related-results/RectangularBoxIndividualFunctions.md) · [Integer bounds](related-results/RectangularBoxSparseExpressions.md) · [Rational derivatives](related-results/RectangularBoxRationalDerivatives.md) · [Audit](related-results/RectangularBoxFullShiftAudit.md)
+- [Inverse](verification/related/rectangular_box_full_shift.py) · [Shift checks](verification/related/verify_rectangular_box_full_shift.py) · [Derivative checks](verification/related/verify_rectangular_box_rational_derivatives.py)
+
 ### RECTBOX-M — exact MacMahon recurrence at a fixed box
 
 Take $p\ge5$ and positive integer sides with the common $p$-power

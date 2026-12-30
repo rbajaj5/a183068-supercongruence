@@ -77,6 +77,8 @@ $W=T^m(T-\alpha)$, so $[T^m]W=-\alpha$ alone admits no such formula.
 If $d>m+1$, at least one among the coefficients of $T^m$ through
 $T^{d-1}$ must fail, since finite lists for each could be combined
 by Cartesian product. The proof does not identify which ones.
+The [subsequent R3 theorem](RectangularBoxIndividualFunctions.md)
+settles this for every index from $m$ through $d-1$ as a function.
 
 For a fixed prime a formula valid for all primitive boxes is therefore
 possible exactly when every $W$ is $T^m$.

@@ -5,7 +5,9 @@ of every coefficient. We reduce the proposed growth to a nonvanishing
 test using a rational first difference, finite sums and the output
 polynomial of each proposed expression. **We have no proof that every
 expression eventually fails.** Even one coefficient in degree one
-would require a new pointwise argument.
+would require a new pointwise argument. The
+[full rational shift](RectangularBoxFullShift.md) gives further
+rigidity, an integer counting bound and a rational simple-root theorem.
 
 > **Audited proof draft · structural follow-on.** M1–M6 are
 > unconditional. The growth assertion in Section 5 is open. See the

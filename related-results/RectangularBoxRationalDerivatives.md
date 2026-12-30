@@ -1,0 +1,373 @@
+# The MacMahon logarithm has no nonzero rational critical point
+
+**Theorem R5.** Fix a prime $p\ge5$ and positive integer sides
+$\xi=(x,y,z)$. For the MacMahon dilation logarithm $F_\xi$ put
+$A_\xi(t)=F_\xi'(t)/t$. At any nonzero $t\in\mathbb Q\cap\mathbb Z_p$,
+
+* if $tx,ty,tz$ are all integers, $A_\xi(t)$ is a positive rational,
+* otherwise, $A_\xi(t)$ is transcendental over $\mathbb Q$.
+
+In both cases $A_\xi(t)$ belongs to the
+[elementary field](RectangularBoxElementaryValues.md). In particular,
+**every nonzero rational zero of $F_\xi$ on the disc is simple.**
+For the [prepared polynomial](RectangularBoxLevelLaw.md) of a
+$p$-primitive box this excludes $(T-t^2)^2$ as a factor. Indeed
+$F_\xi(t)=xyz(x+y+z)t^4p^\mu V(t^2)W(t^2)$, with $V$ a unit, and
+the derivative of $t^2$ is nonzero there. At such a zero the
+[integral case of P2](RectangularBoxFixedValues.md#two-integer-entries)
+excludes integral dilated sides. Thus
+
+```math
+V(t^2)W'(t^2)=\frac{A_\xi(t)}{2xyz(x+y+z)t^4p^\mu}
+```
+
+is elementary and transcendental over $\mathbb Q$. If $W=T^m(T-t^2)$,
+this also gives both properties for $V(t^2)$ itself.
+
+> **Audited proof draft · RECTBOX-R5.** See the
+> [full recurrence analysis](RectangularBoxFullShift.md) and
+> [audit and sources](RectangularBoxFullShiftAudit.md).
+> This result allows a simple rational zero. It does not establish
+> unbounded expression size for any particular coefficient.
+> No priority claim is made.
+
+## 1. A continuous harmonic sum
+
+Write $S=x+y+z$. Index sums by the seven nonempty subset sums $k$
+with multiplicity. Set $c_k=\epsilon_k k^2$, with sign $+1$ on the
+singles and total and $-1$ on pairs. Then $\sum_k c_k=0$.
+
+Define $h(s)=1/s$ on $\mathbb Z_p^\times$, zero on $p\mathbb Z_p$,
+and let $\psi(0)=0$, $\psi(s+1)-\psi(s)=h(s)$ on $\mathbb Z_p$.
+There is a unique continuous solution. On nonnegative integers sum
+$h$ from zero. Modulo $p^N$ the summand has period $p^N$, so its
+sums have period $p^{2N}$. Extend by continuity.
+
+The [exact first difference M1](RectangularBoxMacMahonRecurrence.md#2-a-rational-first-difference)
+gives
+
+```math
+A_\xi(t)=p^2\sum_k c_k\psi(pkt). \tag{1}
+```
+
+Both sides vanish at zero and have the same step-one difference,
+by summing $h$ over each block of length $pk$. This proves equality
+on the nonnegative integers and then on $\mathbb Z_p$.
+
+Use evenness of $A_\xi$ to take $t>0$ in the ordinary real order.
+For $g=\gcd(x,y,z)$ one has $A_\xi(t)=g^2 A_{\xi/g}(gt)$.
+Thus assume $\gcd(x,y,z)=1$ and write $t=a/b$ in lowest terms,
+$p\nmid b$. Now all three dilated sides are integral precisely when
+$b=1$.
+
+For $b=1$, expand the finite harmonic sum as
+
+```math
+\psi(pak)=\sum_{\substack{j\ge1\\p\nmid j}}
+             \left(\frac1j-\frac1{j+pak}\right)
+```
+
+using ordinary real convergence. For each $j$ the function
+$s^2(1/j-1/(j+pas))$ vanishes at zero and has third derivative
+$6pa j^2/(j+pas)^4>0$ on $[0,\infty)$. Its signed sum over $k$ is
+the mixed third difference at zero with steps $x,y,z$, hence positive
+by integrating that derivative over the box. This proves the first
+case. Assume $b>1$ below.
+
+## 2. A finite Fourier formula
+
+Let $\zeta$ range over all nontrivial $b$th roots of unity and set
+
+```math
+L(\zeta)=-\log_p(1-\zeta)+p^{-1}\log_p(1-\zeta^p).
+```
+
+All logarithm arguments are $p$-units. For $0\le r\lt b$,
+
+```math
+\psi(r/b)=\sum_{\zeta}(1-\zeta^{-r})L(\zeta). \tag{2}
+```
+
+For a direct proof take $M=p^N\equiv1\bmod b$ along an infinite
+subsequence. In formal series at zero,
+
+```math
+\frac1p\log\frac{1-X^p}{(1-X)^p}
+=\sum_{n\ge1} h(n) X^n
+\equiv \frac{\sum_{n=1}^{M-1}h(n)X^n}{1-X^M}\pmod {p^N}.
+```
+
+The congruence uses periodicity of $h$ modulo $p^N$. To evaluate at
+$\zeta$, the logarithm argument is $1+pU(X)$ with
+$U\in\mathbb Z_p[X,(1-X)^{-1}]$ and $U(0)=0$. Truncate the logarithm
+after $2N$ terms, since each later term after division by $p$ has
+order at least $i-1-v_p(i)\ge N$. Clear denominators in the formal
+congruence to get a polynomial congruence. The denominators $1-\zeta$
+and $1-\zeta^M$ are units. Thus the limit of
+$\sum_{n=1}^{M-1}h(n)\zeta^n$ is $(1-\zeta)L(\zeta)$.
+
+Alternatively group $n=r+bj$, $1\le r\le b$,
+$0\le j\lt(M-1)/b$. Each residue contributes in the limit
+
+```math
+\frac{\zeta^r}{b}\left(\psi((r-1)/b)-\psi(r/b)\right).
+```
+
+Since $\psi(0)=\psi(1)=0$, summing and dividing by $\zeta-1$ gives
+$\sum_{r=0}^{b-1}\zeta^r\psi(r/b)=-b L(\zeta)$. Fourier inversion
+and subtraction of the value at zero prove (2).
+
+Shifting each $pka/b$ down to its fractional part changes $\psi$ by
+a rational number. Substitute (2) in (1), use $\sum c_k=0$ and
+reindex $\zeta^p$ in the second logarithm to obtain
+
+```math
+A_\xi(t)/p^2 = C + \sum_{\zeta}\sum_k c_k
+  \left(\zeta^{-pka}-p^{-1}\zeta^{-ka}\right)\log_p(1-\zeta),
+\qquad C\in\mathbb Q. \tag{3}
+```
+
+In particular this derivative value is elementary at every such input.
+
+## 3. What algebraicity would imply
+
+Let $\Gamma$ be the multiplicative group generated by $1-\zeta$,
+modulo torsion. It is free abelian of finite rank. Denote its
+elements additively by $[v]$. For $u\in U_b=(\mathbb Z/b)^\times$ put
+
+```math
+B(u)=\sum_{\zeta}\sum_k c_k\zeta^{-ku}\otimes[1-\zeta]
+\quad\text{in }\overline{\mathbb Q}\otimes_{\mathbb Z}\Gamma .
+```
+
+Suppose $A_\xi(t)$ is algebraic. By
+[Kaufman's theorem as stated by Chatterjee and Gun, Theorem 2.3](https://www.impan.pl/shop/publication/transaction/download/product/82806#page=5),
+equation (3) forces $B(pa)-p^{-1}B(a)=0$. Indeed expand in a basis
+of $\Gamma$ and take representatives of that basis. They are
+multiplicatively independent algebraic $p$-units. A common positive
+power makes them arbitrarily close to 1, by first killing the
+residue classes and then taking $p$-powers. Their field with the
+coefficients has bounded degree, so one can meet the theorem's
+closeness bound for all possible degrees. The logarithmic form is
+scaled by that common power. A nonzero coefficient vector would make
+the form transcendental.
+
+Apply each cyclotomic automorphism to the **scalar coefficients only**.
+This gives $B(pu)=p^{-1}B(u)$ for all $u\in U_b$. Since multiplication
+by $p$ is a permutation of this finite group, iteration gives
+
+```math
+B(u)=0\qquad(u\in U_b). \tag{4}
+```
+
+We use two different homomorphisms on $\Gamma$.
+
+### Finite places
+
+For $\ell^e\Vert b$, take a valuation above $\ell$ normalized by
+$v_\ell(\ell)=1$. The number $1-\zeta$ has order zero unless the
+order of $\zeta$ is $\ell^j$, when its valuation is
+$1/\varphi(\ell^j)$. Indeed roots of order prime to $\ell$ retain
+their order on reduction. For primitive $\ell^j$th roots the
+valuations are equal by the geometric sum formula, and their product
+of $1-\zeta$ is $\ell$.
+
+The sum of $\zeta^{-k}$ over roots of exact order $\ell^j$ is
+$\ell^j\mathbf1_{\ell^j\mid k}-\ell^{j-1}\mathbf1_{\ell^{j-1}\mid k}$.
+Divide by $\varphi(\ell^j)$ and sum over $1\le j\le e$ to get
+$w_\ell(k)-1/(\ell-1)$, where
+
+```math
+w_\ell(k)=\min(v_\ell(k),e)+\frac{\mathbf1_{\ell^e\mid k}}{\ell-1}.
+```
+
+Using $\sum c_k=0$, equation (4) gives
+
+```math
+\sum_k c_k w_\ell(k)=0. \tag{5}
+```
+
+### The ordinary absolute value
+
+Choose one complex embedding for the algebraic numbers. Apply
+$\log|\cdot|$ to the group factor in (4), embedding the scalar
+coefficients in $\mathbb C$. With $G_1=0$, put
+
+```math
+G_b(r)=\sum_{\zeta^b=1,\ \zeta\ne1}\zeta^{-r}\log|1-\zeta|.
+\qquad\text{Then}\qquad
+\sum_k c_k G_b(ku)=0\quad(u\in U_b). \tag{6}
+```
+
+For $g\mid b$, grouping roots by their $g$th powers gives
+$G_b(gr)=\log g+G_{b/g}(r)$. In fact the product of $1-\zeta$ over
+$\zeta^g=\eta$ is $1-\eta$ for $\eta\ne1$, and for $\eta=1$ omitting
+$\zeta=1$ gives $g$.
+
+For every nonprincipal even character $\chi$ modulo $b$,
+
+```math
+\sum_{u\in U_b}\chi(u)G_b(u)=-b L(1,\chi)\ne0. \tag{7}
+```
+
+To see this, replace $\log|1-\zeta|$ by $\log|1-r\zeta|$ for
+$0\lt r\lt1$. The omitted root 1 now contributes zero after summing against
+$\chi$. Expand the logarithm as
+$-\sum_{n\ge1}r^n(\zeta^n+\zeta^{-n})/(2n)$. Orthogonality of the
+$b$th roots and evenness give $-b\sum_{n\ge1}\chi(n)r^n/n$.
+Let $r\uparrow1$ by Abel's theorem and use
+[Dirichlet nonvanishing, Kedlaya, Theorems 3.10 and 3.11](https://kskedlaya.org/ant/chap-lfunc.html).
+
+Define $d_k=b/\gcd(k,b)$. In (6), summation against a character
+of conductor $d$ kills each term with $d\nmid d_k$. Indeed
+$G_b(ku)$ depends only on $u\bmod d_k$, and the character is
+nontrivial on the kernel of the surjection $U_b\to U_{d_k}$.
+For a nonprincipal even character the surviving terms with $k$ a
+unit have common multiplier (7) times $\overline{\chi(k)}$.
+
+## 4. The divisibility patterns
+
+Call a prime $\ell\mid b$ relevant if it divides some $k$. Label the
+four signed entries $x,y,z,-S$. Their squares are the four positive
+weights. The three negative weights are minus the squares of the
+pair sums, taking one pair per partition. Complementary sums differ
+only in sign. Keep the indices distinct even when values coincide.
+
+For every relevant prime, exactly two signed entries must be divisible
+by $\ell$. If none is divisible, (5) is strictly negative. If just one
+is divisible, no pair is divisible and (5) is strictly positive.
+Three would force four, contrary to primitivity. Write the divisible
+entries as $\alpha,\beta$. Only their pair partition is divisible.
+The corresponding three weights sum to
+
+```math
+\alpha^2+\beta^2-(\alpha+\beta)^2=-2\alpha\beta\ne0. \tag{8}
+```
+
+Thus $e\ge2$, since at $e=1$ all three nonzero weights $w_\ell$
+in (5) are equal. If $\ell=2$, also $e\ne2$. In that case the
+weights on even numbers would be 1 or 3. Two multiples of four
+contradict (8). Exactly one, say $\alpha$, would give
+$3\alpha^2+\beta^2-(\alpha+\beta)^2=0$, hence $\alpha=\beta$,
+impossible. With neither a multiple of four one would get
+$\alpha^2+3\alpha\beta+\beta^2=0$, impossible over $\mathbb Q$.
+
+**All relevant primes divide the same pair of signed entries.**
+Otherwise choose two with distinct pairs, including 2 if $2\mid b$
+(2 always divides some subset sum). Each prime has four unit
+indices, the other two signed entries and both crossing pair partitions.
+The two sets of unit indices have exactly two indices in common.
+For disjoint divisible pairs these are both crossing partitions.
+For pairs sharing one entry they are one signed entry and one partition.
+
+Pick a common unit index $k_0$. Choose $d$ maximal under divisibility
+among the $d_k$ that are multiples of $d_{k_0}$. Thus $d$ contains the
+full powers of both chosen primes. It is odd or divisible by 4 and
+has an odd prime square factor. It admits a primitive even character
+$\chi$ modulo $d$. Indeed on each prime power choose a character
+nontrivial on the kernel of reduction to the preceding power, which
+is possible by character separation. For an odd prime power of
+exponent at least two this kernel has odd prime order, so one can
+choose either parity by multiplying by a character modulo the prime
+taking $-1$ to $-1$. Combine by the Chinese remainder theorem.
+
+Pull $\chi$ back to $U_b$ and apply it to (6). By maximality, the
+only surviving terms have $d_k=d$. Put $g=b/d$. For these terms
+$G_b(ku)=\log g+G_d((k/g)u)$. The constant disappears, so (7)
+at modulus $d$ gives
+
+```math
+\sum_{k:\,d_k=d} c_k\overline{\chi(k/g)}=0.
+```
+
+There are at most two terms, since each index must be a common unit
+for the two chosen primes. One term is impossible. Two require
+equal positive $k$ by absolute values and then opposite signs.
+Such equality means a single $x_i$ equals the sum of the other
+two sides, so $S=2x_i$. At the chosen odd prime both $x_i$ and
+$S$ are units. Both other sides must be divisible, contradicting
+their sum being $x_i$. This proves the assertion.
+
+## 5. Excluding the remaining cases
+
+### At least one relevant prime
+
+Choose one, with $\ell^e\Vert b$. By Section 4 its four unit
+indices are coprime to all of $b$. Apply every primitive even
+character modulo $\ell^e$, pulled back to $U_b$, to (6).
+The three nonunit indices disappear. By (7) the signed sums of
+the four unit weights on $U_{\ell^e}/\{\pm1\}$ have zero primitive
+Fourier coefficients. Thus they are constant on each fiber of
+
+```math
+U_{\ell^e}/\{\pm1\}\longrightarrow U_{\ell^{e-1}}/\{\pm1\}.
+```
+
+Indeed the remaining characters in Fourier inversion factor through
+this map. Every fiber has $\ell$ classes, since $e\ge2$ for odd
+$\ell$ and $e\ge3$ at 2. By (8) the total weight of these four
+indices is $2\alpha\beta\ne0$. Some fiber must have a nonzero
+constant value. For odd $\ell$ this would require at least three
+terms of the same sign, although there are only two of each.
+
+For $\ell=2$, let $\gamma,\delta$ be the two odd signed entries.
+The four weights are
+$\gamma^2,\delta^2,-(\gamma+\alpha)^2,-(\gamma+\beta)^2$.
+In the two classes of the chosen fiber there must be one term each
+of the sign of the constant. Since odd squares are 1 modulo 8,
+equality of the sums forces the number of opposite terms in each
+class to be the same, either zero or one. Zero would give two
+equal squares in distinct classes, impossible. With one in each,
+interchanging $\alpha,\beta$ if necessary, equality gives
+
+```math
+\gamma^2-(\gamma+\alpha)^2
+=\delta^2-(\gamma+\beta)^2.
+```
+
+Substitute $\delta=-\gamma-\alpha-\beta$. The difference between
+the sides is $-2\alpha(2\gamma+\alpha+\beta)$, hence
+$\gamma=\delta$. This again puts two terms that had to occupy
+different classes in the same class.
+
+### No relevant prime
+
+Now all seven indices are units. We have $\gcd(b,6)=1$. For 2 this
+follows by parity. For 3, avoiding multiples among singles and pairs
+forces all singles into the same nonzero residue class, making $S$
+a multiple of 3. Apply (7) for every nonprincipal even character
+modulo $b$. The trivial coefficient vanishes by $\sum c_k=0$.
+Fourier inversion on $U_b/\{\pm1\}$ shows that each class has
+total weight zero.
+
+The class of $S$ needs at least two negative terms since each
+pair sum is strictly smaller than $S$. For each such pair $S-x_i$,
+the congruence $S-x_i\equiv\pm S\bmod b$ forces
+$x_i\equiv2S\bmod b$ since $x_i$ is a unit. Thus two singles
+are $2S$ modulo $b$, and the remaining pair is $4S$ modulo $b$.
+A single of residue $2S$ must match a negative term, so
+$2\equiv\pm1$ or $2\equiv\pm4\bmod b$. This contradicts $b>1$
+and $\gcd(b,6)=1$.
+
+This exhausts the cases in (4) and proves R5.
+
+## 6. Exact checks
+
+Run the [checker](../verification/related/verify_rectangular_box_rational_derivatives.py)
+from the repository root with Python 3.10 or later and assertions enabled.
+
+```sh
+python3 verification/related/verify_rectangular_box_rational_derivatives.py
+```
+
+It computes (2) by polynomial multiplication modulo $X^b-1$,
+using $(1-X)^{-1}=b^{-1}\sum_{j=0}^{b-1}(b-1-j)X^j$ at the
+nontrivial roots. The factor $1-\zeta^{-r}$ kills the value at 1.
+There are 1,095 comparisons with the independent falling-power
+calculation of $A$ modulo $p^{10}$ at $p=5,7,11,13$, including
+88 positive rational values checked exactly. On primitive boxes
+with sides at most 20 it checks the finite-place calculations,
+the two-prime selection and the obstructions on residue classes,
+including 4,200 dyadic fiber tests. These checks exercise the
+identities and combinatorics. The transcendence conclusion uses
+the proof above.
