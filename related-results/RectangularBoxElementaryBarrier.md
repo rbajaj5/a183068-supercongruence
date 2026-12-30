@@ -10,9 +10,9 @@ the only potentially nonzero coefficient below the leading term.
 > **Audited proof draft · RECTBOX-E.** The criterion is unconditional.
 > Its application to a prime with higher-order Wolstenholme cancellation
 > is conditional. No such prime is exhibited. This is a theorem about
-> functions of three varying sides. It leaves open the arithmetic of
-> individual values and allows the [finite digit formulas](RectangularBoxCoefficients.md)
-> at every precision. See the [audit and prior work](RectangularBoxElementaryAudit.md).
+> functions of three varying sides. The [fixed-box note](RectangularBoxFixedValues.md)
+> gives partial results for individual values. The [finite digit formulas](RectangularBoxCoefficients.md)
+> apply at every precision. See the [audit and prior work](RectangularBoxElementaryAudit.md).
 > No priority claim is made.
 
 Run the [finite checks](../verification/related/verify_rectangular_box_elementary.py)

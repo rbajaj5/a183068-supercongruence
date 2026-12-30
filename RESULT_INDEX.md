@@ -1385,6 +1385,37 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-P — numerical coefficients at a fixed positive box
+
+Use the primitive sides $(x,y,z)$ of RECTBOX-L at a fixed prime $p$.
+Write $w_j=[T^j]W$, $m=\operatorname{ord}_0 W$ and $d=\deg W$.
+
+- **RECTBOX-P1** gives $g_j=-p^{2j+4}A_{2j+4}\zeta_p(2j+3)/(2j+4)$
+  for $p\ge5$, $j\ge0$, with $\zeta_p(s)=L_p(s,\omega^{1-s})$.
+  In particular $v_p(w_0)=4+v_p(\zeta_p(3))-\mu$, allowing infinity.
+  Equation (2) also gives the order of $w_m$.
+- **RECTBOX-P2** excludes $W(t^2)=0$ for nonzero rational $t$ when
+  the denominator is divisible by $p$, when at least two entries of
+  $t(x,y,z,-x-y-z)$ are integral, or when exactly one is integral
+  and multiplication by $p$ permutes the three remaining fractions
+  modulo one. For $d=m+1$ this excludes $w_m=-t^2$.
+- **RECTBOX-P3** extends the one-integer exclusion to the rational
+  span of reflection, multiplication and orbit vectors in Section 5.
+  **RECTBOX-P3-C** extends it to every one-integer case conditional
+  on the saturation implication in Section 6.
+- **RECTBOX-P4** uses (9) and (10) to exclude or isolate at most one
+  algebraic candidate in the residue ball of any $w_j$, $0\le j\le d$,
+  for prescribed bounds on degree and naive height. Equality with a
+  surviving candidate requires further information.
+- **Boundary** · The gamma and zeta proofs use $p\ge5$. At 2 and 3,
+  $\mu=2,4$ respectively and $W=1$. P4 includes both primes. Zero
+  sides are outside the normalization. The full elementary-value
+  question at positive degree remains unresolved.
+- **Status** · Audited draft, dyadic complete. Structural follow-on
+  to RECTBOX-E using established moment, gamma and resultant methods.
+  The conditional claim is separate. No priority claim.
+- [Proof](related-results/RectangularBoxFixedValues.md) · [Audit](related-results/RectangularBoxFixedAudit.md) · [Fixed-box checker](verification/related/verify_rectangular_box_fixed.py) · [Gamma checker](verification/related/verify_rectangular_box_gamma.py) · [Dilation test](verification/related/rectangular_box_fixed.py) · [Bounded algebraic search](verification/related/rectangular_box_algebraic.py)
+
 ### RECTBOX-E — full coefficients as functions of the sides
 
 Fix $p\ge5$ and a primitive residue ball with fixed $\mu,d$ as in

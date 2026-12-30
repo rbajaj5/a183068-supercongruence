@@ -9,6 +9,16 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Individual coefficients at a fixed box, December 30, 2026
+
+The [RECTBOX-P audit](related-results/RectangularBoxFixedAudit.md)
+checks the [zeta formula, root exclusions and bounded algebraic test](related-results/RectangularBoxFixedValues.md).
+Two reviews caught an exponent problem in the gamma multiplication
+step. The corrected formula and the counterexample to the original
+choice are covered by regression tests. The general question of
+elementary values at a fixed box remains open. Only the extension in
+Section 6 assumes a recent transcendence claim.
+
 ## Elementary formulas for the box polynomial, December 30, 2026
 
 Two independent AI-assisted reviews of [RECTBOX-E](related-results/RectangularBoxElementaryBarrier.md)
