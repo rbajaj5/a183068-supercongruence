@@ -211,6 +211,7 @@ See [citations and later work](../CITATIONS.md) for external proofs, including
 | 4E-S | [A049505 symmetric-plane-partition congruences](A049505SymmetricPlanePartitionCongruences.md) | Uses exact complementary-factor pairing and half-range harmonic cancellation to prove all three named congruences | Complete elementary proof; 229 exact checks; priority not claimed |
 | 4E-C | [A008793 cube-plane-partition tower](A008793CubePlanePartitionTower.md) | Uses exact complementary-factor splitting, reduced-residue blocks, and binary parity to prove the full nonlinear $p^{4r}$ tower | Complete elementary proof candidate; 455 exact checks; priority not claimed |
 | 4E-B | [Symmetric-box plane-partition tower](SymmetricBoxPlanePartitionTower.md) | Extends the cube mechanism to every $N\times N\times cN$ box and proves A352656 and A352657 | Complete elementary proof candidate; 1,074 exact checks; priority search pending |
+| 4E-B4 | [Rectangular boxes at every prime](RectangularBoxFourthPower.md) | Proves the known count congruence by pairing diagonals in translated squares and determines exactly when the quotient falls short | [Audited draft](RectangularBoxAudit.md) with 14,196 modular checks |
 | 4E-B3 | [Rectangular boxes at 3](RectangularBoxesAt3.md) | Gives the exact 3-adic valuation for arbitrary side lengths and explains when the extra factor comes from the smaller count | Complete proof draft with 5,700 checks, including 1,092 full-integer comparisons |
 
 </details>

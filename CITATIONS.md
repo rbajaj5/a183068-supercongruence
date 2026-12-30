@@ -17,6 +17,17 @@ same calculation are worth distinguishing.
 - **The original conjecture.** [Open Math Agents](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L22-L41) credits the ratio and develops the additional arithmetic for the [cubic congruence in every row](https://github.com/lefttosolve2/open-math-agents/blob/919f7e31225cbaaf1cb8e26656c2b0aaf009236e/proofs/oeis-a331562.lean#L6645-L6672) for primes $p\ge5$.
 - **An application by this project.** [Plasma AI pull request #61](https://github.com/plasma-ai/collatz/pull/61) uses residues as states to count extra cancellation in a finite family of rational cycles. The [worked example](COLLATZ.md) separates this calculation from the asymptotic argument.
 
+## A352656 and arbitrary rectangular boxes
+
+[Open Math Agents' proof](https://github.com/lefttosolve2/open-math-agents/blob/496c99a567a9250656f75d8fd784037d4bd0462c/proofs/oeis-a352656.lean#L3-L18)
+credits the [square-base argument](related-results/SymmetricBoxPlanePartitionTower.md)
+of Bajaj and Burns and describes how it uses @physbuzz's cube proof.
+[Andrew R. Epstein's manuscript](https://github.com/Eppie/oeis-proofs/blob/8972c7002b602397bf6840265b153d7c07c62250/proofs/A352656-A352657.md#L31-L44)
+also proves the general congruence. The [rectangular box note](related-results/RectangularBoxFourthPower.md)
+uses translated squares to compute the quotient, including its exact loss
+at 2 for three odd sides. The [audit](related-results/RectangularBoxAudit.md)
+compares these statements with Bala's Conjecture 1.
+
 ## A008793 and the extra power of 3
 
 Enze Long [cites the July 30 proof](https://github.com/lavidal/SolvedConjectures/blob/7a917ae17909588cffc5ceb531eeb1c167527ce0/papers/macmahon-a008793/paper.tex#L34-L45)

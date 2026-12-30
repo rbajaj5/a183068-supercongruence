@@ -1385,6 +1385,29 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-4 — fourth-power divisibility for rectangular boxes
+
+Fix a prime $p$ and nonnegative integers $a,b,c$. Let $P_r$ count plane
+partitions in the box with sides $p^r a,p^r b,p^r c$. For $r\ge1$ put
+$q=p^r$, $D=abc(a+b+c)$ and $U_r=P_r/P_{r-1}^{\,p}$.
+
+- **RECTBOX-4-D** gives $P_r\equiv P_{r-1}^{\,p}\pmod{q^4}$ for every box.
+- **RECTBOX-4-V** gives $v_p(P_r)=p^r v_p(P_0)$, so $U_r$ is a unit.
+- **RECTBOX-4-B** gives $U_r\equiv1+q^2D W(q)\pmod{q^4}$, where
+  $W(q)=\sum_{q\lt s\lt 2q,\ p\nmid s}1/s$.
+- **RECTBOX-4-Q** gives $U_r\equiv1\pmod{q^4}$ exactly when $p$ is odd or
+  $abc$ is even. Otherwise $v_2(U_r-1)=4r-2$.
+- **RECTBOX-4-2** gives $v_2(P_r-P_{r-1}^2)=2^r v_2(P_0)+4r-2$ for
+  $p=2$ and three odd sides. Complementation forces $P_0$ even.
+- **Status** · Audited draft, dyadic complete. D and V are known.
+  B, Q and 2 record the calculation and its consequences without a
+  priority claim. The [source comparison](related-results/RectangularBoxAudit.md)
+  covers [A352656](https://oeis.org/A352656) Conjecture 1, Epstein and
+  Open Math Agents.
+- **Boundary** · A zero side gives constant count 1. The unit cube is
+  sharp at the first doubling and fails for composite dilation by 6.
+- [Proof](related-results/RectangularBoxFourthPower.md) · [Exact checker](verification/related/verify_rectangular_fourth_power.py)
+
 ### RECTBOX-3 — exact valuations for rectangular boxes at 3
 
 Let $P(a,b,c)$ count plane partitions in an $a\times b\times c$ box.

@@ -9,6 +9,14 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Rectangular boxes at every prime, December 30, 2026
+
+The [RECTBOX-4 audit](related-results/RectangularBoxAudit.md) found no
+proof-level defect in the [rectangular box argument](related-results/RectangularBoxFourthPower.md).
+The revised text makes the first lift at 2 explicit. All 14,196 count
+congruences passed. The 560 quotient exceptions match the predicted
+all-odd dyadic case. The audit records earlier proofs of the count theorem.
+
 ## Exact-text audit, July 26, 2026
 
 The second audit reported **no proof-level errors** and independently checked:
