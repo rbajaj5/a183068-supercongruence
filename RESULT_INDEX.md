@@ -1385,6 +1385,41 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-U — elementary expressions at all precisions
+
+Fix any prime $p$. Let $E$ be the algebraically closed field generated
+by algebraic numbers under convergent exponential and unit logarithm
+in $\mathbb C_p$. For $z\in\mathbb Z_p$, use the minimum node count
+$C_p(z,n)$ of a term matching through $n\ge1$ digits, as defined in
+the note. In particular $z$ may be any specified coefficient of $W$.
+
+- **RECTBOX-U1** identifies the integral elements of $E$ with the
+  outputs of the ten-label expression grammar.
+- **RECTBOX-U2** decides matching for any fixed term using its
+  monic output polynomial of degree $d$, with $nd+1$ final digits.
+- **RECTBOX-U3** proves that $C_p(z,n)$ is computable from the prefix
+  and tends to infinity exactly when $z\notin E$.
+- **RECTBOX-U4** constructs computable values of eventual complexity
+  greater than $n/32$ in every residue ball. The bound also holds
+  for Haar-almost every value.
+- **RECTBOX-U5** gives the existential-universal quantifier classification
+  of membership for uniformly computable families, including a reduction
+  from every computable predicate with that quantifier pattern.
+- **RECTBOX-U6** allows any sufficiently small change to one coefficient
+  $w_j$ with $m\le j\lt d$ in a modified series, preserving all level
+  orders at the given box, finite specified nonroot samples and initial
+  Taylor data. The exact MacMahon recurrence changes.
+- **RECTBOX-U7** conditionally excludes an elementary value when a
+  nonzero algebraic affine transform in the exponential disc and its
+  exponential satisfy an irreducible mixed polynomial over the algebraic
+  numbers. This uses the stated $p$-adic Schanuel bound.
+- **Boundary** · The tests include 2 and 3, where $W=1$ for actual
+  boxes. Zero sides require no preparation. No lower coefficient of a
+  genuine positive-degree $W$ has been proved non-elementary here.
+- **Status** · Audited drafts, dyadic complete. Structural follow-on to
+  RECTBOX-P. U7 adapts Lin's criterion. No priority claim.
+- [Expression criterion](related-results/RectangularBoxElementaryValues.md) · [Perturbation](related-results/RectangularBoxPerturbation.md) · [Audit](related-results/RectangularBoxExpressionAudit.md) · [Calculator](verification/related/rectangular_box_expressions.py) · [Expression checks](verification/related/verify_rectangular_box_expressions.py) · [Perturbation checks](verification/related/verify_rectangular_box_perturbation.py)
+
 ### RECTBOX-P — numerical coefficients at a fixed positive box
 
 Use the primitive sides $(x,y,z)$ of RECTBOX-L at a fixed prime $p$.

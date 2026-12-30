@@ -6,6 +6,9 @@ prime $p\ge5$ the constant coefficient has an exact valuation in terms
 of $\zeta_p(3)$. We also exclude infinite families of specific values
 for the only unknown coefficient when $W=T^m(T-\alpha)$.
 The general elementary-value question at positive degree remains open.
+The [expression criterion](RectangularBoxElementaryValues.md) tests
+finite expressions with algebraic, exponential and logarithmic operations
+and gives a necessary and sufficient growth condition for a fixed value.
 
 > **Audited proof draft · pointwise results.** The exclusions in Sections 2–5
 > use classical results. Section 6 separates a further implication

@@ -9,6 +9,16 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Elementary expressions at all precisions, December 30, 2026
+
+The [RECTBOX-U audit](related-results/RectangularBoxExpressionAudit.md)
+checks the [finite tests and unbounded criterion](related-results/RectangularBoxElementaryValues.md)
+and the [perturbation theorem](related-results/RectangularBoxPerturbation.md).
+Review clarified the effective inputs for the latter. The undecidability
+result applies to arbitrary computable families. The genuine fixed-box
+question remains open. The separate mixed exponential criterion assumes
+the stated transcendence input.
+
 ## Individual coefficients at a fixed box, December 30, 2026
 
 The [RECTBOX-P audit](related-results/RectangularBoxFixedAudit.md)
