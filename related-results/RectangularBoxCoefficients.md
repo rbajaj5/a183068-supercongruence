@@ -8,8 +8,9 @@ modulo $p^n$ without first lifting the answers at lower precision.
 > **Audited proof draft · all primes.** These are elementary formulas in the
 > sense of finite sums, products, integer arithmetic, comparisons and
 > determinants. They include the hypothetical higher-order case.
-> A single finite elementary expression for each entire nonconstant
-> $p$-adic coefficient remains open. The [conditional obstruction](RectangularBoxRationalObstruction.md)
+> The [full coefficient criterion](RectangularBoxElementaryBarrier.md)
+> treats uniform elementary functions of the sides separately.
+> The [conditional obstruction](RectangularBoxRationalObstruction.md)
 > rules out even a finite menu of rational functions in the sides in a
 > specified linear case. The [audit](RectangularBoxCoefficientAudit.md)
 > covers prior work and independent checks. No priority claim is made.

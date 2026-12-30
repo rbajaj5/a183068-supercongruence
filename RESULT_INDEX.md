@@ -1385,6 +1385,35 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-E — full coefficients as functions of the sides
+
+Fix $p\ge5$ and a primitive residue ball with fixed $\mu,d$ as in
+RECTBOX-L. Use positive integer triples in the ball. Put $m$ equal
+to the multiplicity of zero in $W$, which depends only on $p$.
+
+- **RECTBOX-E-W** gives finite elementary formulas for the whole
+  coefficient tuple exactly when $d=m$, in which case $W=T^d$.
+  If $d>m$, even a finite list of tuples with arbitrary selection
+  fails. This includes fixed local algebraic, exponential and logarithm
+  branches with arbitrary $\mathbb C_p$ constants, and more generally
+  germs in differential fields of finite ordinary transcendence degree
+  over $\mathbb C_p$.
+- **RECTBOX-E-R** excludes any such finite list giving a nonzero root
+  when $d>m$. If $d=m+1$, this excludes the coefficient of $T^m$ itself.
+- **RECTBOX-E-F** proves differential transcendence over $\mathbb C_p(q)$
+  of $f(q)=\sum_{k\ge1}c_k B_k(q)$ on the unit disc by the classical
+  additive shift criterion and discrete residues.
+- **RECTBOX-E-H** is conditional. If $p\ge11$, $p^3\mid H_2$ and
+  $v_p(H_4)=1$, some primitive ball has $d>m$ even if $g_0=0$.
+  No such prime is exhibited.
+- **Boundary** · At 2 and 3 take $m=d=0$, $W=1$, $\mu=2,4$ respectively.
+  A zero side needs no preparation. The proof makes no assertion about
+  transcendence at a fixed integer input. RECTBOX-C still gives every
+  specified digit.
+- **Status** · Audited proof draft, dyadic complete. Structural follow-on
+  to RECTBOX-C using existing shift and web methods. No priority claim.
+- [Proof](related-results/RectangularBoxElementaryBarrier.md) · [Audit and sources](related-results/RectangularBoxElementaryAudit.md) · [Checker](verification/related/verify_rectangular_box_elementary.py)
+
 ### RECTBOX-C — elementary sampling and coefficient residues
 
 Use the primitive positive sides $x,y,z$ and the prepared level
@@ -1407,8 +1436,8 @@ $b_i=(P(pi)/P(i)^p-1)/(D i^4)$.
   over $\mathbb Q_p$ gives the linear polynomial’s constant coefficient
   on all positive integer triples. No such prime is asserted.
 - **Boundary** · At 2 and 3 use $\mu=2,4$ respectively and $W=1$.
-  A zero side is outside this normalization. General finite elementary
-  expressions for whole coefficients at positive degree remain unresolved.
+  A zero side is outside this normalization. RECTBOX-E treats full
+  coefficients as elementary functions of the sides.
 - **Status** · Audited proof drafts, dyadic complete. Structural follow-on
   to RECTBOX-L using classical preparation and Padé equations. No priority
   claim.

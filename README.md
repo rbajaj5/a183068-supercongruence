@@ -21,6 +21,7 @@ Bala proposed for every prime.
 | Which boxes satisfy fourth-power divisibility at every step? | [Every rectangular box](related-results/RectangularBoxFourthPower.md). The quotient loses two powers of 2 when all three sides are odd. |
 | Exactly how many factors of the prime divide the difference? | [The valuation theorem](related-results/RectangularBoxValuations.md) and [calculator](verification/related/rectangular_box_valuations.py) cover every rectangular box, prime and level. |
 | Can one formula cover every iteration, even at a hypothetical higher-order prime? | [The level formula](related-results/RectangularBoxLevelLaw.md) uses one polynomial per prime and primitive box. [Evaluate several levels](verification/related/rectangular_box_levels.py). |
+| Can one formula give the full coefficients in the sides? | The [elementary formula criterion](related-results/RectangularBoxElementaryBarrier.md) allows exactly the powers of $T$ on balls of fixed degree and content. |
 | How do we compute the polynomial’s coefficients? | [Finite formulas](related-results/RectangularBoxCoefficients.md) give the content and each requested digit from ordinary box counts. |
 | Does the extra power of 3 hold for rectangular boxes? | [The rectangular box proof](related-results/RectangularBoxesAt3.md) gives the exact exponent and shows why a 1 × 3 × 4 box is sharp at every step. |
 | Can two regions agree to higher order? | [Comparing box counts](related-results/BoxTriplingComparisons.md) gives $6r+1$ and $8r+4$, an odd-prime generalization and a braid counterexample. |

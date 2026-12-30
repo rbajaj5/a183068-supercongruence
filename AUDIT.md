@@ -9,6 +9,15 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Elementary formulas for the box polynomial, December 30, 2026
+
+Two independent AI-assisted reviews of [RECTBOX-E](related-results/RectangularBoxElementaryBarrier.md)
+checked the shift equation, excluded line directions, local branch
+selection and differential argument. The [audit](related-results/RectangularBoxElementaryAudit.md)
+records the prior work, small-prime boundaries and six passing checkers.
+The proof identifies the individual coefficient when $d=m+1$. The
+arithmetic of that value at one fixed box is a separate question.
+
 ## Rectangular box polynomial coefficients, December 30, 2026
 
 The [RECTBOX-C audit](related-results/RectangularBoxCoefficientAudit.md)
@@ -16,7 +25,8 @@ checked the [finite formulas](related-results/RectangularBoxCoefficients.md)
 and the [conditional obstruction](related-results/RectangularBoxRationalObstruction.md)
 independently. The sampling, interpolation and determinant checks passed.
 The obstruction concerns rational dependence on the sides under extra
-hypotheses. General finite expressions for entire coefficients remain open.
+hypotheses. The subsequent RECTBOX-E audit addresses the larger class
+of elementary functions of the sides.
 
 ## Rectangular box valuations across levels, December 30, 2026
 

@@ -10,8 +10,8 @@ review remains open.
 
 **Scope.** When $d=0$ the exact polynomial is 1. At positive degree the
 determinants give all digits by a finite formula for each position.
-They leave open whether whole coefficients admit finite expressions
-using a broader class of elementary functions. The rational obstruction
+The subsequent [full coefficient criterion](RectangularBoxElementaryBarrier.md)
+addresses elementary functions of the sides. The rational obstruction
 makes no claim about irrationality of any individual value or the
 existence of a higher-order prime. No priority claim is made.
 
