@@ -1786,6 +1786,25 @@ and all depths $r$.
   External review and priority checks remain open.
 - [Proof and scope](related-results/TernaryMasks.md) · [Run both searches](verification/related/verify_ternary_masks.py) · [Exact counts](verification/related/ternary_masks.csv)
 
+### MENGER-3 — cutting holes in a tripled box
+
+Count ideals of the induced coordinatewise order across gaps. Let $D_b(c)$
+be the count after one seven-block deletion from a tripled $1\times b\times c$
+box minus the cube of its original count, for positive $b,c$.
+
+- **MENGER-3-C** · $S_0=2$, $S_1=274$, so the proposed sponge analogue
+  fails modulo 3. All 127 nonempty subsets of the seven first-step holes
+  break the congruence modulo 27.
+- **MENGER-3-H** · $243\mid D_1(c)$ exactly for $c\equiv0,-1\pmod{729}$.
+  For each $m\ge2$, $3^m\mid D_3(c)$ on exactly 15 classes modulo $3^{m+2}$.
+  The test varies height at fixed depth.
+- **MENGER-3-N** · Exact computations give $v_3(S_2-S_1^3)=0$ and
+  $v_3(D_3(c))=3,4,5$ at $c=4,247,508$ respectively.
+- **Scope and status** · Structural follow-on to RECTBOX-3 at 3 only.
+  C and H are complete unchecked drafts. N is computational. No claim
+  about all later depths or other order conventions.
+- [Argument and counts](related-results/MengerTripling.md) · [Exact checker](verification/related/verify_menger_tripling.py)
+
 ### BOX-COMP — comparing products of box and tiling counts
 
 For $r\ge1$ put $h=p^r$, $Q_r(X)=X_r/X_{r-1}^p$ and
