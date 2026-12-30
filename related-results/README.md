@@ -213,6 +213,7 @@ See [citations and later work](../CITATIONS.md) for external proofs, including
 | 4E-B | [Symmetric-box plane-partition tower](SymmetricBoxPlanePartitionTower.md) | Extends the cube mechanism to every $N\times N\times cN$ box and proves A352656 and A352657 | Complete elementary proof candidate; 1,074 exact checks; priority search pending |
 | 4E-B4 | [Rectangular boxes at every prime](RectangularBoxFourthPower.md) | Proves the known count congruence by pairing diagonals in translated squares and determines exactly when the quotient falls short | [Audited draft](RectangularBoxAudit.md) with 14,196 modular checks |
 | 4E-BV | [Exact rectangular box valuations](RectangularBoxValuations.md) | Separates the starting count, shape and harmonic contribution at every prime, with a finite calculation for possible higher-order exceptions | [Audited draft](RectangularBoxValuationAudit.md) and [calculator](../verification/related/rectangular_box_valuations.py) |
+| 4E-BL | [One valuation formula for all levels](RectangularBoxLevelLaw.md) | Bounds the degree of the polynomial controlling every iteration, including possible higher-order Wolstenholme primes | [Audited draft](RectangularBoxLevelAudit.md) and [level calculator](../verification/related/rectangular_box_levels.py) |
 | 4E-B3 | [Rectangular boxes at 3](RectangularBoxesAt3.md) | Gives the exact 3-adic valuation for arbitrary side lengths and explains when the extra factor comes from the smaller count | Complete proof draft with 5,700 checks, including 1,092 full-integer comparisons |
 
 </details>

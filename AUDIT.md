@@ -9,6 +9,15 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Rectangular box valuations across levels, December 30, 2026
+
+The [RECTBOX-L audit](related-results/RectangularBoxLevelAudit.md)
+checked the [level formula](related-results/RectangularBoxLevelLaw.md),
+the uniform degree bound and the precision required to evaluate the
+polynomial. The second coefficient was needed in 66 of 75,984 tested
+residue classes. Centered series and constructed polynomials exercised
+nonconstant cases. No higher-order prime is asserted.
+
 ## Exact rectangular box valuations, December 30, 2026
 
 The [RECTBOX-V audit](related-results/RectangularBoxValuationAudit.md)

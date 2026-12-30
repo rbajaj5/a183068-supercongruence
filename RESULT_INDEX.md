@@ -1385,6 +1385,38 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-L — one valuation formula for all iteration levels
+
+Use the positive starting sides and notation of RECTBOX-V. For $p\ge5$
+write $w=\min(v_p(a),v_p(b),v_p(c))$, $(x,y,z)=p^{-w}(a,b,c)$ and
+$s=r-1+w$. The following statements apply at every $r\ge1$.
+
+- **RECTBOX-L-P** gives a monic $W\in\mathbb Z_p[T]$ and a content order
+  $\mu$, both fixed by $p,x,y,z$, such that
+  $v_p(U_r-1)=4(r-1)+v_p(D)+\mu+v_p(W(p^{2s}))$.
+  Add $p^rE$ for the valuation of the count difference.
+- **RECTBOX-L-D** gives $\mu\le p-1$ and $\deg W\le(p-5)/2$. The last
+  one or two harmonic weights and the primitive shape polynomials in
+  Section 3 give a uniform bound including singular residue classes.
+- **RECTBOX-L-R** gives the root sum (2) of the proof, with at most
+  $\deg W$ levels requiring a correction beyond the sum of minima.
+- **RECTBOX-L-S** gives eventual affine growth of $v_p(U_r-1)$ with
+  even slope in $[4,p-1]$ depending only on $p$.
+- **RECTBOX-L-B** fixes the first two pre-dilation sides. In the
+  quadratic variable $Z(Z+X+Y)$ the content and degree depend only
+  on $p$ and equal the minimum and last minimizing index in Section 5.
+- **RECTBOX-L-H** is conditional on $p\ge11$, $p^3\mid H_2$ and
+  $v_p(H_4)=1$. There is one root in that quadratic variable for all
+  shapes. The level polynomial is also linear if the primitive quadratic
+  form $M$ of Section 5 is a unit.
+- **Boundary** · At 2 and 3 take $W=1$ with $\mu=2,4$ respectively.
+  Zero sides give order $+\infty$ for both differences. No existence
+  or nonexistence claim about higher-order primes is made.
+- **Status** · Audited draft, dyadic complete. Structural follow-on to
+  RECTBOX-V using classical preparation. The closed form in the level
+  allows fixed $p$-adic parameters. No priority claim.
+- [Proof](related-results/RectangularBoxLevelLaw.md) · [Audit and prior work](related-results/RectangularBoxLevelAudit.md) · [Calculator](verification/related/rectangular_box_levels.py) · [Checker](verification/related/verify_rectangular_box_levels.py)
+
 ### RECTBOX-V — exact valuations for all rectangular boxes
 
 For positive sides, a prime $p$ and $r\ge1$, use the counts $P_j$ and
