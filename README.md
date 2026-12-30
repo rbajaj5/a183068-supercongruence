@@ -1,7 +1,7 @@
 # Supercongruences
 
-Ravi Bajaj ([@rbajaj5](https://github.com/rbajaj5)) and Alexander “Ben” Burns ([@fqlx](https://github.com/fqlx))
-started this project together with their [proof of the A183068 supercongruence](PROOF.md).
+This evolving collection began with the [proof of the A183068 supercongruence](PROOF.md)
+by Ravi Bajaj ([@rbajaj5](https://github.com/rbajaj5)) and Alexander “Ben” Burns ([@fqlx](https://github.com/fqlx)).
 
 **[Rational Collatz cycles](COLLATZ.md) · [A183068 proof](PROOF.md) · [Apéry numbers](#apéry-numbers) · [Later work](#later-work) · [Citations](CITATIONS.md)**
 
@@ -10,6 +10,13 @@ For [A183068](https://oeis.org/A183068), doubling the index from 1 to 2
 changes the value from 26 to 3,246. The difference is $3220=4\cdot805$.
 The factor of four is the first case of a divisibility law that Peter
 Bala proposed for every prime.
+
+**From cubes to rectangular boxes.** Does [Enze Long’s extra power of 3 for cubes](CITATIONS.md#a008793-and-the-extra-power-of-3)
+survive when all three sides differ? Our [proof draft](related-results/RectangularBoxesAt3.md)
+gives the exact exponent for every rectangular box. For example, tripling
+the sides of a 1 × 3 × 4 box raises the number of plane partitions from
+35 to 217,233,856,319,480. The difference between the new count and
+$35^3$ has exactly five factors of 3. [Check the calculation](verification/related/verify_rectangular_boxes_at_3.py).
 
 ## Start here
 
