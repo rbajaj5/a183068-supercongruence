@@ -9,6 +9,16 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Exact rectangular box valuations, December 30, 2026
+
+The [RECTBOX-V audit](related-results/RectangularBoxValuationAudit.md)
+checked the [proof](related-results/RectangularBoxValuations.md), including
+the denominator bound after dividing by the shape factor, the first
+doubling and the finite stopping rule. All 14,196 modular valuations
+agreed. Independent factorial calculations gave order 5 for the first
+unit cube lift at both 16,843 and 2,124,679. The last branch is proved
+without exhibiting a prime that requires it.
+
 ## Rectangular boxes at every prime, December 30, 2026
 
 The [RECTBOX-4 audit](related-results/RectangularBoxAudit.md) found no

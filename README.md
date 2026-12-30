@@ -19,6 +19,7 @@ Bala proposed for every prime.
 | How does the original proof work? | [The proof in one screen](PROOF.md#the-proof-in-one-screen) explains the split into two kinds of summands. |
 | What happened to Bala’s Apéry conjectures? | [The July reduction](related-results/AperyRankOneDefectPacket.md) and [later proofs](#apéry-numbers) explain how three relations connect several conjectures. |
 | Which boxes satisfy fourth-power divisibility at every step? | [Every rectangular box](related-results/RectangularBoxFourthPower.md). The quotient loses two powers of 2 when all three sides are odd. |
+| Exactly how many factors of the prime divide the difference? | [The valuation theorem](related-results/RectangularBoxValuations.md) and [calculator](verification/related/rectangular_box_valuations.py) cover every rectangular box, prime and level. |
 | Does the extra power of 3 hold for rectangular boxes? | [The rectangular box proof](related-results/RectangularBoxesAt3.md) gives the exact exponent and shows why a 1 × 3 × 4 box is sharp at every step. |
 | Where can I find a sequence or method? | [Browse by topic](related-results/README.md) or search the [result index](RESULT_INDEX.md) by OEIS number or claim ID. |
 

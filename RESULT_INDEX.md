@@ -1385,6 +1385,35 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-V — exact valuations for all rectangular boxes
+
+For positive sides, a prime $p$ and $r\ge1$, use the counts $P_j$ and
+quotient $U_r$ of RECTBOX-4. Put $D=abc(a+b+c)$, $E=v_p(P_0)$,
+$H_j=\sum_{t=1}^{p-1}t^{-j}$ and $F=\log(U_r)/(p^{4(r-1)}D)$.
+
+- **RECTBOX-V-D** gives $v_p(P_r-P_{r-1}^p)=4r+v_p(D)+\epsilon+p^r E$.
+- **RECTBOX-V-Q** gives $v_p(U_r-1)=4r+v_p(D)+\epsilon$.
+- **RECTBOX-V-F** gives $\epsilon=v_p(F_N)-4$ by the finite sum in the
+  [theorem](related-results/RectangularBoxValuations.md#the-theorem).
+  At any precision $m\ge1$ with $F_m\not\equiv0\bmod p^m$ one may replace
+  $N$ by $m$. The bound $N$ guarantees termination.
+- **RECTBOX-V-2** gives $\epsilon=-2$ at 2 for every parity pattern.
+  The logarithm starts in $4\mathbb Z_2$ and $F\equiv-4\bmod8$.
+- **RECTBOX-V-H** gives $\epsilon=0$ at 3. At $p\ge5$ it gives
+  $\epsilon=0,1,\ge2$ according as $v_p(H_2)=1,2,\ge3$ respectively.
+  In particular 16,843 and 2,124,679 give 1 for every box and level.
+- **RECTBOX-V-8** gives $F\equiv-3p^3H_2/2+(6-5M)p^5H_4/4\bmod p^8$
+  for $p\ge11$, where $M=p^{2(r-1)}(a^2+b^2+c^2+ab+bc+ca)$.
+- **RECTBOX-V-C** is conditional. At a prime $p\ge11$ with
+  $p^3\mid H_2$ and $v_p(H_4)=1$, the correction would vary with the box
+  at level 1 and with the level for some boxes. No such prime is exhibited.
+- **Boundary** · At a zero side the count has order 0 and both differences
+  have infinite order. Composite dilation is excluded.
+- **Status** · Audited draft, dyadic complete. Structural follow-on to
+  RECTBOX-4 and RECTBOX-3. The general lower bound and the case at 3
+  have earlier proofs. No priority claim.
+- [Proof](related-results/RectangularBoxValuations.md) · [Audit and prior work](related-results/RectangularBoxValuationAudit.md) · [Calculator](verification/related/rectangular_box_valuations.py) · [Checker](verification/related/verify_rectangular_box_valuations.py)
+
 ### RECTBOX-4 — fourth-power divisibility for rectangular boxes
 
 Fix a prime $p$ and nonnegative integers $a,b,c$. Let $P_r$ count plane

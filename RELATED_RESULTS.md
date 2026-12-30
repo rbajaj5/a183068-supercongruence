@@ -102,6 +102,7 @@ See [A376466](CITATIONS.md#a376466) for the ordinary tower and
 | [A049505 symmetric-plane-partition congruences](related-results/A049505SymmetricPlanePartitionCongruences.md) | Pairs the product exactly, proves $a(p^r)\equiv2^{(p^r+1)/2}\pmod {p^3}$, and derives all three source conjectures | Complete elementary proof with 229 exact checks; priority not claimed |
 | [A008793 cube-plane-partition tower](related-results/A008793CubePlanePartitionTower.md) | Splits the paired MacMahon product into an exact preceding-level power and a reciprocal unit block, proving the nonlinear all-prime $p^{4r}$ tower | Complete elementary proof candidate with 455 exact checks; priority not claimed |
 | [Rectangular boxes at every prime](related-results/RectangularBoxFourthPower.md) | Gives an elementary proof of A352656 Conjecture 1 and the exact two-power loss in the quotient for three odd sides at 2 | [Audited draft and prior work](related-results/RectangularBoxAudit.md) with 14,196 modular checks |
+| [Exact valuations for rectangular boxes](related-results/RectangularBoxValuations.md) | Determines the orders of the count, quotient minus one and difference at every prime and level | [Audited draft](related-results/RectangularBoxValuationAudit.md) with 14,196 valuation checks and both classical Wolstenholme primes |
 | [Rectangular boxes at 3](related-results/RectangularBoxesAt3.md) | Extends the extra power of 3 from cubes to arbitrary rectangular boxes and gives the exact exponent at each step | Complete proof draft with 5,700 checks |
 
 </details>

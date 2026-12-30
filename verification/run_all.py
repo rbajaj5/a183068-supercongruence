@@ -70,6 +70,7 @@ SCRIPTS = (
     "verification/related/verify_a008793_cube_plane_partitions.py",
     "verification/related/verify_symmetric_box_plane_partitions.py",
     "verification/related/verify_rectangular_fourth_power.py",
+    "verification/related/verify_rectangular_box_valuations.py",
     "verification/related/verify_rectangular_boxes_at_3.py",
     "verification/related/verify_balanced_factorial_ratio_towers.py",
     "verification/related/verify_rational_gamma_ratio_towers.py",
