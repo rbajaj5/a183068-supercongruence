@@ -72,6 +72,7 @@ SCRIPTS = (
     "verification/related/verify_rectangular_fourth_power.py",
     "verification/related/verify_rectangular_box_valuations.py",
     "verification/related/verify_rectangular_box_levels.py",
+    "verification/related/verify_rectangular_box_coefficients.py",
     "verification/related/verify_rectangular_boxes_at_3.py",
     "verification/related/verify_box_tripling_comparisons.py",
     "verification/related/verify_balanced_factorial_ratio_towers.py",

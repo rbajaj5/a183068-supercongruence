@@ -1385,6 +1385,35 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-C — elementary sampling and coefficient residues
+
+Use the primitive positive sides $x,y,z$ and the prepared level
+polynomial $W$ of RECTBOX-L. For $p\ge5$ put $K=(p-3)/2$ and
+$D=xyz(x+y+z)$. Write $P(i)=P(ix,iy,iz)$ and
+$b_i=(P(pi)/P(i)^p-1)/(D i^4)$.
+
+- **RECTBOX-C-M** gives $\mu=\min_{1\le i\le K}v_p(b_i)$. The largest
+  coefficient index of valuation $\mu$ in the interpolant of the first
+  $K$ samples at $i^2$ is $d=\deg W$.
+- **RECTBOX-C-S** gives coefficientwise precision $p^N$ for the series
+  $B$ in (5) using $\max(\lfloor(N-3)/2\rfloor,N-K-3)$ samples for
+  $N\ge5$, including colliding nodes modulo $p$.
+- **RECTBOX-C-W** gives every coefficient of $W\bmod p^n$ for $n\ge1$
+  by the determinant ratio (4), with a unit denominator. The ratios
+  determine all digits. If $d=0$ then $W=1$ exactly.
+- **RECTBOX-C-R** is conditional. Suppose $p\ge11$, $p^3\mid H_2$,
+  $v_p(H_4)=1$ and $g_0\ne0$. On any open residue ball with
+  $x^2+y^2+z^2+xy+yz+zx$ a unit, no finite list of rational functions
+  over $\mathbb Q_p$ gives the linear polynomial’s constant coefficient
+  on all positive integer triples. No such prime is asserted.
+- **Boundary** · At 2 and 3 use $\mu=2,4$ respectively and $W=1$.
+  A zero side is outside this normalization. General finite elementary
+  expressions for whole coefficients at positive degree remain unresolved.
+- **Status** · Audited proof drafts, dyadic complete. Structural follow-on
+  to RECTBOX-L using classical preparation and Padé equations. No priority
+  claim.
+- [Coefficient formulas](related-results/RectangularBoxCoefficients.md) · [Conditional theorem](related-results/RectangularBoxRationalObstruction.md) · [Audit](related-results/RectangularBoxCoefficientAudit.md) · [Calculator](verification/related/rectangular_box_coefficients.py) · [Checker](verification/related/verify_rectangular_box_coefficients.py)
+
 ### RECTBOX-L — one valuation formula for all iteration levels
 
 Use the positive starting sides and notation of RECTBOX-V. For $p\ge5$

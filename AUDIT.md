@@ -9,6 +9,15 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Rectangular box polynomial coefficients, December 30, 2026
+
+The [RECTBOX-C audit](related-results/RectangularBoxCoefficientAudit.md)
+checked the [finite formulas](related-results/RectangularBoxCoefficients.md)
+and the [conditional obstruction](related-results/RectangularBoxRationalObstruction.md)
+independently. The sampling, interpolation and determinant checks passed.
+The obstruction concerns rational dependence on the sides under extra
+hypotheses. General finite expressions for entire coefficients remain open.
+
 ## Rectangular box valuations across levels, December 30, 2026
 
 The [RECTBOX-L audit](related-results/RectangularBoxLevelAudit.md)
