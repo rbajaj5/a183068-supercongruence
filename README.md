@@ -36,6 +36,7 @@ $35^3$ has exactly five factors of 3. [Check the calculation](verification/relat
 | Can the linear bound be improved? | [Exceptional pairs](related-results/RectangularBoxExceptionalPairs.md) grow more slowly than every positive power of the height for a fixed size budget and one nonzero root, with the original expression rules. An individual box can still be exceptional. |
 | How do we compute the polynomial’s coefficients? | [Finite formulas](related-results/RectangularBoxCoefficients.md) give the content and each requested digit from ordinary box counts. |
 | Does the extra power of 3 hold for rectangular boxes? | [The rectangular box proof](related-results/RectangularBoxesAt3.md) gives the exact exponent and shows why a 1 × 3 × 4 box is sharp at every step. |
+| Which ternary deletions preserve it for every cube size? | [A three-test classification](related-results/TernaryMasks.md) leaves the full cube and 350 three-block antichains. [Run both checks](verification/related/verify_ternary_masks.py). |
 | Can two regions agree to higher order? | [Comparing box counts](related-results/BoxTriplingComparisons.md) gives $6r+1$ and $8r+4$, an odd-prime generalization and a braid counterexample. |
 | Where can I find a sequence or method? | [Browse by topic](related-results/README.md) or search the [result index](RESULT_INDEX.md) by OEIS number or claim ID. |
 

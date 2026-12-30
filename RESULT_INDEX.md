@@ -1771,6 +1771,21 @@ $j\ge0$ and $D=abc(a+b+c)$.
   Complete unchecked draft. Independent review and priority work remain.
 - [Proof and examples](related-results/RectangularBoxesAt3.md) · [Exact checker](verification/related/verify_rectangular_boxes_at_3.py)
 
+### TERNARY-3 — which deletions preserve the cube congruence?
+
+For the induced order, keep the same subset of the 27 blocks on each
+tripling. Require Enze Long’s modulus $3^{4r+1}$ for all seed sides $n$
+and all depths $r$.
+
+- **TERNARY-3-B** · Testing depth 1 at $n=1,2,3$ leaves exactly the full
+  cube and the 350 three-element antichains. The latter give equality.
+- **TERNARY-3-C** · Refining each existing cell separately leaves only the full cube.
+- **TERNARY-3-U** · With $n=1$ alone, 375 masks pass depths 1 and 2.
+  The 24 additional masks form two orbits whose later behavior remains open.
+- **Status** · Computer-assisted proof draft for the universal statements.
+  External review and priority checks remain open.
+- [Proof and scope](related-results/TernaryMasks.md) · [Run both searches](verification/related/verify_ternary_masks.py) · [Exact counts](verification/related/ternary_masks.csv)
+
 ### BOX-COMP — comparing products of box and tiling counts
 
 For $r\ge1$ put $h=p^r$, $Q_r(X)=X_r/X_{r-1}^p$ and
