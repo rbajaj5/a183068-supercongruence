@@ -26,6 +26,9 @@ one of the coefficients vanishes, since 0 is a one-node expression.
 > depend on the size budget. The estimate allows individual exceptions,
 > even at arbitrarily large heights. It gives no conclusion about any
 > prescribed pair. See the [audit](RectangularBoxFullShiftAudit.md).
+> The [exceptional-pair analysis](RectangularBoxExceptionalPairs.md)
+> classifies polynomial contributions to the exact count and gives
+> a subpower bound for a single nonzero root in the original grammar.
 > No priority claim is made.
 
 The original size $C_p(w,n)$ allows only 0 and 1 as leaves. In

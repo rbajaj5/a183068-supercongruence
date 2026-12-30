@@ -1385,6 +1385,75 @@ proof.
 - **Proof:** [Symmetric-box plane partitions](related-results/SymmetricBoxPlanePartitionTower.md)
 - **Exact checker:** [`verify_symmetric_box_plane_partitions.py`](verification/related/verify_symmetric_box_plane_partitions.py)
 
+### RECTBOX-S — exceptional pairs and fixed nonzero roots
+
+For arithmetic statements take $p\ge5$, a fixed positive integer
+first side $x$ and a primitive residue ball $B$ in the other two
+sides with fixed $\mu,d$ and $r=d-m>0$ as in RECTBOX-R. Count
+positive integer pairs on $B$ of height at most $N$. Use the
+RECTBOX-U grammar with leaves $0,1$, and $s\ge1$ for total size.
+All subpower estimates hold for each $\varepsilon>0$.
+
+- **RECTBOX-S1** gives $\sum_i c_i N^{1/h_i}+O_\varepsilon(N^\varepsilon)$
+  for the number with some nonzero exact coefficient match through
+  fixed size $s$, for any fixed selection of $m\le j\lt d$. Each main
+  term comes from a rational polynomial family of maximal degree
+  $h_i$ with $c_i>0$. The list is finite, possibly empty. Linear
+  growth requires a progression on a line, otherwise the count is
+  $O(\sqrt N)$. Also valid including zero or allowing side leaves.
+- **RECTBOX-S2** takes $0\ne x\in\mathbb Z_p$ and
+  $0<|t|_p\le1$ in $\mathbb C_p$. On the closed unit bidisc
+  $G_{x,y,z}(t^2)=0$ meets each affine line in finitely many points.
+- **RECTBOX-S3** under the same hypotheses gives finite intersection
+  with every algebraic plane curve over $\mathbb C_p$.
+- **RECTBOX-S3b** bounds the integer count for a prescribed nonzero
+  root of $W$ by $O_{p,x,B,\varepsilon}(N^\varepsilon)$ uniformly
+  in the root, including roots in extensions. For prescribed nonzero
+  $\alpha\in\mathbb Z_p$ the bound for $G(\alpha)=0$ holds on the
+  full square. A nonzero root of size at most $s$ or the whole coefficient
+  list from $m$ to $d-1$ of total size at most $s$ gives
+  $O_{p,x,B,\varepsilon}(12^s N^\varepsilon)$ pairs. This bounds
+  a single coefficient when $r=1$.
+- **RECTBOX-S3c** bounds the number of ordered $k$-tuples of term
+  outputs through total size $s$ by $(2/5)^k12^s$ for all $k\ge1$.
+- **RECTBOX-S3d** gives $\liminf_n C_p(w_j,n)/n\ge\log_{12}p$
+  simultaneously for $m\le j\lt d$ at Haar-almost every pair in $B$.
+- **RECTBOX-S4** assumes global coefficientwise integrality of
+  $p^{-\mu}G$, reduction of degree $d$ in $T$, and no projective
+  zero over $\mathbb F_p$ of the top degree $2d$ side form at
+  $T^d$. At fixed $s$ the count for a nonzero coefficient match
+  as in S1 is $O(\sqrt N)$ and for unit matches or nonzero $w_0$
+  is $O_\varepsilon(N^\varepsilon)$, with the original leaves.
+- **RECTBOX-S4a** under S4 gives the same subpower estimate for
+  nonzero matches to $w_j$ if $v_p(\gamma_i)\ge v_p(\gamma_j)\ge\mu$
+  for $0\le i\le j\lt d$, $\gamma_j\ne0$, and $A_{2j+4}(0,b,c)$
+  has no projective zero over $\mathbb F_p$. This includes nonunits.
+- **RECTBOX-S5** at one box takes square roots $t_i$ of the nonzero
+  roots of $W$, with multiplicity. If $a>0$ of them are nonrational
+  and a rational basis modulo $\mathbb Q$ drawn from these values is
+  algebraically independent over $E$, every $w_j$ for $m\le j\lt d$
+  lies outside $E$ and their classes modulo $E$ have $E$-rank $a$.
+- **RECTBOX-S5a** gives joint algebraic independence over
+  $\mathbb C_p(v)$ of $f(k(av+b))$ and all derivatives on a common
+  disc with $|av+b|_p\le1$, for finite lists of nonzero slopes
+  of pairwise irrational ratio, offsets distinct modulo $\mathbb Q$
+  per slope and distinct positive integer multipliers per form.
+
+**Status.** Audited drafts and structural follow-ons. The S5
+arithmetic hypothesis and fixed-integer divergence remain open.
+No nonconstant $W$ is exhibited. At $p=2,3$ we have $W=1$.
+Zero sides are excluded. No priority claim is made.
+
+**Proofs and checks.** [Count and size](related-results/RectangularBoxExceptionalPairs.md),
+[lines](related-results/RectangularBoxRootLines.md),
+[curves](related-results/RectangularBoxRootCurves.md),
+[reduction](related-results/RectangularBoxReductionAtInfinity.md),
+[rank](related-results/RectangularBoxCoefficientRank.md) and
+[audit and sources](related-results/RectangularBoxExceptionsAudit.md).
+Checkers for [lines](verification/related/verify_rectangular_box_root_lines.py),
+[curves](verification/related/verify_rectangular_box_root_curves.py)
+and [finite controls](verification/related/verify_rectangular_box_exceptions.py).
+
 ### RECTBOX-R — full rational shift and individual coefficient functions
 
 For $p\ge5$ take positive integer sides with the common $p$-power

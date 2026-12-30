@@ -9,6 +9,15 @@ does not certify an all-prime theorem; it must identify the binary
 normalization, scaling sign, first-level boundary, and any required
 cancellation.
 
+## Exceptional integer pairs, December 30, 2026
+
+The [RECTBOX-S audit](related-results/RectangularBoxExceptionsAudit.md)
+checks the polynomial families in the exact count, finite intersection
+with algebraic curves for a prescribed nonzero root, and the uniform
+bound for short roots and whole coefficient lists. The direction
+test and rank argument have explicit hypotheses. Individual exceptions
+at a fixed integer box remain open.
+
 ## Full rational MacMahon shift, December 30, 2026
 
 The [RECTBOX-R audit](related-results/RectangularBoxFullShiftAudit.md)
