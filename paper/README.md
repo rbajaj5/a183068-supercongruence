@@ -15,6 +15,8 @@ The manuscript deliberately contains:
 The compiled review copy is
 [`../output/pdf/supercongruence-portfolio.pdf`](../output/pdf/supercongruence-portfolio.pdf).
 
+The [eñe and shtuka chapters](../system/README.md) are a separate research supplement. The manuscript and PDF retain their original scope. See the [new entries in the claim index](../RESULT_INDEX.md#eñe-products-and-shtukas) before citing the supplement.
+
 Before an actual arXiv submission:
 
 1. obtain independent specialist review;
