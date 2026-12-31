@@ -24,6 +24,7 @@ $35^3$ has exactly five factors of 3. [Check the calculation](verification/relat
 | --- | --- |
 | How does this connect to Plasma AI? | [Counting rational Collatz cycles](COLLATZ.md) shows why 24 of 3,024 classes cancel an extra factor of five. |
 | How does the original proof work? | [The proof in one screen](PROOF.md#the-proof-in-one-screen) explains the split into two kinds of summands. |
+| What happens if you rotate a Gram cloud by 45°? | [Four little squares](experiments/gaussian-prime-gram-zooms/README.md) explain most of the change. Can the same grid [help find nearest neighbors](experiments/gaussian-prime-gram-zooms/BUDGET.md)? |
 | What happened to Bala’s Apéry conjectures? | [The July reduction](related-results/AperyRankOneDefectPacket.md) and [later proofs](#apéry-numbers) explain how three relations connect several conjectures. |
 | Which boxes satisfy fourth-power divisibility at every step? | [Every rectangular box](related-results/RectangularBoxFourthPower.md). The quotient loses two powers of 2 when all three sides are odd. |
 | Exactly how many factors of the prime divide the difference? | [The valuation theorem](related-results/RectangularBoxValuations.md) and [calculator](verification/related/rectangular_box_valuations.py) cover every rectangular box, prime and level. |
