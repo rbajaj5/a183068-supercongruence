@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Result index](../RESULT_INDEX.md) · [Checkers](#verification) · [Status](#status-discipline)
 
+## From this collection to eñe products and shtukas
+
+The [complete map](../system/MAP.md) pairs the notes below with the Gram experiments. Start with the [change of coordinates](../system/ENE.md), the [box calculations](../system/ARITHMETIC.md) or the [geometric examples](../system/GEOMETRY.md). The [comparison runner](../verification/run_comparison.py) checks all three.
+
 ## Recommended reading order
 
 | Question | Where to begin |
