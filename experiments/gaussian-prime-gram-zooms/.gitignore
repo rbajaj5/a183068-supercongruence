@@ -12,3 +12,7 @@ __pycache__/
 *.bin.prec
 /inverse_all
 /recheck-*/
+/ising_hist.so
+/ising_rotate
+/ising_coarse
+/third

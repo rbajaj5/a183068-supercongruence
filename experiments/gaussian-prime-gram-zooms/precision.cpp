@@ -89,6 +89,7 @@ void audit(const std::string& name, const Point* z, int offset, const double *sc
 }
 } // namespace
 
+#ifndef GRAM_NO_MAIN
 int main(){
     double scale[J];
     int bytes;
@@ -130,3 +131,4 @@ int main(){
     if(!out) throw std::runtime_error("precision_boundaries.csv");
     std::cout<<"long double significand bits: "<<std::numeric_limits<Real>::digits<<"\n";
 }
+#endif

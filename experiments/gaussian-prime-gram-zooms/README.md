@@ -6,6 +6,10 @@ Figure 2 of Yochay Jerby’s [arXiv:2610.21952](https://arxiv.org/abs/2610.21952
 
 [Methods](#definitions-and-coverage) · [Reproduce with `bash run.sh`](#reproduction) · [Scan results](scan_summary.csv) · [Result index](../../RESULT_INDEX.md#g-gram-zoom--gram-clouds-on-a-gaussian-prime-grid)
 
+**[Ising ladders and spectral allocation](ISING.md)** · [Third Gram block](holdout.csv) · [Nine grid rules](ising_coarse.csv)
+
+The prime sum stays below its rotation mean on all nine grids at 33 sampled zooms from 0.557× to 1.114× in both original blocks. The all-grid window ranks 1/64 against rotations and the separate matched-label search gives 597/1,000. The follow-up freezes the leading zoom direction from block one and tests it through Gram index 750,000.
+
 **[Tail analysis and precision audit](TAILS.md)** · [Corrected Gram hit counts](audited_gram_hits.csv) · [Recurrent tail tests](tail_summary.csv)
 
 Both blocks show a rotation deficit above 1.5 percentage points at 91 consecutive sampled zooms for E and 55 for E₁. The base matched-label test gives a combined rank of 800/1,000. The audit corrected one hit for E₁ at 38.0546×. All combined recurrence ranks survived the precision rerun.
@@ -51,7 +55,7 @@ Keep the original origin and units, including the k = 1 term in E. No translatio
 * **Continuous raw sweep.** For a coordinate of magnitude x > 0, the rounded coordinate changes only at (k + 1/2)/x for k ≥ 0. The event sweep sorts and groups those quotients and updates the counts. It visits all changes on [1/16,256], including both endpoints. The two original clouds have 135,501,331 and 96,610,946 distinct crossing scales respectively. Floating-point rounding limits the precision of the reported locations. Each extremum reports the earliest attaining scale under binary64 quotient arithmetic.
 * **Continuous matched comparison.** For each doubling interval starting at 2ʲ, j = −4,…,7, the time spent in each rounded cell between zooms u and v is weighted by log₂(v/u). The weights sum to one per point across all cells in the interval. Summing the weights for each symmetry orbit gives an exact piecewise-constant integral up to numerical error. This includes every intervening scale. Short-lived effects can average out. It does not compute a supremum of the standardized score over continuous zoom.
 * **Discrete comparison.** The per-zoom rotations, correlations and matched-grid maxima use s = 2^(j/32), j = −128,…,256. There are 32 steps per doubling. For rotations the same angles jπ/512, j = 0,…,255, act on every point at all scales. At the two selected zooms and individual raw maxima, angles.py independently integrates the covered arc lengths of each circle over a quadrant. This continuous angular mean agrees with the 256-angle approximation at the selected zooms to within 0.001 percentage point.
-* **Limits.** The scan covers a factor of 4,096 in scale. It makes no claim about arbitrarily large scales. With a different grid origin, an eccentric cell shape, or a different nearest-neighbor rule the statistic changes.
+* **Limits.** The scan covers a factor of 4,096 in scale. It makes no claim about arbitrarily large scales. The [nine-grid follow-up](ISING.md) varies the origin, cell aspect ratio and distance rule at all 385 sampled zooms. It covers a finite set of perturbations.
 
 ### Symmetry
 
@@ -78,7 +82,7 @@ python3 -m pip install numpy scipy mpmath pandas matplotlib
 bash run.sh
 ```
 
-The script recomputes the original samples, controls and figure. Then run `bash run_tails.sh` for the [follow-up](TAILS.md). The checked tables are included so the results can be inspected without rerunning the computation.
+The script recomputes the original samples, controls and figure. Then run `bash run_tails.sh` for the [precision audit](TAILS.md) and `bash run_ising.sh` for the [Ising and spectral tests](ISING.md). The checked tables are included so the results can be inspected without rerunning the computation.
 
 | File | Contents |
 |---|---|
