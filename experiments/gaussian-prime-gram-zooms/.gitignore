@@ -9,3 +9,6 @@ __pycache__/
 /sweep
 /rotate
 /continuum
+*.bin.prec
+/inverse_all
+/recheck-*/

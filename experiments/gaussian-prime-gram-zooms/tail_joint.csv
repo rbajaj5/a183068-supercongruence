@@ -1,0 +1,6 @@
+model,statistics,size,best_rank,omnibus_rank,omnibus_fraction
+rotation,12,256,1,11,0.04296875
+base,6,1000,633,943,0.943
+fine,6,1000,587,924,0.924
+broad,6,1000,322,663,0.663
+sieved,6,1000,37,122,0.122

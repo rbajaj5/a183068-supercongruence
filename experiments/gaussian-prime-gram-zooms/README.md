@@ -6,6 +6,10 @@ Figure 2 of Yochay Jerby’s [arXiv:2610.21952](https://arxiv.org/abs/2610.21952
 
 [Methods](#definitions-and-coverage) · [Reproduce with `bash run.sh`](#reproduction) · [Scan results](scan_summary.csv) · [Result index](../../RESULT_INDEX.md#g-gram-zoom--gram-clouds-on-a-gaussian-prime-grid)
 
+**[Tail analysis and precision audit](TAILS.md)** · [Corrected Gram hit counts](audited_gram_hits.csv) · [Recurrent tail tests](tail_summary.csv)
+
+Both blocks show a rotation deficit above 1.5 percentage points at 91 consecutive sampled zooms for E and 55 for E₁. The base matched-label test gives a combined rank of 800/1,000. The audit corrected one hit for E₁ at 38.0546×. All combined recurrence ranks survived the precision rerun.
+
 ![Grid overlays and scale scans](overview.png)
 
 ## Main results
@@ -74,7 +78,7 @@ python3 -m pip install numpy scipy mpmath pandas matplotlib
 bash run.sh
 ```
 
-The script recomputes all samples, controls and the figure. The checked tables are included so the results can be inspected without rerunning the computation.
+The script recomputes the original samples, controls and figure. Then run `bash run_tails.sh` for the [follow-up](TAILS.md). The checked tables are included so the results can be inspected without rerunning the computation.
 
 | File | Contents |
 |---|---|
@@ -89,4 +93,4 @@ The script recomputes all samples, controls and the figure. The checked tables a
 
 Columns ending in _pp measure percentage points. A _rho column is the within-stratum correlation. A _mobile_mass column counts total weight in bins where label permutations can move prime flags. Quantile columns are pointwise 2.5% and 97.5% limits of control gaps. The maximum tests are in scan_summary.csv.
 
-The checks cover 18 Gram points with 40-digit arithmetic, 235 independently inverted cell integrals, all sweep endpoints, the eight global raw maxima, agreement of independent primality implementations at every sampled zoom, and simulated versus analytical moments. The largest spot-check discrepancy in the complex sums was below 3 × 10⁻¹⁰. An inverse cell check intersects the scaled preimage of a single cell with each doubling interval, independently of the trajectory stepping logic.
+The original checks cover 18 Gram points with 40-digit arithmetic, 235 independently inverted cell integrals, all sweep endpoints, the eight global raw maxima, agreement of independent primality implementations at every sampled zoom, and simulated versus analytical moments. Those 18 indices gave discrepancies below 3 × 10⁻¹⁰. Across all 500,000 Gram points the largest observed difference was about 4.25 × 10⁻⁹. The [expanded audit](TAILS.md#numerical-error-tails) checks both sums at every Gram index and all eligible integrated orbit weights. An inverse cell check intersects the scaled preimage of a single cell with each doubling interval, independently of the trajectory stepping logic.
