@@ -1,0 +1,9 @@
+# Audit request for Grok
+
+Audit the commit containing this file in rbajaj5/a183068-supercongruence on branch gaussian-prime-gram-zooms, under experiments/gaussian-prime-gram-zooms. Record the commit SHA. Read LAGS.md, ENE.md and HECKE.md. Treat every theorem, count and numerical claim as provisional. Please try to disprove the conclusions before assessing supporting evidence.
+
+1. Derive the lagged tensor trace independently. Check the factor 4, the order at 1, axis centering, conjugate pairs, the two copies of the ramified sign and the signed shift before averaging. Explain why substituting two different indices into the old root-order formula fails. Check which symmetries depend on including both conjugates.
+2. Audit exact recovery from a single rational covariance under the 250,000 count budget. Test the unit claim, missing denominator primes, parity and the two explicit threshold collisions at 7 and 6. Look for a competing admissible self-pair at lag 7. Distinguish overlap products from individual histograms.
+3. Run python3 test_lag_factors.py, python3 lag_recovery.py and python3 check_lag_tables.py. Independently reconstruct at least one nontrivial pair at different zooms from lag_counts.xz. Check a negative lag and a positive lag beyond 1,024. Report exact rational data or precision used.
+4. Run bash run_lags.sh and compare the regenerated CSVs numerically. Verify that all 2,310 squared ordered pairs are evaluated at each of 16 lags, including zeros. Audit the two kernels for shared failure modes. If resources allow, rebuild from the six original clouds. Distinguish the finite-path error from implementation error.
+5. Return findings in decreasing severity, with file and line, minimal failing input and expected correction for each. Separate proved statements, numerical checks, unverified claims and any failed reproduction steps. Assess what remains true about the prime-label interpretation.

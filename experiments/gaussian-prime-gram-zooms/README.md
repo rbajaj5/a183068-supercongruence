@@ -6,6 +6,10 @@ Figure 2 of Yochay Jerby’s [arXiv:2610.21952](https://arxiv.org/abs/2610.21952
 
 [Methods](#definitions-and-coverage) · [Reproduce with `bash run.sh`](#reproduction) · [Scan results](scan_summary.csv) · [Result index](../../RESULT_INDEX.md#g-gram-zoom--gram-clouds-on-a-gaussian-prime-grid)
 
+**[Eñe covariance at every integer lag](LAGS.md)** · [Test results](lag_summary.csv) · [One-pair calculator](lag_query.py) · [Grok audit prompt](GROK_LAGS.md)
+
+The order at 1 gives the zero-lag case. Keeping the second tensor factor on that eigenspace gives all signed lags. We tested every pair across 385 zooms and six series at 16 lags, and proved sharp thresholds for recovering prime overlaps from one exact covariance.
+
 **[Eñe products and covariance](ENE.md)** · [Local determinants and information](LOCAL.md) · [Angular Hecke family](HECKE.md) · [Supercongruence](CM_REFINEMENT.md) · [Rare tails](SMALL.md) · [Noise stability](NOISE.md)
 
 One exact determinant recovers every split-prime count in a histogram. Across 2,310 histograms, 17,776 occupied entries disappeared from the reduced denominator by cancellation. The reconstruction recovered all of them. We also give a proof of a unit-root refinement, an exact alternation criterion and bounds on the frequency of exceptions.
