@@ -82,7 +82,7 @@ These entries share the [exact checker](verification/verify_ene_shtukas.py) and 
 
 ### ENE-MIX — leading digit at three
 
-- **Claim.** For a starting count $B_0$ prime to $3$, $s=v_3(B_0^3-B_0)\in\{1,2\}$ and $r\ge1$, $b_{3^r}(AB)/3^{s-1}\equiv26(B_0^3-B_0)/3^s\bmod3$, where $A$ is A183068 and $B$ the scaled box counts. The right side is a unit.
+- **Claim.** For a starting count $B_0$ prime to $3$, $s=v_3(B_0^3-B_0)\in\lbrace 1,2\rbrace$ and $r\ge1$, $b_{3^r}(AB)/3^{s-1}\equiv26(B_0^3-B_0)/3^s\bmod3$, where $A$ is A183068 and $B$ the scaled box counts. The right side is a unit.
 - **Status and source.** [Draft, structural follow-on to A183068 and RECTBOX-3](system/ARITHMETIC.md#an-exact-mixed-valuation-at-three). The first step uses $v_3(A(3)-A(1))=3$. No extension to $2$, nonunits or higher $s$ is asserted.
 
 ### ENE-CROSS — higher comparisons in local coordinates

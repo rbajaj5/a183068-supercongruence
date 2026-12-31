@@ -6,10 +6,10 @@
 
 There is another way to see the question. Put the positive-index counts into a power series $H$ with $H(0)=1$ as the coefficients of $-TH'/H$. Mark the graph $Y=1-H(T)$. Its first Frobenius comparison gives
 
-$$
-[T^2]\,\frac12\log\frac{H(T^2)}{H(T)^2}
+```math
+[T^2]\frac12\log\frac{H(T^2)}{H(T)^2}
 =\frac{3246-26}{2}=1610.
-$$
+```
 
 The extra factor is exactly the evenness of **1610**. The [graph equation](system/ENE.md#a-graph-that-records-the-difference) records it. After [normalizing the linear coefficient](system/README.md#try-the-first-two-terms), the [intersection lengths](system/ENE.md#why-the-proof-of-a183068-still-matters) alone cannot distinguish this example from one that fails.
 
