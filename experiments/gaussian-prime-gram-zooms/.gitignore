@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.bin
+*.bin.int
+*.bin.rot
+*.npy
+*.npz
+/labels.so
+/sweep
+/rotate
+/continuum
