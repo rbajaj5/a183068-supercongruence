@@ -2927,6 +2927,20 @@ For subsequent work on A376466 see [the ordinary-index proofs](CITATIONS.md#a376
 - **Report:** [Gaussian boundary report](related-results/GaussianCitationNetworkBoundaryReport.md)
 - **Exact checker:** [`verify_gaussian_erdos_moser.py`](verification/related/verify_gaussian_erdos_moser.py)
 
+### G-GRAM-ZOOM — Gram clouds on a Gaussian-prime grid
+
+- **Numerical observation.** At $s=2^{-1/4}$, nearest-cell Gaussian-prime
+  occupancy of the prime sum falls short of its angular mean by 4.343 and
+  4.238 percentage points for Gram indices 1–250,000 and 250,001–500,000,
+  respectively. The four associates of $1+i$ account for about 79% of the
+  first deficit. At this zoom the matched grids cannot vary the occupied
+  prime labels.
+- **Scope.** This exploratory calculation uses the sums from Figure 2 of
+  [Jerby, arXiv:2610.21952](https://arxiv.org/abs/2610.21952). The result
+  describes geometry in two finite samples. No arithmetic law or priority
+  is claimed.
+- [Experiment and controls](experiments/gaussian-prime-gram-zooms/README.md) · [Numerical checks](experiments/gaussian-prime-gram-zooms/run.sh)
+
 ## Search discipline
 
 Before opening a new research branch:
