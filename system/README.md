@@ -8,11 +8,11 @@
 
 The first positive-index counts are $26$ and $3246$. Encode the counts as ghosts, the coefficients of $-TH'/H$. The resulting series starts with $1-26T-1285T^2$. Multiplying by $(1-T)^{-25}$ makes the linear coefficient $-1$ without changing any adjacent difference. Write the result as $H^\circ$.
 
-$$
+```math
 H^\circ=1-T-1610T^2+\cdots,\qquad
 [T^2]\frac12\log\frac{H^\circ(T^2)}{H^\circ(T)^2}
 =\frac{3246-26}{2}=1610.
-$$
+```
 
 One factor of two comes from the denominator we cleared to recover the difference. The **other** is visible in $1610$. Replacing $H^\circ$ by $(1-T)(1-T^2)$ changes that coefficient to $1$ while preserving the normalized incidence table. This is a small test of any proposed geometric proof.
 

@@ -10,16 +10,16 @@
 
 For $H\in 1+TR[[T]]$ over a commutative ring, put
 
-$$
+```math
 g_n(H)=[T^n]\left(-T\frac{H'}{H}\right),\qquad [a]=1-aT.
-$$
+```
 
 In the [determinant convention of Pérez-Marco](https://arxiv.org/pdf/1911.09140#page=14), ordinary multiplication of series is Witt addition. Its zero is $1$. The eñe product $\star$ distributes over ordinary multiplication and satisfies $[a]\star[b]=[ab]$. Its unit is $1-T$. For $H_A=\det(I-TA)$ we get
 
-$$
+```math
 g_n(H_A)=\operatorname{tr}(A^n),\qquad
 H_A\star H_B=H_{A\otimes B}.
-$$
+```
 
 Indeed the determinant lists eigenvalues with multiplicity and tensoring pairs them. These polynomial identities extend from generic matrices to all commutative rings. For arbitrary series, truncating and applying the universal coefficient formulas gives
 $g_n(HK)=g_n(H)+g_n(K)$ and $g_n(H\star K)=g_n(H)g_n(K)$.
@@ -38,29 +38,29 @@ For $H=(1-T)^2$, the first ghosts of $F_2H$ and $H^{\star 2}$ are 2 and 4. The l
 
 Use [Le Blanc's framed Λ-shtuka, Definition 1.2 and §1.2](https://hexagonmath.org/pdf/2612.03103v1#page=2). For $H\in 1+T\mathbb Z[[T]]$, on $\operatorname{Spec}\mathbb Z[[T,Y]]$ mark the graph $Y=1-H(T)$ with equation $d_H=H(T)/(1-Y)-1$. The power map $\psi_m$ raises both $T$ and $1-Y$ to the $m$th power. In the generator $d_H$ of the graph ideal the rational comparison is $\psi_m^*d_H/d_H$. The cocycle follows by cancellation. On the graph this ratio may have a pole, so restrict the **pulled-back equation** $\psi_m^*d_H$ instead. This gives $D_m(H)-1$ where
 
-$$
+```math
 D_m(H)=\frac{H(T^m)}{H(T)^m},\qquad
 D_{mn}(H)=D_m(H)^n D_n(H)(T^m).
-$$
+```
 
 Fix a prime $p$, write $m=up^r$ with $p\nmid u$, and set $a_m=g_m(H)$. In $\mathbb Q_p[[T]]$ take the formal logarithm. Then
 
-$$
+```math
 \boxed{c_{p,m}(H)=u[T^m]\frac{\log D_p(H)}p
 =\begin{cases}
 a_u & r=0,\\
 (a_{up^r}-a_{up^{r-1}})/p^r & r\ge1.
 \end{cases}}
-$$
+```
 
 This follows by substituting $\log H=-\sum_{n\ge1}a_nT^n/n$. For $H$ over $\mathbb Z_p$, one has $D_p(H)\equiv1\pmod p$. In $p^{-1}\log(1+pX)$ the coefficients are integral since $v_p(k)\le k-1$ for $k\ge1$, including $p=2$.
 
 The [Euler exponents in the collision and Bala notes](../related-results/JacobianCollisionEulerOrbitBridge.md) give an independent check. With $H=Z_a^{-1}=\prod_{d\ge1}(1-T^d)^{b_d}$ we have
 
-$$
-c_{p,up^r}=\sum_{d\mid u}d\,b_{dp^r},\qquad
+```math
+c_{p,up^r}=\sum_{d\mid u}d b_{dp^r},\qquad
 u b_{up^r}=\sum_{d\mid u}\mu(u/d)c_{p,dp^r}.
-$$
+```
 
 The first equality follows from $a_m=\sum_{d\mid m}d b_d$ by cancelling all divisors with smaller $p$-part. The second is Möbius inversion. For integer $h\ge1$, divisibility of **all** adjacent differences by $p^{hr}$ at this prime is equivalent to divisibility of every $c_{p,up^r}$ by $p^{(h-1)r}$ for $r\ge1$. Since $u$ is a unit at $p$, the same criterion holds with $b_{up^r}$ in place of $c_{p,up^r}$. For a single $u$, cancellation in the divisor sum can hide smaller valuations. The [cyclotomic framing note](../related-results/CyclotomicRationalFramingTower.md) uses the opposite sign, $\Lambda_p=-p^{-1}\log D_p$.
 
@@ -68,28 +68,28 @@ The first equality follows from $a_m=\sum_{d\mid m}d b_d$ by cancelling all divi
 
 At one prime, define the reciprocal Artin–Hasse exponential and the [distinguished graph factors of §2.4](https://hexagonmath.org/pdf/2612.03103v1#page=15) by
 
-$$
+```math
 P_p(T)=\exp\left(-\sum_{j\ge0}\frac{T^{p^j}}{p^j}\right)
 =\prod_{p\nmid k}(1-T^k)^{\mu(k)/k},\qquad
 E_{p,up^r}(T)=P_p(T^{up^r})^{1/u}.
-$$
+```
 
 Taking logarithms proves the product formula by the divisor sum of $\mu$. Its exponents lie in $\mathbb Z_p$, so binomial expansion gives integral coefficients by continuity from nonnegative integer powers. The same argument covers $1/u$. Pulling the graph of $P_p$ back by $\psi_m$ gives $(1-Y)^{p^r}=E_{p,m}(T)$ after removing a unit, since $u$ is invertible.
 
 The ghosts of $E_{p,up^r}$ equal $p^r$ at indices $up^j$ for $j\ge r$ and vanish elsewhere. Consequently for $H\in 1+T\mathbb Z_p[[T]]$ we have
 
-$$
+```math
 H=\prod_{m\ge1}E_{p,m}^{c_{p,m}(H)}.
-$$
+```
 
 Each coefficient uses finitely many factors. On the ray $u,up,up^2,\ldots$, equality of ghosts follows by telescoping the adjacent differences. Conversely this gives an integral realization of any $p$-integral ghost sequence satisfying the ordinary $p^r$ congruences.
 
 For $m=up^r$ and $n=vp^s$ with $p\nmid uv$, multiplying the two ghost functions gives
 
-$$
+```math
 E_{p,m}\star E_{p,n}=E_{p,\operatorname{lcm}(m,n)}^{I_p(m,n)},
-\qquad I_p(m,n)=\mathbf 1_{u=v}\,p^{\min(r,s)}.
-$$
+\qquad I_p(m,n)=\mathbf{1}_{u=v} p^{\min(r,s)}.
+```
 
 The exponent is an **ordinary** power. For example $E_{2,12}\star E_{2,24}=E_{2,24}^4$, while $E_{2,12}\star E_{2,20}=1$.
 [Theorems 1.4 and 2.5 of the preprint](https://hexagonmath.org/pdf/2612.03103v1#page=4) identify these constants with generic intersection lengths of pullbacks of a normalized graph $H=1-T+O(T^2)$. On the diagonal the author uses the special-fibre multiplicity by convention. This construction applies $\star$ to the **labels** and takes their graph. Tensoring the two graph ideals instead adds Cartier divisors.
@@ -98,9 +98,9 @@ The factors $E_{p,u}$ for $p\nmid u$ are orthogonal idempotents. Multiplying by 
 
 The table also gives a multiplication rule for the normalized differences. Along a fixed ray put $x_j=g_{up^j}(H)$, $y_j=g_{up^j}(K)$ and abbreviate $c_j=c_{p,up^j}$. For $r\ge1$,
 
-$$
+```math
 c_r(H\star K)=y_{r-1}c_r(H)+x_{r-1}c_r(K)+p^r c_r(H)c_r(K).
-$$
+```
 
 These are the three contributions with $\max(i,j)=r$ in the table. Equivalently, expand $x_ry_r-x_{r-1}y_{r-1}$. Two integral ghost sequences satisfying the $p^{hr}$ bound for integer $h\ge1$ therefore retain that bound under eñe multiplication. The two linear terms explain why the exponents need not add. Multiplication by the unit already preserves every defect exactly.
 
