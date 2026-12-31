@@ -2,9 +2,13 @@
 
 **G-GRAM-ZOOM · Numerical observation.** At 0.840896×, the prime-sum cloud hit Gaussian-prime cells 4.34 percentage points less often than its average over rotations. The next 250,000 Gram points gave a 4.24-point deficit at the same zoom. Much of the difference comes from the four cells associated with the ramified prime $1+i$.
 
-Figure 2 of Yochay Jerby’s [arXiv:2610.21952](https://arxiv.org/abs/2610.21952) motivates this independent experiment. We add a grid comparison, controls for geometry and a disjoint second sample. The scan found no stable preference for Gaussian-prime labels at finer zooms. We make no priority or supercongruence claim.
+Figure 2 of Yochay Jerby’s [arXiv:2610.21952](https://arxiv.org/abs/2610.21952) motivates this independent experiment. We add a grid comparison, controls for geometry and a disjoint second sample. The scan found no stable preference for Gaussian-prime labels at finer zooms. The grid observations use no supercongruence assumption.
 
 [Methods](#definitions-and-coverage) · [Reproduce with `bash run.sh`](#reproduction) · [Scan results](scan_summary.csv) · [Result index](../../RESULT_INDEX.md#g-gram-zoom--gram-clouds-on-a-gaussian-prime-grid)
+
+**[Eñe products and covariance](ENE.md)** · [Local determinants and information](LOCAL.md) · [Angular Hecke family](HECKE.md) · [Supercongruence](CM_REFINEMENT.md) · [Rare tails](SMALL.md) · [Noise stability](NOISE.md)
+
+One exact determinant recovers every split-prime count in a histogram. Across 2,310 histograms, 17,776 occupied entries disappeared from the reduced denominator by cancellation. The reconstruction recovered all of them. We also give a proof of a unit-root refinement, an exact alternation criterion and bounds on the frequency of exceptions.
 
 **[Ising ladders and spectral allocation](ISING.md)** · [Third Gram block](holdout.csv) · [Nine grid rules](ising_coarse.csv)
 
@@ -82,7 +86,7 @@ python3 -m pip install numpy scipy mpmath pandas matplotlib
 bash run.sh
 ```
 
-The script recomputes the original samples, controls and figure. Then run `bash run_tails.sh` for the [precision audit](TAILS.md) and `bash run_ising.sh` for the [Ising and spectral tests](ISING.md). The checked tables are included so the results can be inspected without rerunning the computation.
+The script recomputes the original samples, controls and figure. Then run `bash run_tails.sh` for the [precision audit](TAILS.md) and `bash run_ising.sh` for the [Ising and spectral tests](ISING.md). Finally run `bash run_angular.sh` for the [angular family](HECKE.md) and [local determinants](LOCAL.md). The checked tables are included so the results can be inspected without rerunning the computation.
 
 | File | Contents |
 |---|---|
