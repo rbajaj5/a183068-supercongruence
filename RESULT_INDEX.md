@@ -8,7 +8,7 @@ including [Apéry numbers](related-results/AperyRankOneDefectPacket.md#7-later-w
 and [A331562](related-results/A331562UniformRationalDiagonal.md#6-later-work).
 For the December update on A113424, A229452 and A362733, see [draft #127](https://github.com/rbajaj5/a183068-supercongruence/pull/127).
 
-[Core result](#core-result) · [Named sequences](#named-oeis-follow-ons) · [Generalizations](#direct-generalizations) · [Gaussian integers](#gaussian-integer-results) · [Reductions and computations](#reductions-and-computational-reports) · [Other applications](#cryptography-connections) · [Search discipline](#search-discipline)
+[Eñe products and shtukas](#eñe-products-and-shtukas) · [Core result](#core-result) · [Named sequences](#named-oeis-follow-ons) · [Generalizations](#direct-generalizations) · [Gaussian integers](#gaussian-integer-results) · [Reductions and computations](#reductions-and-computational-reports) · [Other applications](#cryptography-connections) · [Search discipline](#search-discipline)
 
 This is the repository's claim-level index. It lists mathematical results
 separately even when several appear in one note. Check this page before
@@ -52,6 +52,78 @@ proof.
 - **Status:** Audited draft.
 - **Proof:** [PROOF.md](PROOF.md)
 - **Exact checker:** [`verify_a183068.py`](verification/verify_a183068.py)
+
+## Eñe products and shtukas
+
+[Comparison guide](system/README.md) · [Research map](system/MAP.md) · [Primary sources](CITATIONS.md#eñe-products-and-shtukas) · [Run the comparison](verification/run_comparison.py)
+
+These entries share the [exact checker](verification/verify_ene_shtukas.py) and [range statement](system/README.md#reproduce). “Draft” means a complete unchecked proof draft, with independent review and priority open. External definitions and preprint statements retain their own status. None of the arithmetic deductions assumes the existence claim in the ULAM paper.
+
+### ENE-LOG — displacement coordinates
+
+- **Claim.** For a series $H$ with constant term one over $\mathbb Z_p$, $p\nmid u$ and $r\ge1$, the coefficient $u[T^{up^r}]\log(H(T^p)/H(T)^p)/p$ equals $(g_{up^r}-g_{up^{r-1}})/p^r$. Integral normalized graphs can have the same incidence table with differences $0$ and $p$ at the first step.
+- **Status and source.** Deduction from formal series and [Le Blanc’s definitions](system/ENE.md#a-graph-that-records-the-difference). The geometric interpretation of generic lengths is attributed to the preprint.
+- **Boundary.** At $2$ the logarithm divided by two is coefficientwise integral. Injectivity of ghosts is used before reduction.
+
+### ENE-RAY — multiplication and closure
+
+- **Claim.** At every prime the factors indexed by $up^r,vp^s$, with $p\nmid uv$ and $r,s\ge0$, multiply to Witt zero for $u\ne v$. Otherwise the exponent at their least common multiple is $p^{\min(r,s)}$. Two integral inputs satisfying $p^{hr}$ adjacent bounds at every index retain that bound under eñe for integer $h\ge1$.
+- **Status and source.** [Theorem 2.5 of Le Blanc and elementary deduction](system/ENE.md#where-eñe-enters-the-geometry). The exponent denotes ordinary power. The argument includes $2$, including the diagonal by the stated convention.
+
+### ENE-CYCLES — integral product formula
+
+- **Claim.** For two integer ghost sequences with integral Euler exponents, the exponent at $N$ of their eñe product is the sum of $\gcd(i,j)b_i b'_j$ over $\operatorname{lcm}(i,j)=N$.
+- **Status and source.** [Classical cycle identity by inversion](system/ARITHMETIC.md#two-coordinate-systems), using JC-ORBIT. Ordinary integers suffice even at $2$.
+
+### ENE-BOX — ordinary box differences
+
+- **Claim.** For all positive box sides, all primes and every $r\ge1$, $p^r\mid B_r-B_{r-1}$ under $p$-fold scaling. The unit cube attains order one at $2$ and at $3$ on the first step.
+- **Status and source.** [Deduction from RECTBOX-4](system/ARITHMETIC.md#two-different-frobenius-comparisons). The induction uses parity at $2$ and works for nonunit counts. No quotient estimate is required.
+
+### ENE-MIX — leading digit at three
+
+- **Claim.** For a starting count $B_0$ prime to $3$, $s=v_3(B_0^3-B_0)\in\{1,2\}$ and $r\ge1$, $b_{3^r}(AB)/3^{s-1}\equiv26(B_0^3-B_0)/3^s\bmod3$, where $A$ is A183068 and $B$ the scaled box counts. The right side is a unit.
+- **Status and source.** [Draft, structural follow-on to A183068 and RECTBOX-3](system/ARITHMETIC.md#an-exact-mixed-valuation-at-three). The first step uses $v_3(A(3)-A(1))=3$. No extension to $2$, nonunits or higher $s$ is asserted.
+
+### ENE-CROSS — higher comparisons in local coordinates
+
+- **Claim.** In the [two ray comparisons](system/ARITHMETIC.md#reading-the-higher-box-comparisons) the cross series has coordinate orders $5j+1$ and $7j+4$ respectively at $3^j$ for $j\ge1$, with initial orders 7 and 12.
+- **Status and source.** Deduction from BOX-COMP. Only the specified index ray at three is used. The separate braid example fails already modulo three.
+
+### ENE-POS — positive cycle counts
+
+- **Claim.** Every positive index has a strictly positive integral primitive multiplicity for A183068, for every positive scaled box and for their product. Each sequence is realized by a permutation with finite fixed sets for every positive iterate.
+- **Status and source.** [Draft, structural follow-on](system/ARITHMETIC.md#positive-cycle-models) using the original constant term, ENE-BOX and ENE-CYCLES. Dyadic integrality is included. Infinite permutations are allowed.
+
+### SHT-FIBER — return operators
+
+- **Claim.** At a rational point away from all legs, for two twisted bundle maps over the same finite extension of the base field, the determinant polynomial of the tensor return equals the eñe product of the two determinant polynomials.
+- **Status and source.** [Deduction from the bundle definition and determinant identity](system/GEOMETRY.md#tensor-products-on-a-fiber). Valid in every characteristic via eigenvalue products. A rank-one example over five elements loses the leg location.
+
+### SHT-DESCENT — equal determinants and different reductions
+
+- **Claim.** The all-matrix dimension test for an ordinary subspace over a perfect field of characteristic $p$ is equivalent to invariance under coordinate Frobenius. Over $\mathbb F_4$ two idempotents have identical determinant polynomial but their images give different test outcomes.
+- **Status and source.** [Deduction and counterexample](system/GEOMETRY.md#the-numerical-descent-test) from ULAM Definition 5.3 and Example 5.5. The ordinary vector-space argument does not settle the arithmetic existence theorem.
+
+### SHT-INFO — local evaluation
+
+- **Claim.** For three uniform independent $n$-square matrices over $\mathbb F_p$ conditioned on invertible sum, the mutual information between the first and third given the second equals $-\sum_{j=1}^n\ln(1-p^{-j})$ nats for every prime and $n\ge1$. The same value is a sum of differences of single-row objectives.
+- **Status and source.** [External calculation and elementary comparison](system/GEOMETRY.md#an-entropy-identity). At $p=n=2$ this is $\ln(8/3)$. No subtraction of index inequalities is used.
+
+### ENE-GROWTH — obstruction to fixed finite traces
+
+- **Claim.** As $n\to\infty$, $A(n)\asymp (2+\sqrt6)^{4n}/n^2$. No fixed finite-dimensional linear map or finite virtual trace in characteristic zero gives every $A(n)$.
+- **Status and source.** [Draft, structural follow-on to the factorial sum](system/GEOMETRY.md#why-a183068-has-no-fixed-trace-model). Analytic proof, no prime restriction or inference from a finite fit.
+
+### ENE-TRANSCENDENCE — formal graph equations
+
+- **Claim.** The ordinary series for A183068, its determinant-convention series and every displacement $H(T^m)/H(T)^m$ for integer $m>1$ are transcendental over $\mathbb C(T)$, also after normalizing the first ghost.
+- **Status and source.** [Draft corollary of ENE-GROWTH](system/GEOMETRY.md#the-graph-equation-is-transcendental-in-these-coordinates). This concerns the chosen equations. A formal graph and a varying family remain possible.
+
+### ENE-LAGS — harmonic covariance
+
+- **Claim.** For fixed Gram histograms in the stated model, the product determinant has order $4C_0$ at one. The restricted second action gives traces $4C_d$ at all integer lags. One split hit at norm five gives $C_1=-7/50$.
+- **Status and source.** [Existing proof draft and finite experiment](experiments/gaussian-prime-gram-zooms/LAGS.md). Ramified hits at $1+i$ are counted separately. [Exact factor tests](experiments/gaussian-prime-gram-zooms/test_lag_factors.py) and [numerical table checks](experiments/gaussian-prime-gram-zooms/check_lag_tables.py) have different scopes.
 
 ## Cryptography connections
 

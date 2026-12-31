@@ -4,6 +4,8 @@ This document defines how a mathematical observation becomes a public result
 in this repository. It exists to prevent a large research portfolio from
 turning into an undifferentiated collection of claims.
 
+For the [eñe and shtuka comparison](system/README.md), record the coefficient ring, index, normalization and operation. A Frobenius shift, a power of a count and multiplication of determinant polynomials have different effects on ghosts. Name the geometric definition being used and give the map to a sequence before transferring a claim. Check new notes against the [research map](system/MAP.md) with `python3 verification/check_system_map.py`.
+
 ## 1. One claim, one ledger entry
 
 Every independently quotable statement receives an ID and an entry in

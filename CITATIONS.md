@@ -7,6 +7,20 @@ to the passages where other authors describe what they used or checked.
 The local proof status and the later authors’ claims are separate.
 We have not independently audited their proofs or rebuilt their Lean projects.
 
+## Eñe products and shtukas
+
+The [comparison](system/README.md) uses the following sources for distinct statements. The [claim index](RESULT_INDEX.md#eñe-products-and-shtukas) records the scope of the new deductions.
+
+| Source | What we use |
+| --- | --- |
+| Ricardo Pérez-Marco, [*The eñe product over a commutative ring*](https://arxiv.org/abs/1911.09140), `4 and 7 | The determinant sign, multiplicative ghosts and tensor product identity. The earlier [collision note](related-results/JacobianCollisionEulerOrbitBridge.md) takes the reciprocal series. |
+| Antoine-Auguste Le Blanc, [*Framed shtukas over Spec Z and the Riemann hypothesis*, v1](https://hexagonmath.org/pdf/2612.03103v1), Definition 1.2, Theorems 1.3, 1.4 and 2.5 | The marked graph, its displacement, generic lengths and the factor table. [The algebraic calculation](system/ENE.md) rederives the table independently of the proposed global argument. |
+| Siyan Daniel Li-Huerta, [*How shtukas were invented*](https://math.mit.edu/~sdlh/notes/shtukas_intro.pdf#page=7), slide 7 | The left shtuka diagram. The [fiber calculation](system/GEOMETRY.md#tensor-products-on-a-fiber) fixes the ground field and composes the twists before taking a determinant. |
+| ULAM.AI, [*Shtukas over Spec Z*](https://www.ulam.ai/archive/shtukas-over-spec-z.pdf), `5, 8 and 10 | Arithmetic objects, replacement of reductions and the dimension test. The [source audit](https://github.com/rbajaj5/shtukas-existence-audit/tree/6d22b4eb4d0f47f9d21f501ab7d493631a83bf7a) distinguishes export replay, source compilation and mathematical interpretation. |
+| [Langlands and local information](https://github.com/rbajaj5/Langlands-Local-Information/blob/464cf64effe02ad1b0678f360b9f2e0445542d01/PROOF.md) | The conditional matrix law and the specified local factor. [The comparison note](https://github.com/rbajaj5/shtukas-existence-audit/blob/6d22b4eb4d0f47f9d21f501ab7d493631a83bf7a/COMPARISON.md) gives the entropy, carry and descent controls. |
+
+The [original Gram branch snapshot](https://github.com/rbajaj5/a183068-supercongruence/tree/a59fc418cbdad72211d2d15a5655397be96afbe0/experiments/gaussian-prime-gram-zooms) supplies the [local calculation](experiments/gaussian-prime-gram-zooms/LOCAL.md), [framed factors](experiments/gaussian-prime-gram-zooms/ENE.md), [harmonic lags](experiments/gaussian-prime-gram-zooms/LAGS.md) and associated data. The [arithmetic snapshot](https://github.com/rbajaj5/a183068-supercongruence/tree/dbccc31ccb2fe5aaffd36a2dc3643e4d34b90f87) supplies the earlier proofs. Existing attributions refer to those works. The comparison chapters are AI-assisted drafts for review.
+
 ## A331562 and rational Collatz cycles
 
 In [the August note](related-results/A331562UniformRationalDiagonal.md#theorem-1-uniform-determinant-ratio),

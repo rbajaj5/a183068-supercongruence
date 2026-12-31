@@ -8,6 +8,18 @@ See [A376466](CITATIONS.md#a376466) for the ordinary tower and
 [A060941](CITATIONS.md#a060941) for the subsequent counterexample.
 [Citations and later proofs](CITATIONS.md) identify external developments.
 
+## What can pass from one problem to another?
+
+| Starting calculation | Valid comparison | Boundary |
+| --- | --- | --- |
+| Carries in A183068 | [Adjacent differences become graph coordinates](system/ENE.md#a-graph-that-records-the-difference) | The incidence table forgets the second prime power. |
+| Box tripling | [Ordinary, powered and cross differences](system/ARITHMETIC.md) | The three orders can differ even on the same box. |
+| Finite-field orbits | [Products of cycles](system/ARITHMETIC.md#positive-cycle-models) | Fixed-point counts can require infinitely many cycles. |
+| Gaussian harmonics | [A tensor action and its restriction](experiments/gaussian-prime-gram-zooms/LAGS.md#the-identity) | Root order alone loses signed lags. |
+| Shtuka fibers | [Tensoring return maps](system/GEOMETRY.md) | Neither the leg locations nor the arithmetic descent axiom can be read off a determinant in general. |
+
+Use the [research map](system/MAP.md) for the whole collection and the [ledger](RESULT_INDEX.md#eñe-products-and-shtukas) for the status of each comparison.
+
 ## Status key
 
 - **Audited draft:** received a separate machine-assisted referee-style audit,
