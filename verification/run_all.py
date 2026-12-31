@@ -8,6 +8,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = (
     "verification/check_repository_integrity.py",
+    "verification/check_system_map.py",
+    "verification/verify_ene_shtukas.py",
     "verification/verify_a183068.py",
     "verification/related/verify_cryptography_connections.py",
     "verification/related/verify_arithmetic_frobenius_packet_framework.py",
