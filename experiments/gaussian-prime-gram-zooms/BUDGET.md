@@ -1,8 +1,12 @@
-# Do Gaussian-prime anchors help at equal candidate budgets?
+# Can Gaussian primes help find the three nearest neighbors?
 
-**They beat the original matched grids on average, but the advantage depends on what the controls preserve.** At 4× with one shifted view and exactly 32 distinct candidates scored, Gaussian primes recovered 19,176 of the 49,152 true neighbor IDs (39.01%). The mean for grids matched by radius shell and orbit size was 38.52%. Stricter grids preserving the prime axes and diagonals and requiring coprime, opposite-parity coordinates elsewhere reached 39.55%.
+You see the same point three times. Each view is a little blurry, and one has drifted off to the side. You can check distances to just 32 of the 4,096 points in the [cloud](README.md). Which 32 would you pick?
 
-Across both scales, two shift conditions and four budgets, the prime grid had higher candidate recall and higher Kemeny recall than the original control **mean** in all 16 settings. Those settings share data and some differences are tiny. The prime grid had higher candidate recall than the stricter mean in 10 of 16 settings, losing at the primary endpoint. This experiment does not isolate a benefit specific to primality.
+We used Gaussian primes as landmarks. We grouped the 4,096 points by their nearest landmark. Each view suggests its nearest nonempty group, then its next nearest, and so on. We pool the suggestions at each step, skip repeats and draw lots if the last batch takes us over 32. Then we check how many of the original point’s three nearest neighbors made it in.
+
+At 4×, the prime grid caught **39.01%** of those neighbors (19,176 of 49,152). Grids that matched the primes by radius band and symmetry averaged 38.52%. When we also kept the axes and diagonals fixed and required coprime coordinates of opposite parity elsewhere, the average rose to **39.55%**.
+
+The prime grid beat the first group’s average in all 16 settings, both at finding candidates and after the three views voted on the final ranking. It beat the stricter group’s average for candidate recall in 10 of 16 settings, though it trailed in the main test above. The settings share data and some gaps are tiny. How much of this comes from the spacing of the landmarks? We still can’t pin down an advantage specific to primality.
 
 [Experiment](budget.py) · [Raw counts](budget_counts.csv) · [Paired comparisons](budget_summary.csv) · [How to reproduce](#reproduction) · [Earlier pilot](NEIGHBORS.md)
 

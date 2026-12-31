@@ -1,10 +1,45 @@
 # Gram clouds and the Gaussian-prime grid
 
-**G-GRAM-ZOOM · Numerical observation.** At 0.840896×, the prime-sum cloud hit Gaussian-prime cells 4.34 percentage points less often than its average over rotations. The next 250,000 Gram points gave a 4.24-point deficit at the same zoom. Much of the difference comes from the four cells associated with the ramified prime $1+i$.
+[Yochay Jerby’s Figure 2](https://arxiv.org/abs/2610.21952) got us wondering what happens if we lay a cloud of points over the Gaussian primes and give it a spin.
 
-Figure 2 of Yochay Jerby’s [arXiv:2610.21952](https://arxiv.org/abs/2610.21952) motivates this independent experiment. We add a grid comparison, controls for geometry and a disjoint second sample. The scan found no stable preference for Gaussian-prime labels at finer zooms. The grid observations use no supercongruence assumption.
+Each red dot comes from [a sum over ordinary primes](#definitions-and-coverage) evaluated at a Gram point. A dot scores a hit if it lands in a blue square. Turn the cloud by 90° and the same dots score, since multiplying by $i$ preserves Gaussian primality. **Try 45° instead.**
+
+![At 0°, 45° and 90°, the same cloud lands in Gaussian-prime squares 61,424, 82,058 and 61,424 times.](Gram-Quarter-Turn.png)
+
+Look at the four squares centered at $(\pm1,\pm1)$, the four associates of $1+i$. They account for **17,719 of the 20,634 extra hits** at 45°. On the next 250,000 points, the count goes from 64,833 to 84,618 at the same zoom. The four squares again account for most of the increase (85%).
+
+<details>
+<summary>Try the three angles in Python</summary>
+
+Run this from the experiment directory with NumPy, SciPy and mpmath. The zoom $2^{-1/4}$ came from the [first scan](#main-results). The last column counts hits in the four squares around the origin at squared distance 2.
+
+```python
+import numpy as np
+from clouds import gram, sums, N
+from grids import sieve
+
+for start in (1, N + 1):
+    _, cloud = sums(gram(np.arange(start, start + N)))
+    for angle, turn in [(0, 1), (45, (1+1j)/np.sqrt(2)), (90, 1j)]:
+        z = cloud * 2**(-1/4) * turn
+        x, y = np.floor(np.abs([z.real, z.imag]) + 0.5).astype(int)
+        norm = x*x + y*y
+        prime = sieve(norm.max())
+        on_axis = prime[x+y] & ((x+y) % 4 == 3)
+        hits = np.where(x*y == 0, on_axis, prime[norm])
+        print(start, angle, hits.sum(), (norm == 2).sum())
+```
+
+</details>
+
+**Can those primes help us find neighbors?** Take three blurry views of one point and push one view off to the side. We let the views [vote on the three nearest neighbors](NEIGHBORS.md). In a second experiment we asked which grid could [find the most true neighbors in 32 guesses](BUDGET.md). At 4× with one shifted view, the prime grid beat the average of the first group of grids but fell just behind the average of a more closely matched group.
+
+**G-GRAM-ZOOM · Numerical observation.** At 0.840896×, the prime-sum cloud hit Gaussian-prime cells 4.34 percentage points less often than its average over rotations. The next 250,000 Gram points gave a 4.24-point deficit at the same zoom. The scan found no stable preference for Gaussian-prime labels at finer zooms. The grid observations use no supercongruence assumption.
 
 [Methods](#definitions-and-coverage) · [Reproduce with `bash run.sh`](#reproduction) · [Scan results](scan_summary.csv) · [Result index](../../RESULT_INDEX.md#g-gram-zoom--gram-clouds-on-a-gaussian-prime-grid)
+
+<details>
+<summary>More experiments with these clouds</summary>
 
 **[Eñe covariance at every integer lag](LAGS.md)** · [Test results](lag_summary.csv) · [One-pair calculator](lag_query.py) · [Grok audit prompt](GROK_LAGS.md)
 
@@ -22,9 +57,11 @@ The prime sum stays below its rotation mean on all nine grids at 33 sampled zoom
 
 Both blocks show a rotation deficit above 1.5 percentage points at 91 consecutive sampled zooms for E and 55 for E₁. The base matched-label test gives a combined rank of 800/1,000. The audit corrected one hit for E₁ at 38.0546×. All combined recurrence ranks survived the precision rerun.
 
-![Grid overlays and scale scans](overview.png)
+</details>
 
 ## Main results
+
+![Grid overlays and scale scans](overview.png)
 
 Multiplying a plotted value by $s$ and rounding each coordinate gives the nearest Gaussian integer. A hit means that this integer is prime. The orientation gap is the observed hit rate minus its mean over rotations. Values in this table use the angular integral. The first block selected the zoom with the largest absolute orientation gap on the 385-point scan for each sum. The second block uses those same zooms.
 
