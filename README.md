@@ -18,6 +18,13 @@ the sides of a 1 × 3 × 4 box raises the number of plane partitions from
 35 to 217,233,856,319,480. The difference between the new count and
 $35^3$ has exactly five factors of 3. [Check the calculation](verification/related/verify_rectangular_boxes_at_3.py).
 
+**What if we mark four positions in each word?** At $n=23,k=1$ the summand
+has four distinct ace labels and 44 other positions. The [marked proof](related-results/MarkedA183068.md)
+shows why the substitution $(1+x)^p-1$ preserves the original modulus.
+Using $x^3$ instead loses a coefficient worth $27\bmod 81$. The
+[one-point ace example](related-results/AceIncentives.md) asks how a scoring
+incentive changes after conditioning on a sweep.
+
 ## Start here
 
 | Question | Where to begin |
@@ -137,10 +144,26 @@ never upgrades a proof status.
 
 ## Reproduction
 
-From the repository root, run any of these independent checks with Python 3.10 or later.
+**Offline replay.** With a local copy and Python 3.10 or later, use this
+command from the repository root. It runs the original A183068, marked
+positions, ace incentives, Collatz and rectangular-box checks.
+
+~~~sh
+python3 -I -S -B -X utf8 verification/run_offline.py
+~~~
+
+All five use the standard library and local arithmetic. No account, location
+lookup, VPN or package download is required. The [offline runner](verification/run_offline.py)
+rejects audited socket and child-process calls during these checks. This helps
+catch accidental dependencies. [Python audit hooks](https://docs.python.org/3/library/sys.html#sys.addaudithook)
+provide no security isolation for untrusted code.
+
+To run individual checks, use any of these commands.
 
 ```sh
 python3 verification/verify_a183068.py
+python3 verification/related/verify_marked_a183068.py
+python3 verification/related/verify_ace_incentives.py
 python3 verification/related/verify_apery_rank_one_defect.py
 python3 verification/related/verify_a331562_uniform_rational_diagonal.py
 python3 verification/related/verify_collatz_example.py

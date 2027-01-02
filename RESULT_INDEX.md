@@ -53,6 +53,26 @@ proof.
 - **Proof:** [PROOF.md](PROOF.md)
 - **Exact checker:** [`verify_a183068.py`](verification/verify_a183068.py)
 
+### A183068-MARK — retain selected positions
+
+- **Claim.** For every prime $p$, $n,r\ge1$, the marked word sum $G_{np^r}(x,y,z)$ agrees coefficientwise modulo $p^{2r}$ with $G_{np^{r-1}}((1+x)^p-1,(1+y)^p-1,z^p)$.
+- **Status.** Deduction from Lemmas 1 and 3 of the core proof. Structural follow-on, priority unchecked.
+- **Binary case.** The original sign and central-binomial parity argument applies before the integral marker substitution. Replacing the marker by a pure power already fails for $p=3$, $N=9$ at $xy^3z^3$.
+- [Proof and example](related-results/MarkedA183068.md) · [Verifier](verification/related/verify_marked_a183068.py)
+
+### A183068-COLORS — exact normalized valuations
+
+- **Claim.** With positive color sizes $c_i p^r$, total size $Cp^r$ and profile $(d_i)$ of size $1\le m\le p^r$ occupying $s$ colors, the probability has valuation $(s-1)r+v_p((m/C)\prod_{d_i>0}c_i/d_i)$ for every prime. For sizes $(4,44)3^r$ and draw size four the five errors from the limiting 3-adic weights have valuations $(r-2,r-2,r-1,r-2,r-2)$ for $r\ge1$.
+- **Status.** Complete unchecked draft. Structural follow-on using elementary binomial valuations, priority unchecked.
+- **Binary case.** The unit proof includes $p=2$ and $m=2^r$. The formula can fail already at $m=3$, $p^r=2$.
+- [Proof and limit laws](related-results/MarkedA183068.md) · [Verifier](verification/related/verify_marked_a183068.py)
+
+### A183068-ACE — an incentive example
+
+- **Claim.** On the specified opening hand, a jack clears 4,124 of 194,580 floors. The conditional mean number of aces is $610/1031$. In a separate alternating exchange with cost one and benefit two, the incentive threshold is $\delta=1/2$.
+- **Status.** Exact finite computation and elementary deduction under the stated payoffs. Illustrative application without a priority claim. No all-prime assertion.
+- [Rules, assumptions and sources](related-results/AceIncentives.md) · [Verifier](verification/related/verify_ace_incentives.py)
+
 ## Cryptography connections
 
 ### CRYPTO-AFFINE-PA — exact public-seed affine-source distance
