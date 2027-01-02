@@ -6,6 +6,7 @@
 
 | Question | Where to begin |
 | --- | --- |
+| How does marking positions change A183068? | [The marker substitution and occupied-color formula](MarkedA183068.md) · [Ace incentives](AceIncentives.md) |
 | What do words have to do with rational cycles? | [Worked Collatz example](../COLLATZ.md) and the [A331562 determinant ratio](A331562UniformRationalDiagonal.md) |
 | How did the Apéry work develop? | [Three linear relations](AperyRankOneDefectPacket.md) and [subsequent proofs](AperyRankOneDefectPacket.md#7-later-work) |
 | What generalizes the original proof? | [A183068](../PROOF.md) and [Landau depth](LandauDepthSupercongruenceSynthesis.md) |
